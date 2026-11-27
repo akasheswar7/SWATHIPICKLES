@@ -1,0 +1,9 @@
+# Logs
+*.log
+npm-debug.log*
+
+# OS and Scratch
+.DS_Store
+Thumbs.db
+crop.ps1
+refine_crop.ps1

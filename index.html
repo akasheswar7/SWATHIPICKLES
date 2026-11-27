@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THEE SWATHI PICKLES | Authentic Homemade Indian Pickles & Traditional Foods</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover the authentic taste of homemade Indian pickles at THEE SWATHI PICKLES. Handcrafted with traditional Andhra recipes, cold-pressed oils, and 100% natural ingredients. Order on WhatsApp!" />
+  <meta name="keywords" content="Thee Swathi Pickles, Andhra Pickles, Avakaya, Gongura Pachadi, Homemade Pickles, Mango Pickle, Chicken Pickle, Traditional Indian Pickles" />
+
+  <!-- Google Fonts: Playfair Display, Cinzel, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmCream: '#FFF9EE',
+            warmCreamDark: '#FFF2DC',
+            greenDark: '#26502B',
+            greenTraditional: '#477A36',
+            orangeChilli: '#F28C28',
+            yellowMango: '#FFC928',
+            redChilli: '#B52222',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            doodle: ['"Caveat"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-[#FFF9EE] text-[#222222] antialiased selection:bg-[#FFC928] selection:text-stone-900">
+
+  <!-- ========================================================
+       TOP HEADER / NAVIGATION (EXACTLY LIKE REFERENCE IMAGE)
+       ======================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FFF9EE]/95 backdrop-blur-md border-b border-[#EADFCB]/80 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo (Pot with green leaves + THEE SWATHI PICKLES) -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="h-11 w-11 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-full">
+          <img src="images/brand_logo_pot.png" alt="THEE SWATHI PICKLES Logo" class="h-full w-full object-contain group-hover:scale-105 transition-transform" />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif font-black text-lg sm:text-xl text-[#B52222] tracking-wide leading-none">
+            THEE SWATHI
+          </span>
+          <div class="flex items-center gap-1">
+            <span class="font-serif font-extrabold text-sm sm:text-base text-[#26502B] tracking-wider">
+              PICKLES
+            </span>
+            <span class="text-[#477A36] text-[10px] font-bold">~</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu (Matching Reference) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-bold text-stone-700">
+        <!-- Home (Active Orange Pill Button) -->
+        <a href="#hero" class="bg-[#F28C28] text-white font-bold px-4 py-1.5 rounded-full shadow-sm hover:bg-[#df7c1b] transition-colors">
+          Home
+        </a>
+        <a href="#about-section" class="hover:text-[#F28C28] transition-colors py-1">
+          About Us
+        </a>
+        <a href="#products-section" class="hover:text-[#F28C28] transition-colors py-1 flex items-center gap-1">
+          Our Pickles <i class="fa-solid fa-chevron-down text-[10px] text-stone-400"></i>
+        </a>
+        <a href="#recipe-modal" onclick="openRecipeModal()" class="hover:text-[#F28C28] transition-colors py-1">
+          Recipes & Videos
+        </a>
+        <a href="#contact-section" class="hover:text-[#F28C28] transition-colors py-1">
+          Contact Us
+        </a>
+      </nav>
+
+      <!-- Right Actions: Cart Badge & WhatsApp Button -->
+      <div class="flex items-center gap-3">
+        <!-- Shopping Cart Icon with Red Badge -->
+        <button 
+          type="button"
+          class="cart-open-trigger relative p-2 text-stone-800 hover:text-[#477A36] transition-colors"
+          aria-label="View Shopping Cart"
+        >
+          <i class="fa-solid fa-cart-shopping text-xl"></i>
+          <span class="cart-count-badge absolute -top-1 -right-1 bg-[#B52222] text-white font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow">
+            0
+          </span>
+        </button>
+
+        <!-- "Order on WhatsApp" Pill Button in Green -->
+        <a 
+          href="https://wa.me/919876543210?text=Hello%20THEE%20SWATHI%20PICKLES!%20I%20would%20like%20to%20order%20pickles." 
+          target="_blank"
+          class="btn-whatsapp-pill hidden sm:inline-flex"
+          title="Direct WhatsApp Order"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Order on WhatsApp</span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button 
+          id="mobile-menu-btn"
+          type="button" 
+          class="md:hidden p-2 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200"
+          aria-label="Toggle Navigation Menu"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-[#EADFCB] bg-[#FFF9EE] px-6 py-4 shadow-xl">
+      <div class="flex flex-col gap-3 font-bold text-stone-700 text-sm">
+        <a href="#hero" class="mobile-link text-[#F28C28]">Home</a>
+        <a href="#about-section" class="mobile-link hover:text-[#F28C28]">About Us</a>
+        <a href="#products-section" class="mobile-link hover:text-[#F28C28]">Our Pickles</a>
+        <a href="#recipe-modal" onclick="openRecipeModal()" class="mobile-link hover:text-[#F28C28]">Recipes & Videos</a>
+        <a href="#contact-section" class="mobile-link hover:text-[#F28C28]">Contact Us</a>
+        <div class="pt-2">
+          <a href="https://wa.me/919876543210" target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================
+         HERO SECTION (EXACT REFERENCE COMPOSITION)
+         ======================================================== -->
+    <section id="hero" class="relative pt-6 pb-6 lg:pt-8 lg:pb-8 overflow-hidden bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          
+          <!-- LEFT SIDE: Content & Call-to-actions -->
+          <div class="lg:col-span-5 flex flex-col items-start text-left z-10">
+            
+            <!-- Main Heading (Dark Green & Orange + Doodle Heart) -->
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.15rem] font-bold leading-[1.12] mb-4 text-[#26502B]">
+              Authentic Pickles,<br />
+              <span class="text-[#F28C28]">Traditional Taste &</span><br />
+              Homemade Love! <span class="font-doodle text-3xl sm:text-4xl font-normal text-[#477A36]">♡</span>
+            </h1>
+
+            <!-- Green Brush Banner Tagline -->
+            <div class="mb-5">
+              <span class="hero-tagline-brush font-serif text-xs sm:text-sm">
+                Every Jar Tells a Story of Tradition!
+              </span>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-lg mb-6">
+              Discover the authentic taste of homemade Indian pickles, prepared with traditional flavours, carefully selected ingredients and lots of love.
+            </p>
+
+            <!-- Two Attractive Buttons -->
+            <div class="flex items-center gap-3.5 mb-7 w-full sm:w-auto">
+              <a href="#products-section" class="btn-ref-orange">
+                <span>SHOP NOW</span>
+                <i class="fa-solid fa-bag-shopping text-xs"></i>
+              </a>
+
+              <a href="#products-section" class="btn-ref-outline">
+                <span>EXPLORE OUR PRODUCTS</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </a>
+            </div>
+
+            <!-- Four Feature Highlights in a Single Horizontal Row with Vertical Dividers -->
+            <div class="w-full pt-4 border-t border-[#E8DCC9]/80 flex items-center justify-between gap-2 sm:gap-4 flex-wrap text-stone-800 text-[10px] sm:text-[11px] font-bold">
+              
+              <!-- Highlight 1: Authentic Homemade Taste -->
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-house-chimney text-[#477A36] text-sm sm:text-base"></i>
+                <span class="leading-tight">Authentic<br />Homemade Taste</span>
+              </div>
+
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+
+              <!-- Highlight 2: Traditional Recipes -->
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-[#477A36] text-sm sm:text-base"></i>
+                <span class="leading-tight">Traditional<br />Recipes</span>
+              </div>
+
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+
+              <!-- Highlight 3: Quality Ingredients -->
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-certificate text-[#477A36] text-sm sm:text-base"></i>
+                <span class="leading-tight">Quality<br />Ingredients</span>
+              </div>
+
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+
+              <!-- Highlight 4: Packed With Love -->
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-heart text-[#F28C28] text-sm sm:text-base"></i>
+                <span class="leading-tight">Packed<br />With Love</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE: Exact Reference Food Photography Composition -->
+          <div class="lg:col-span-7 relative flex items-center justify-center">
+            <div class="relative w-full rounded-2xl overflow-hidden shadow-md border border-[#EADBCA]/70 bg-white">
+              <img 
+                src="images/hero_jars_showcase.jpg" 
+                alt="THEE SWATHI PICKLES Composition with Mango, Lemon, Red Chilli, and Gongura Pickles" 
+                class="w-full h-auto object-cover rounded-2xl block" 
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CATEGORY CARDS (5 HORIZONTAL CARDS EXACTLY LIKE REFERENCE)
+         ======================================================== -->
+    <section id="category-cards-section" class="py-4 bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- 5 Cards Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          
+          <!-- CARD 1: Pickles (Light Pale Green) -->
+          <a 
+            href="#products-section" 
+            onclick="setCategory('pickles')" 
+            class="ref-cat-card bg-[#EEF8EC] border border-[#D5EBD1] hover:border-[#477A36] group"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#477A36] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-jar"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#26502B] leading-tight">Pickles</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Traditional homemade pickles.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-stone-200">
+              <img src="images/cat_pickles.jpg" alt="Pickles" class="w-full h-full object-cover" />
+            </div>
+          </a>
+
+          <!-- CARD 2: Spicy Specials (Light Orange) -->
+          <a 
+            href="#products-section" 
+            onclick="setCategory('spicy')" 
+            class="ref-cat-card bg-[#FFF2E7] border border-[#FCDDC6] hover:border-[#F28C28] group"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#F28C28] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-pepper-hot"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#9A4200] leading-tight">Spicy Specials</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Rich and delicious spicy flavours.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-stone-200">
+              <img src="images/cat_spicy.jpg" alt="Spicy Specials" class="w-full h-full object-cover" />
+            </div>
+          </a>
+
+          <!-- CARD 3: Traditional Flavours (Soft Yellow) -->
+          <a 
+            href="#products-section" 
+            onclick="setCategory('flavours')" 
+            class="ref-cat-card bg-[#FFF9E5] border border-[#FBEABA] hover:border-[#FFC928] group"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#FFC928] text-[#3B2C00] flex items-center justify-center text-base flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-lemon"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#5B4800] leading-tight">Traditional Flavours</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Authentic Indian taste.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-stone-200">
+              <img src="images/cat_flavours.jpg" alt="Traditional Flavours" class="w-full h-full object-cover" />
+            </div>
+          </a>
+
+          <!-- CARD 4: Our Story (Pale Pink / Rose) -->
+          <a 
+            href="#about-section" 
+            class="ref-cat-card bg-[#FDECEF] border border-[#FAD3DB] hover:border-[#B52222] group"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#B52222] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#801414] leading-tight">Our Story</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Discover our homemade tradition.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-stone-200">
+              <img src="images/cat_story.jpg" alt="Our Story" class="w-full h-full object-cover" />
+            </div>
+          </a>
+
+          <!-- CARD 5: Recipes & Videos (Soft Green) -->
+          <button 
+            type="button" 
+            onclick="openRecipeModal()" 
+            class="ref-cat-card bg-[#EFF8ED] border border-[#D7EED3] hover:border-[#477A36] group text-left w-full"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#477A36] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-play"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#26502B] leading-tight">Recipes & Videos</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Explore delicious food ideas.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-stone-200">
+              <img src="images/cat_recipes.jpg" alt="Recipes & Videos" class="w-full h-full object-cover" />
+            </div>
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         BRAND HIGHLIGHT STRIP (EXACTLY LIKE REFERENCE IMAGE)
+         ======================================================== -->
+    <section class="py-4 bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="ref-brand-strip flex items-center justify-between flex-wrap gap-y-2 gap-x-4 text-xs sm:text-sm font-bold text-stone-800">
+          
+          <!-- Left Decorative Leaves -->
+          <span class="text-[#477A36] text-lg">🌿</span>
+
+          <!-- Item 1: Homemade Goodness -->
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-leaf text-[#477A36]"></i>
+            <span class="font-serif text-[#26502B]">Homemade Goodness</span>
+          </div>
+
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+
+          <!-- Item 2: Traditional Flavours -->
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-heart text-[#F28C28]"></i>
+            <span class="font-serif text-[#26502B]">Traditional Flavours</span>
+          </div>
+
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+
+          <!-- Item 3: Made With Love -->
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-seedling text-[#477A36]"></i>
+            <span class="font-serif text-[#26502B]">Made With Love</span>
+          </div>
+
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+
+          <!-- Item 4: Quality Ingredients -->
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-star text-[#FFC928]"></i>
+            <span class="font-serif text-[#26502B]">Quality Ingredients</span>
+          </div>
+
+          <!-- Right Decorative Leaves -->
+          <span class="text-[#477A36] text-lg">🌿</span>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PRODUCT SHOWCASE: "OUR DELICIOUS PICKLES"
+         ======================================================== -->
+    <section id="products-section" class="py-12 sm:py-16 bg-[#FFF9EE] border-t border-[#E8DCC9]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#F28C28] font-cinzel">Handcrafted With Passion</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
+            OUR DELICIOUS PICKLES
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm">
+            Handpicked raw mangoes, sun-cured country lemons, and fresh garden ingredients infused in 100% cold-pressed oils.
+          </p>
+        </div>
+
+        <!-- Filter Tabs & Search Bar -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+          
+          <!-- Category Filter Buttons -->
+          <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-[#26502B] text-white shadow-sm whitespace-nowrap"
+              data-cat="all"
+            >
+              All Pickles
+            </button>
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-stone-700 hover:bg-[#EEF8EC] border border-[#E5D9C5] whitespace-nowrap"
+              data-cat="pickles"
+            >
+              🥭 Traditional Pickles
+            </button>
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-stone-700 hover:bg-[#FFF2E7] border border-[#E5D9C5] whitespace-nowrap"
+              data-cat="spicy"
+            >
+              🌶️ Spicy Specials
+            </button>
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-stone-700 hover:bg-[#FFF9E5] border border-[#E5D9C5] whitespace-nowrap"
+              data-cat="flavours"
+            >
+              🍋 Traditional Flavours
+            </button>
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-stone-700 hover:bg-stone-100 border border-[#E5D9C5] whitespace-nowrap"
+              data-cat="veg"
+            >
+              🟢 Pure Veg
+            </button>
+            <button 
+              type="button" 
+              class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-stone-700 hover:bg-stone-100 border border-[#E5D9C5] whitespace-nowrap"
+              data-cat="non-veg"
+            >
+              🔴 Non-Veg Specials
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-64 flex-shrink-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Search mango, lemon, chilli..." 
+              class="w-full pl-9 pr-4 py-2 text-xs bg-white border border-[#E5D9C5] rounded-full focus:outline-none focus:border-[#477A36] shadow-sm text-stone-800"
+            />
+          </div>
+
+        </div>
+
+        <!-- Product Cards Grid (Populated dynamically via js/app.js) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <!-- Custom Order Banner -->
+        <div class="mt-12 bg-[#FFF2E7] p-6 rounded-2xl border border-[#FCDDC6] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full bg-[#F28C28]/20 text-[#F28C28] flex items-center justify-center text-2xl flex-shrink-0">
+              <i class="fa-solid fa-jar-wheat"></i>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-base text-stone-900">Custom Spice Levels & NRI Packaging</h4>
+              <p class="text-xs text-stone-600">Want less spice or extra garlic? We customize fresh batches with leak-proof travel packaging.</p>
+            </div>
+          </div>
+          <button 
+            type="button" 
+            onclick="sendWhatsAppInquiry('catering')"
+            class="btn-ref-orange text-xs whitespace-nowrap flex-shrink-0"
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Chat With Chef</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         ABOUT THE BRAND: "TRADITION IN EVERY SPOON!"
+         ======================================================== -->
+    <section id="about-section" class="py-14 sm:py-20 bg-[#FFFDF9] border-t border-[#E8DCC9]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left: Clean Image of Traditional Heritage Kitchen -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg border-2 border-white aspect-[4/3] bg-stone-100">
+              <img 
+                src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1000&q=80" 
+                alt="Traditional Indian Pickle Preparation" 
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#FFC928]">Ancestral Andhra Heritage</span>
+                <h4 class="font-serif font-bold text-base sm:text-lg">Small-Batch Preparation In Ceramic Jaadis</h4>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Heritage Story -->
+          <div class="lg:col-span-6 flex flex-col items-start">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#F28C28] font-cinzel">Heritage & Authenticity</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-3">
+              TRADITION IN EVERY SPOON!
+            </h2>
+            <div class="w-12 h-1 bg-[#F28C28] rounded-full mb-5"></div>
+
+            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed mb-4">
+              At <strong>THEE SWATHI PICKLES</strong>, every recipe is an heirloom passed down across generations. We celebrate the timeless Indian art of pickle-making with absolute purity.
+            </p>
+
+            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6">
+              We never use artificial colors, chemicals, or synthetic preservatives. Handpicked tart mangoes, country lemons, and crisp chillies are naturally sun-cured with rock salt, stone-ground spices, and unrefined wood-pressed sesame and groundnut oils.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 w-full mb-6">
+              <div class="p-3 rounded-xl bg-[#EEF8EC] border border-[#D5EBD1]">
+                <div class="text-[#26502B] font-bold text-xs mb-0.5">☀️ 100% Sun-Cured</div>
+                <p class="text-[11px] text-stone-600">Aged naturally in ceramic barnis under gentle sunlight.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FFF9E5] border border-[#FBEABA]">
+                <div class="text-[#5B4800] font-bold text-xs mb-0.5">🛢️ Cold-Pressed Oils</div>
+                <p class="text-[11px] text-stone-600">Pure wood-churned groundnut & sesame oil for rich aroma.</p>
+              </div>
+            </div>
+
+            <a href="#products-section" class="btn-ref-orange text-xs">
+              <span>Explore Our Pickles</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CUSTOMER LOVE (TESTIMONIALS & REVIEWS)
+         ======================================================== -->
+    <section id="testimonials-section" class="py-14 sm:py-18 bg-[#FFF9EE] border-t border-[#E8DCC9]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#F28C28] font-cinzel">Verified Buyer Reviews</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
+            CUSTOMER LOVE
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm">
+            Thousands of homes relish THEE SWATHI PICKLES with hot rice, ghee, and tiffins everyday!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Testimonial 1 -->
+          <div class="bg-white p-6 rounded-2xl border border-[#E8DCC9] shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#FFC928] text-sm mb-3">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-stone-700 text-xs sm:text-sm leading-relaxed italic mb-4">
+                "The Avakaya brought back tears of nostalgic joy! The authentic mustard punch and cold-pressed sesame oil aroma is pure Andhra tradition. It's like my grandma's kitchen."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-stone-100">
+              <div class="w-9 h-9 rounded-full bg-[#EEF8EC] text-[#26502B] font-bold flex items-center justify-center text-xs">
+                SP
+              </div>
+              <div>
+                <h5 class="font-serif font-bold text-xs text-stone-900">Dr. Sunita Prasad</h5>
+                <span class="text-[10px] text-stone-500">Verified Buyer • Bengaluru</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bg-white p-6 rounded-2xl border border-[#E8DCC9] shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#FFC928] text-sm mb-3">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-stone-700 text-xs sm:text-sm leading-relaxed italic mb-4">
+                "Ordered the Boneless Chicken Pickle and Gongura Pachadi. The chicken is tender and succulent, and the spice blend is addictive! Ordering 1kg again today."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-stone-100">
+              <div class="w-9 h-9 rounded-full bg-[#FFF2E7] text-[#F28C28] font-bold flex items-center justify-center text-xs">
+                RK
+              </div>
+              <div>
+                <h5 class="font-serif font-bold text-xs text-stone-900">Rajesh V. Kumar</h5>
+                <span class="text-[10px] text-stone-500">Verified Buyer • Hyderabad</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="bg-white p-6 rounded-2xl border border-[#E8DCC9] shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#FFC928] text-sm mb-3">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-stone-700 text-xs sm:text-sm leading-relaxed italic mb-4">
+                "Shipped to the USA in leak-proof vacuum jars. The Lemon Pickle and Kandi Podi with pure desi ghee is our daily breakfast ritual. Fantastic quality!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-stone-100">
+              <div class="w-9 h-9 rounded-full bg-[#FFF9E5] text-[#FFC928] font-bold flex items-center justify-center text-xs">
+                AL
+              </div>
+              <div>
+                <h5 class="font-serif font-bold text-xs text-stone-900">Ananya Lakshman</h5>
+                <span class="text-[10px] text-stone-500">Verified Buyer • Dallas, TX</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT AND ORDERING: "BRING HOME THE TASTE OF TRADITION!"
+         ======================================================== -->
+    <section id="contact-section" class="py-14 sm:py-20 bg-[#FFFDF9] border-t border-[#E8DCC9]/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Big Banner Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#F28C28] font-cinzel">Quick & Easy Ordering</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-3">
+            BRING HOME THE TASTE OF TRADITION!
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6">
+            Handcrafted fresh batches delivered pan-India. Message us directly on WhatsApp or order online with express dispatch.
+          </p>
+
+          <!-- PROMINENT BUTTON: ORDER NOW ON WHATSAPP -->
+          <a 
+            href="https://wa.me/919876543210?text=Hello%20THEE%20SWATHI%20PICKLES!%20I%20would%20like%20to%20order%20authentic%20homemade%20pickles." 
+            target="_blank" 
+            class="btn-ref-orange text-sm sm:text-base font-bold !py-3.5 !px-8 shadow-xl"
+          >
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>ORDER NOW ON WHATSAPP</span>
+          </a>
+        </div>
+
+        <!-- Contact Cards & Form Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8">
+          
+          <!-- Left: Business Info -->
+          <div class="lg:col-span-5 bg-[#FFF9EE] p-6 rounded-2xl border border-[#E8DCC9] space-y-5">
+            <h3 class="font-serif font-bold text-lg text-stone-900 border-b border-[#E8DCC9] pb-2">
+              Kitchen & Ordering Information
+            </h3>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#EEF8EC] text-[#477A36] flex items-center justify-center text-base flex-shrink-0">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-stone-500 uppercase">WhatsApp & Call</span>
+                <div class="font-bold text-stone-900 text-sm">+91 98765 43210</div>
+                <div class="text-[10px] text-stone-500">Open 9:00 AM – 8:00 PM IST (Mon–Sun)</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#FFF2E7] text-[#F28C28] flex items-center justify-center text-base flex-shrink-0">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-stone-500 uppercase">Email Enquiries</span>
+                <div class="font-bold text-stone-900 text-sm">orders@theeswathipickles.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#FFF9E5] text-[#FFC928] flex items-center justify-center text-base flex-shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-stone-500 uppercase">Heritage Kitchen</span>
+                <div class="text-xs text-stone-700 leading-relaxed">
+                  THEE SWATHI PICKLES Facility, Krishna District, Andhra Pradesh, India - 520001
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border border-[#E8DCC9] text-xs space-y-1">
+              <div class="font-bold text-[#26502B] flex items-center gap-1.5">
+                <i class="fa-solid fa-box text-[#F28C28]"></i> 100% Leak-Proof Safe Packaging
+              </div>
+              <p class="text-[11px] text-stone-600">
+                Packed in double safety vacuum bags and food-grade jars to prevent spills during domestic or international courier transit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Direct Message Form -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E8DCC9] shadow-sm">
+            <h3 class="font-serif font-bold text-lg text-stone-900 mb-1">Send Us a Direct Message</h3>
+            <p class="text-xs text-stone-500 mb-5">Have questions or need custom wedding/festival gift jars? Let us know.</p>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
+                  <input type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Number *</label>
+                  <input type="tel" required placeholder="+91 98765 XXXXX" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Pickles You Want / Message *</label>
+                <textarea rows="3" required placeholder="Tell us which pickles, quantity, or delivery city..." class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]"></textarea>
+              </div>
+
+              <button type="submit" class="btn-ref-orange w-full text-xs font-bold py-2.5">
+                <i class="fa-regular fa-paper-plane"></i>
+                <span>Submit Enquiry</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="bg-[#26502B] text-white pt-10 pb-6 border-t-4 border-[#FFC928]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between pb-8 border-b border-emerald-900/60 gap-4">
+        
+        <!-- Logo in Footer -->
+        <div class="flex items-center gap-2.5">
+          <div class="h-10 w-10 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-full bg-white/10 p-1">
+            <img src="images/brand_logo_pot.png" alt="THEE SWATHI PICKLES Logo" class="h-full w-full object-contain" />
+          </div>
+          <span class="font-serif font-bold text-base text-[#FFC928] tracking-wider">THEE SWATHI PICKLES</span>
+        </div>
+
+        <div class="flex items-center gap-6 text-xs text-stone-300 font-semibold">
+          <a href="#hero" class="hover:text-[#FFC928] transition-colors">Home</a>
+          <a href="#category-cards-section" class="hover:text-[#FFC928] transition-colors">Categories</a>
+          <a href="#products-section" class="hover:text-[#FFC928] transition-colors">Pickles Catalog</a>
+          <a href="#about-section" class="hover:text-[#FFC928] transition-colors">Our Story</a>
+          <a href="#contact-section" class="hover:text-[#FFC928] transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3 text-stone-300">
+          <a href="https://wa.me/919876543210" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#477A36] flex items-center justify-center text-xs transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28C28] flex items-center justify-center text-xs transition-colors"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-2 text-center sm:text-left">
+        <div>
+          © 2026 <strong>THEE SWATHI PICKLES</strong>. Purely Homemade & 100% Natural Traditional Foods.
+        </div>
+        <div class="text-[11px] text-stone-400">
+          Handcrafted in Andhra Pradesh, India.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       SLIDE-OVER SHOPPING CART DRAWER
+       ======================================================== -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
+    <div class="cart-drawer-panel w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+      
+      <!-- Cart Header -->
+      <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-[#FFF9EE]">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-basket-shopping text-[#26502B]"></i>
+          <h3 class="font-serif font-bold text-base text-stone-900">Your Pickle Basket</h3>
+        </div>
+        <button type="button" class="cart-close-trigger p-1.5 text-stone-400 hover:text-stone-700 rounded-full hover:bg-stone-200 text-sm">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items Body -->
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered dynamically via js/app.js -->
+      </div>
+
+      <!-- Cart Summary & Actions -->
+      <div id="cart-drawer-summary" class="p-4 border-t border-stone-200 bg-[#FFF9EE]">
+        <!-- Rendered dynamically via js/app.js -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       QUICK VIEW MODAL
+       ======================================================== -->
+  <div id="quickview-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button 
+        type="button" 
+        onclick="closeQuickView()" 
+        class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition-colors"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="quickview-content">
+        <!-- Populated via js/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       ONLINE CHECKOUT MODAL
+       ======================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative p-6">
+      <button 
+        id="close-checkout-btn"
+        type="button" 
+        class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div id="checkout-form-container">
+        <div class="text-center mb-5">
+          <span class="text-xs font-bold text-[#F28C28] uppercase tracking-wider">Fast & Secure Delivery</span>
+          <h3 class="font-serif font-bold text-2xl text-stone-900 mt-1">Delivery & Checkout</h3>
+          <p class="text-stone-500 text-xs mt-1">Enter your details to confirm your order.</p>
+        </div>
+
+        <form id="checkout-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g. Swathi Reddy" class="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#477A36]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Phone *</label>
+              <input type="tel" id="cust-phone" required placeholder="+91 98765 XXXXX" class="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#477A36]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Pincode *</label>
+              <input type="text" id="cust-pincode" required placeholder="e.g. 500081" class="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#477A36]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Complete Delivery Address *</label>
+            <textarea id="cust-address" rows="2" required placeholder="Flat/House No., Street, Area, Landmark, City" class="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#477A36]"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">Payment Option:</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-lg border border-stone-200 cursor-pointer hover:bg-stone-50">
+                <input type="radio" name="payment_method" value="UPI / Online" checked class="text-emerald-600 focus:ring-emerald-500" />
+                <span class="font-medium text-stone-800">UPI / GPay / PhonePe</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded-lg border border-stone-200 cursor-pointer hover:bg-stone-50">
+                <input type="radio" name="payment_method" value="Cash on Delivery" class="text-emerald-600 focus:ring-emerald-500" />
+                <span class="font-medium text-stone-800">Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2.5 border-t border-stone-200 flex items-center justify-between">
+            <span class="text-xs text-stone-500">Total to Pay:</span>
+            <span id="checkout-grand-total" class="font-cinzel text-xl font-bold text-[#26502B]">₹0</span>
+          </div>
+
+          <button type="submit" class="btn-ref-orange w-full text-xs font-bold py-2.5 justify-center shadow-lg">
+            Confirm & Place Order
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       RECIPES & VIDEOS MODAL
+       ======================================================== -->
+  <div id="recipe-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative p-6">
+      <button 
+        type="button" 
+        onclick="closeRecipeModal()" 
+        class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="text-xs font-bold text-[#F28C28] uppercase tracking-wider">Traditional Serving Pairings</span>
+        <h3 class="font-serif font-bold text-2xl text-[#26502B] mt-1">Pickle Recipes & Serving Ideas</h3>
+        <p class="text-stone-500 text-xs mt-1">Discover how authentic Indian households enjoy pickles with daily meals.</p>
+      </div>
+
+      <div class="space-y-3.5 text-xs text-stone-700">
+        <div class="p-3.5 rounded-xl bg-[#FFF9E5] border border-[#FBEABA]">
+          <h4 class="font-serif font-bold text-sm text-[#5B4800] mb-1">🔥 Hot Steamed Rice, Pure Desi Ghee & Avakaya</h4>
+          <p class="leading-relaxed text-stone-600">
+            Take a piping hot mound of steamed rice, place a dollop of fresh homemade cow ghee in the center, and add one spoonful of THEE SWATHI PICKLES Avakaya. Mix gently for Muddha Pappu Avakaya Annam.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#EEF8EC] border border-[#D5EBD1]">
+          <h4 class="font-serif font-bold text-sm text-[#26502B] mb-1">🌿 Gongura Pachadi with Crispy Raw Onions</h4>
+          <p class="leading-relaxed text-stone-600">
+            Mix two spoons of Gongura Pachadi with warm rice, ghee, and finely chopped raw shallots. The tartness of sorrel leaves paired with onions is a royal Andhra delicacy.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#FFF2E7] border border-[#FCDDC6]">
+          <h4 class="font-serif font-bold text-sm text-[#9A4200] mb-1">🥣 Curd Rice with Nimmakaya (Lemon) or Red Chilli</h4>
+          <p class="leading-relaxed text-stone-600">
+            Nothing soothes the soul like chilled creamy curd rice paired with a sliver of sun-cured country lemon pickle or crushed pandu mirchi.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 text-center">
+        <button type="button" onclick="closeRecipeModal(); document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" class="btn-ref-orange text-xs">
+          Order Pickles for Your Kitchen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING WHATSAPP BUTTON (BOTTOM RIGHT)
+       ======================================================== -->
+  <a 
+    href="https://wa.me/919876543210?text=Hello%20THEE%20SWATHI%20PICKLES!%20I%20would%20like%20to%20order%20pickles." 
+    target="_blank"
+    class="fixed bottom-6 right-6 z-40 bg-[#477A36] text-white w-13 h-13 p-3.5 rounded-full flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition-transform duration-300"
+    aria-label="Direct WhatsApp Order"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Mobile Menu Script Toggle -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-nav-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+
+  <!-- Products Catalog & Core Application Logic -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
