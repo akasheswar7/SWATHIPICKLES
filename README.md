@@ -1,42 +1,34 @@
-# 🏺 THEE SWATHI PICKLES
+# 🏺 SWATHI PICKLES (TENALI VARI)
 
 > **Every Jar Tells a Story of Tradition!**  
-> Authentic homemade Indian pickles handcrafted with ancestral Andhra recipes, stone-ground spices, and 100% cold-pressed wood-churned oils.
+> Authentic homemade Andhra pickles, karam podis, and masala powders handcrafted in Visakhapatnam with ancestral Tenali recipes, stone-ground spices, and 100% cold-pressed oils.
+
+---
+
+## 📞 Orders & Contact
+- **WhatsApp & Phone**: **+91 95151 79496**
+- **Location**: Sujatha Nagar, Visakhapatnam, Andhra Pradesh, India
+- **Delivery**: Doorstep delivery in Visakhapatnam & Pan-India express courier
 
 ---
 
 ## ✨ Features
-- **Authentic Traditional Design**: Warm sunny cream backgrounds, deep traditional green headings, chilli-orange & mango-yellow accents.
-- **Top Hero Showcase**: Composition of signature glass jars (Mango, Lemon, Red Chilli, and Gongura).
-- **Horizontal Category Cards**: Pickles, Spicy Specials, Traditional Flavours, Our Story, Recipes & Videos.
-- **Product Catalog**: Dynamic pricing based on weight selection (250g, 500g, 1kg), spice meter, Veg/Non-Veg indicators.
-- **Interactive Shopping Cart**: Live quantity management, free delivery progress bar, and coupon system (`SWATHI10`).
-- **Direct WhatsApp Ordering**: Automatic pre-filled WhatsApp message generation with full cart details.
-- **Online Checkout Modal**: Delivery details form with instant order confirmation receipt.
-- **Quick View & Recipe Modals**: Ingredient lists, shelf life, storage tips, and traditional Andhra pairings.
-- **Fully Responsive**: Optimized for desktop, tablet, and mobile browsers.
+- **Official Brand Emblem**: Authentic Tenali Vari Swathi Pickles circular emblem logo.
+- **Intro Opening Logo Animation**: Smooth 2.4-second opening splash animation on site load.
+- **Mobile-First Responsive Layout**: Optimized with fixed bottom mobile navigation bar for native app-like experience.
+- **Complete Authentic Menu**:
+  - Non-Veg Pickles: Chicken Boneless, Chicken with Bone, Mutton Boneless, Mutton with Bone, Prawn, Gongura Prawn, Gongura Chicken, Naatu Kodi Chicken.
+  - Veg Pickles: Avakaya (Mango), Tomato, Lemon, Karam Thokkudu Pachadi.
+  - Karam Podi (100g): Idly, Dosa, Kandi, Garlic, Curry Leaf, Munagaku, Pallila, Nalla Karam, Coconut, Multivitamin, Black Seed, Daniyalu.
+  - Masala Powders: Chicken, Mutton, Dum Biryani, Garam Masala, Rasam, Sambar, Dhanya & Jeera.
+- **Dynamic Weight Selector**: 250g, 500g, 1KG with automatic price and savings calculation.
+- **Interactive Shopping Cart Drawer**: Subtotal, free shipping progress bar, and discount codes (`SWATHI10`).
+- **Direct WhatsApp Ordering**: One-click formatted order message builder to WhatsApp (+91 95151 79496).
+- **Official Menu Cards Showcase**: High-res viewable original menu charts.
+- **Checkout Modal**: Delivery address collection with instant receipt generator.
 
 ---
 
-## 🚀 Live Demo (GitHub Pages)
-Once GitHub Pages is activated:
-**https://akasheswar7.github.io/SWATHIPICKLES/**
-
----
-
-## 🛠️ Local Development
-To run locally:
-```bash
-node server.js
-```
-Then visit `http://localhost:3000/` in your browser.
-
----
-
-## 📦 Tech Stack
-- HTML5 & CSS3
-- Tailwind CSS (via CDN)
-- Font Awesome 6 Icons
-- Google Fonts (`Playfair Display`, `Cinzel`, `Plus Jakarta Sans`, `Caveat`)
-- Vanilla JavaScript (ES6+)
-- Node.js (lightweight local static server)
+## 🚀 Live Website
+- **GitHub Pages**: [https://akasheswar7.github.io/SWATHIPICKLES/](https://akasheswar7.github.io/SWATHIPICKLES/)
+- **Local Server**: [http://localhost:3000/](http://localhost:3000/)

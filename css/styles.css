@@ -1,11 +1,11 @@
 /* ========================================================
-   THEE SWATHI PICKLES - STRICT REFERENCE DESIGN STYLESHEET
-   Accurately matching the FoodzLife / Thee Swathi Pickles Reference
+   SWATHI PICKLES (TENALI VARI SWATHI PICKLES)
+   Official Brand Stylesheet & Mobile App-Like Optimization
    Colors:
-   - Warm Cream: #FFF8E9 / #FFF9EE
+   - Warm Cream: #FFF9EE / #FFF8E9
    - Mango Yellow: #FFC928
    - Chilli Orange: #F28C28
-   - Traditional Green: #477A36 / #27532B (Headings: #26502B)
+   - Traditional Green: #477A36 / #26502B
    - Chilli Red: #B52222
    ======================================================== */
 
@@ -32,6 +32,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -39,14 +40,17 @@ html {
   font-family: 'Plus Jakarta Sans', sans-serif;
   color: var(--text-dark);
   background-color: var(--bg-cream);
+  overflow-x: hidden;
 }
 
 body {
   overflow-x: hidden;
   background-color: var(--bg-cream);
+  min-height: 100vh;
+  position: relative;
 }
 
-/* Reference Typography */
+/* Typography Classes */
 .font-serif-brand {
   font-family: 'Playfair Display', Georgia, serif;
 }
@@ -61,7 +65,7 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-cream);
@@ -74,15 +78,73 @@ body {
   background: var(--color-orange-chilli);
 }
 
+/* ========================================================
+   2-3 SECOND OPENING LOGO ANIMATION (SPLASH SCREEN)
+   ======================================================== */
+#opening-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #FFFDF9 0%, #FFF3DC 70%, #FBE9C4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s ease;
+  pointer-events: auto;
+}
+
+#opening-splash.splash-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo-box {
+  animation: splashLogoReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-ring {
+  animation: ringPulse 2s infinite ease-in-out;
+}
+
+@keyframes splashLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-4deg);
+    filter: drop-shadow(0 0 0 rgba(242, 140, 40, 0));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(1deg);
+    filter: drop-shadow(0 15px 35px rgba(242, 140, 40, 0.35));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 10px 25px rgba(38, 80, 43, 0.25));
+  }
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
 /* Brush Stroke Banner for Hero Tagline */
 .hero-tagline-brush {
-  background: #366632;
+  background: #26502B;
   color: #FFFFFF;
   display: inline-block;
-  padding: 0.45rem 1.6rem;
+  padding: 0.45rem 1.4rem;
   border-radius: 9999px;
-  box-shadow: 0 4px 12px rgba(54, 102, 50, 0.25);
-  position: relative;
+  box-shadow: 0 4px 12px rgba(38, 80, 43, 0.25);
   font-style: italic;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -93,7 +155,7 @@ body {
   background-color: #F28C28;
   color: #FFFFFF;
   font-weight: 700;
-  padding: 0.75rem 1.75rem;
+  padding: 0.75rem 1.6rem;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
@@ -101,7 +163,7 @@ body {
   gap: 0.5rem;
   box-shadow: 0 6px 16px rgba(242, 140, 40, 0.35);
   transition: all 0.25s ease;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   font-size: 0.85rem;
 }
 
@@ -116,14 +178,14 @@ body {
   color: #3B3835;
   border: 1.5px solid #477A36;
   font-weight: 700;
-  padding: 0.72rem 1.65rem;
+  padding: 0.72rem 1.55rem;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   transition: all 0.25s ease;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   font-size: 0.85rem;
 }
 
@@ -153,7 +215,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* Category Cards Exactly like Reference */
+/* Category Cards */
 .ref-cat-card {
   border-radius: 1.2rem;
   padding: 0.85rem 0.95rem;
@@ -176,7 +238,7 @@ body {
 .ref-brand-strip {
   background-color: #F8F2E2;
   border-radius: 9999px;
-  padding: 0.65rem 2rem;
+  padding: 0.65rem 1.8rem;
   border: 1px solid rgba(215, 200, 170, 0.6);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
 }
@@ -194,7 +256,7 @@ body {
 }
 
 .product-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   box-shadow: 0 16px 28px rgba(38, 80, 43, 0.12);
   border-color: #F28C28;
 }
@@ -292,7 +354,7 @@ body {
 /* Toast Container */
 #toast-container {
   position: fixed;
-  bottom: 2rem;
+  bottom: 5rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9999;
@@ -300,32 +362,68 @@ body {
   flex-direction: column;
   gap: 0.5rem;
   pointer-events: none;
+  width: 90%;
+  max-width: 400px;
 }
 
 .toast {
   pointer-events: auto;
   background: #26502B;
   color: #FFFFFF;
-  padding: 0.8rem 1.4rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 9999px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   border: 1px solid #FFC928;
+  margin: 0 auto;
 }
 
-/* Pulsing highlight for buttons */
-@keyframes pulseSubtle {
-  0%, 100% {
-    transform: scale(1);
+/* ========================================================
+   MOBILE APP-LIKE ENHANCEMENTS & FIXED BOTTOM BAR
+   ======================================================== */
+@media (max-width: 768px) {
+  /* Extra bottom padding so content doesn't get covered by mobile bottom bar */
+  body {
+    padding-bottom: 4.5rem;
   }
-  50% {
-    transform: scale(1.03);
+
+  .mobile-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: 1px solid #E5D9C5;
+    z-index: 45;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.5rem 0.75rem;
   }
-}
-.pulse-on-hover:hover {
-  animation: pulseSubtle 1.8s infinite ease-in-out;
+
+  .mobile-bottom-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #4A4640;
+    gap: 0.2rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-bottom-tab.active,
+  .mobile-bottom-tab:hover {
+    color: #F28C28;
+  }
+
+  .mobile-bottom-tab i {
+    font-size: 1.15rem;
+  }
 }

@@ -567,8 +567,8 @@ function checkoutViaWhatsApp() {
   const deliveryFee = subtotal >= 799 ? 0 : 60;
   const finalTotal = subtotal - discountAmount + deliveryFee;
 
-  let message = `🌶️ *ORDER REQUEST: THEE SWATHI PICKLES* 🌶️\n`;
-  message += `_Every Jar Tells a Story of Tradition!_\n\n`;
+  let message = `🌶️ *ORDER REQUEST: SWATHI PICKLES* 🌶️\n`;
+  message += `_Tenali Vari Authentic Andhra Pickles & Podis_\n\n`;
   message += `*Items Ordered:*\n`;
 
   cart.forEach((item, index) => {
@@ -593,13 +593,13 @@ function checkoutViaWhatsApp() {
  * Direct WhatsApp Custom Inquiry (e.g. from Hero or Contact)
  */
 function sendWhatsAppInquiry(topic = 'general') {
-  let message = `Hello THEE SWATHI PICKLES team! 👋\n`;
+  let message = `Hello Swathi Pickles team! 👋\n`;
   if (topic === 'order') {
-    message += `I would like to place an order for your homemade traditional pickles. Could you please share the details and menu?`;
+    message += `I would like to place an order for your homemade pickles / podis. Could you please share details?`;
   } else if (topic === 'catering') {
-    message += `I am interested in bulk / gift orders for an event or celebration. Please share details!`;
+    message += `I am interested in custom spice levels or bulk gift packs for an event. Please share details!`;
   } else {
-    message += `I would like to inquire about your authentic pickles, availability, and delivery.`;
+    message += `I would like to inquire about your authentic pickles, podis, and delivery in Visakhapatnam.`;
   }
 
   const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
@@ -803,7 +803,7 @@ function handleCheckoutSubmit(e) {
     return;
   }
 
-  const orderId = 'TSP-' + Math.floor(100000 + Math.random() * 900000);
+  const orderId = 'SWP-' + Math.floor(100000 + Math.random() * 900000);
   const orderDate = new Date().toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -869,12 +869,12 @@ function handleCheckoutSubmit(e) {
 }
 
 function sendReceiptViaWhatsApp(orderId, name, phone, total) {
-  let message = `Hello THEE SWATHI PICKLES! 🙏\n`;
+  let message = `Hello Swathi Pickles! 🙏\n`;
   message += `I placed order *#${orderId}* on your website.\n`;
   message += `Name: ${name}\n`;
   message += `Phone: ${phone}\n`;
   message += `Total Amount: ₹${total}\n`;
-  message += `Please confirm my order dispatch. Thank you!`;
+  message += `Please confirm my order dispatch to Visakhapatnam / address. Thank you!`;
 
   const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
   window.open(encodedUrl, '_blank');
