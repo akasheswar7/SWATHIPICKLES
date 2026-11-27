@@ -468,68 +468,7 @@
         </div>
       </section>
 
-      <!-- OFFICIAL MENU CARDS SECTION -->
-      <section class="py-12 bg-[#FFF9EE] border-t border-[#E8DCC9]/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">Authentic Price Charts</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-[#26502B] mt-1 mb-2">
-              TENALI VARI SWATHI PICKLES MENUS
-            </h2>
-            <p class="text-stone-600 text-xs">
-              Tap any menu card below to inspect full prices & genuine weights!
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <!-- Menu 1 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-[#E8DCC9] shadow-sm hover:shadow-md transition-shadow">
-              <div class="aspect-[3/4] overflow-hidden bg-stone-100 cursor-pointer" onclick="openImageModal('images/menu_pickles.png')">
-                <img src="images/menu_pickles.png" alt="Pickles Menu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="p-4 text-center">
-                <h4 class="font-serif font-bold text-sm text-[#26502B]">Non-Veg & Veg Pickles (1KG)</h4>
-                <p class="text-[11px] text-stone-500 mt-0.5">Chicken, Mutton, Prawn, Avakaya, Lemon & Tomato</p>
-                <a href="https://wa.me/919515179496?text=Hi%20Swathi%20Pickles!%20I%20want%20to%20order%20from%20the%20Pickles%20Menu." target="_blank" class="mt-3 btn-whatsapp-pill text-xs w-full justify-center">
-                  <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
-                </a>
-              </div>
-            </div>
-
-            <!-- Menu 2 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-[#E8DCC9] shadow-sm hover:shadow-md transition-shadow">
-              <div class="aspect-[3/4] overflow-hidden bg-stone-100 cursor-pointer" onclick="openImageModal('images/menu_karam_podi.png')">
-                <img src="images/menu_karam_podi.png" alt="Karam Podi Menu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="p-4 text-center">
-                <h4 class="font-serif font-bold text-sm text-[#26502B]">Karam Podi (100 Grams)</h4>
-                <p class="text-[11px] text-stone-500 mt-0.5">Idly, Kandi, Garlic, Curry Leaf, Munagaku</p>
-                <a href="https://wa.me/919515179496?text=Hi%20Swathi%20Pickles!%20I%20want%20to%20order%20from%20the%20Karam%20Podi%20Menu." target="_blank" class="mt-3 btn-whatsapp-pill text-xs w-full justify-center">
-                  <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
-                </a>
-              </div>
-            </div>
-
-            <!-- Menu 3 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-[#E8DCC9] shadow-sm hover:shadow-md transition-shadow">
-              <div class="aspect-[3/4] overflow-hidden bg-stone-100 cursor-pointer" onclick="openImageModal('images/menu_masalas.png')">
-                <img src="images/menu_masalas.png" alt="Masala Powders Menu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="p-4 text-center">
-                <h4 class="font-serif font-bold text-sm text-[#26502B]">Masala Powders Menu</h4>
-                <p class="text-[11px] text-stone-500 mt-0.5">Chicken, Mutton, Biryani, Garam Masala, Rasam</p>
-                <a href="https://wa.me/919515179496?text=Hi%20Swathi%20Pickles!%20I%20want%20to%20order%20from%20the%20Masala%20Powders%20Menu." target="_blank" class="mt-3 btn-whatsapp-pill text-xs w-full justify-center">
-                  <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+      
 
     </div>
 
@@ -844,17 +783,7 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       IMAGE MODAL FOR MENU CARDS PREVIEW
-       ======================================================== -->
-  <div id="image-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="closeImageModal()">
-    <div class="relative max-w-lg w-full max-h-[90vh] flex items-center justify-center">
-      <button type="button" onclick="closeImageModal()" class="absolute -top-10 right-0 text-white text-2xl font-bold">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <img id="image-modal-src" src="" alt="Menu preview" class="w-full h-auto max-h-[85vh] object-contain rounded-xl shadow-2xl" />
-    </div>
-  </div>
+  
 
   <!-- ========================================================
        ONLINE CHECKOUT MODAL
@@ -966,20 +895,7 @@
       setTimeout(hideSplashScreen, 2400);
     });
 
-    function openImageModal(src) {
-      const modal = document.getElementById('image-modal');
-      const img = document.getElementById('image-modal-src');
-      if (modal && img) {
-        img.src = src;
-        modal.classList.remove('hidden');
-      }
-    }
-
-    function closeImageModal() {
-      const modal = document.getElementById('image-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-      }
+    
     }
 
     function toggleMobileMenu() {
