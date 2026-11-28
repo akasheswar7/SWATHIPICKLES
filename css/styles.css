@@ -98,6 +98,13 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  animation: splashFadeOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splashFadeOut {
+  0% { opacity: 1; visibility: visible; }
+  99% { opacity: 0; visibility: hidden; }
+  100% { opacity: 0; visibility: hidden; display: none; }
 }
 
 .splash-logo-box {

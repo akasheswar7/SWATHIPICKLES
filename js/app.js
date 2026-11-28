@@ -103,13 +103,17 @@ function initPageRouter() {
  */
 function hideSplashScreen() {
   const splash = document.getElementById('opening-splash');
-  if (!splash) return;
+  if (!splash || splash.classList.contains('splash-hidden')) return;
+  
+  // Immediately kill pointer events so the page is usable right away
+  splash.style.pointerEvents = 'none';
   splash.classList.add('splash-hidden');
-  // After the CSS transition ends, remove from DOM completely
-  splash.addEventListener('transitionend', () => {
+  
+  // Force display:none after transition ends (700ms safety net)
+  setTimeout(() => {
     splash.style.display = 'none';
     splash.setAttribute('aria-hidden', 'true');
-  }, { once: true });
+  }, 700);
 }
 
 // Auto-hide splash after 2.5 seconds
