@@ -50,15 +50,17 @@
 <body class="bg-[#FFF9EE] text-[#222222] antialiased selection:bg-[#FFC928] selection:text-stone-900">
 
   <!-- ========================================================
-       2-3 SECOND OPENING LOGO ANIMATION (SPLASH SCREEN)
+       INTRO ANIMATION (SPLASH SCREEN)
+       - Auto-hides quickly after 1.8s
+       - Tap / Click anywhere dismisses instantly
        ======================================================== -->
-  <div id="opening-splash" aria-hidden="false">
+  <div id="opening-splash" onclick="hideSplashScreen()" title="Click or tap anywhere to continue">
     <div class="relative flex flex-col items-center text-center p-6 splash-logo-box">
       <!-- Glowing Animated Ring behind Logo -->
       <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#FFC928]/40 via-[#F28C28]/30 to-[#477A36]/30 blur-xl splash-ring -z-10"></div>
       
-      <!-- Logo Image -->
-      <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white shadow-2xl p-2 border-4 border-[#FFC928] flex items-center justify-center overflow-hidden mb-5">
+      <!-- Official Logo Image -->
+      <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white shadow-2xl p-2 border-4 border-[#FFC928] flex items-center justify-center overflow-hidden mb-4">
         <img src="images/logo.png" alt="Tenali Vari Swathi Pickles Official Logo" class="w-full h-full object-contain" />
       </div>
 
@@ -66,28 +68,39 @@
       <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#B52222] font-cinzel mb-1">
         TENALI VARI
       </span>
-      <h2 class="font-serif font-black text-2xl sm:text-4xl text-[#26502B] tracking-wide mb-2">
+      <h2 class="font-serif font-black text-2xl sm:text-3xl text-[#26502B] tracking-wide mb-1">
         SWATHI PICKLES
       </h2>
-      <p class="text-xs sm:text-sm text-stone-600 font-medium max-w-xs">
+      <p class="text-xs text-stone-600 font-medium max-w-xs">
         Authentic Homemade Andhra Taste & Traditions
       </p>
-
-      <!-- Smooth Loading Pulse Indicator -->
-      <div class="w-24 h-1.5 bg-[#E8DCC9] rounded-full overflow-hidden mt-6">
-        <div class="h-full bg-gradient-to-r from-[#F28C28] to-[#26502B] rounded-full animate-pulse"></div>
-      </div>
 
       <!-- Skip Button -->
       <button 
         type="button" 
         onclick="hideSplashScreen()" 
-        class="mt-6 text-[11px] font-bold text-stone-400 hover:text-stone-700 uppercase tracking-wider underline cursor-pointer"
+        class="mt-5 text-[11px] font-bold text-stone-500 hover:text-stone-800 uppercase tracking-wider underline cursor-pointer"
       >
-        Skip ➔
+        Tap Anywhere to Enter ➔
       </button>
     </div>
   </div>
+
+  <script>
+    // Fail-safe immediate splash dismiss
+    function hideSplashScreen() {
+      const splash = document.getElementById('opening-splash');
+      if (splash && splash.style.display !== 'none') {
+        splash.style.opacity = '0';
+        splash.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 400);
+      }
+    }
+    // Auto-dismiss after 1.8 seconds (does not wait on slow networks!)
+    setTimeout(hideSplashScreen, 1800);
+  </script>
 
   <!-- ========================================================
        TOP HEADER / NAVIGATION
@@ -96,7 +109,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
       
       <!-- Brand Logo (Official Tenali Vari Swathi Pickles Logo) -->
-      <a href="#home" onclick="navigateToPage('home'); return false;" class="flex items-center gap-2.5 group">
+      <a href="#hero" class="flex items-center gap-2.5 group">
         <div class="h-12 w-12 sm:h-13 sm:w-13 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-full shadow-sm border-2 border-[#FFC928]/80 bg-white p-0.5">
           <img src="images/logo.png" alt="Swathi Pickles Logo" class="h-full w-full object-contain group-hover:scale-105 transition-transform" />
         </div>
@@ -110,41 +123,23 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation Menu: Home, About, Pickles, Contact Us -->
-      <nav class="hidden md:flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-700">
-        <button 
-          type="button"
-          data-page="home"
-          onclick="navigateToPage('home')" 
-          class="nav-tab-link bg-[#F28C28] text-white font-bold px-4 py-1.5 rounded-full shadow-sm transition-all cursor-pointer"
-        >
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-bold text-stone-700">
+        <a href="#hero" class="hover:text-[#F28C28] transition-colors py-1">
           Home
-        </button>
-        <button 
-          type="button"
-          data-page="about"
-          onclick="navigateToPage('about')" 
-          class="nav-tab-link px-4 py-1.5 rounded-full hover:text-[#F28C28] transition-all cursor-pointer"
-        >
-          About
-        </button>
-        <button 
-          type="button"
-          data-page="pickles"
-          onclick="navigateToPage('pickles')" 
-          class="nav-tab-link px-4 py-1.5 rounded-full hover:text-[#F28C28] transition-all cursor-pointer flex items-center gap-1"
-        >
-          <span>Pickles</span>
-          <span class="bg-[#B52222] text-white text-[9px] px-1.5 py-0.2 rounded-full">Menu</span>
-        </button>
-        <button 
-          type="button"
-          data-page="contact"
-          onclick="navigateToPage('contact')" 
-          class="nav-tab-link px-4 py-1.5 rounded-full hover:text-[#F28C28] transition-all cursor-pointer"
-        >
-          Contact Us
-        </button>
+        </a>
+        <a href="#pickles-section" class="hover:text-[#F28C28] transition-colors py-1 flex items-center gap-1">
+          Pickles & Podis <span class="bg-[#B52222] text-white text-[9px] px-1.5 py-0.2 rounded-full font-bold">Menu</span>
+        </a>
+        <a href="#order-form-section" class="hover:text-[#F28C28] transition-colors py-1">
+          Order Online
+        </a>
+        <a href="#about-section" class="hover:text-[#F28C28] transition-colors py-1">
+          About Us
+        </a>
+        <a href="#contact-section" class="hover:text-[#F28C28] transition-colors py-1">
+          Contact
+        </a>
       </nav>
 
       <!-- Right Actions: Cart Badge & WhatsApp Button -->
@@ -187,11 +182,12 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-nav-menu" class="hidden md:hidden border-t border-[#EADFCB] bg-[#FFF9EE] px-6 py-4 shadow-xl">
-      <div class="flex flex-col gap-2 font-bold text-stone-700 text-sm">
-        <button type="button" onclick="navigateToPage('home'); toggleMobileMenu();" class="text-left py-1.5 text-[#F28C28]">Home</button>
-        <button type="button" onclick="navigateToPage('about'); toggleMobileMenu();" class="text-left py-1.5 hover:text-[#F28C28]">About</button>
-        <button type="button" onclick="navigateToPage('pickles'); toggleMobileMenu();" class="text-left py-1.5 hover:text-[#F28C28]">Pickles & Podis Menu</button>
-        <button type="button" onclick="navigateToPage('contact'); toggleMobileMenu();" class="text-left py-1.5 hover:text-[#F28C28]">Contact Us</button>
+      <div class="flex flex-col gap-2.5 font-bold text-stone-700 text-sm">
+        <a href="#hero" class="mobile-link text-[#F28C28] py-1">Home</a>
+        <a href="#pickles-section" class="mobile-link hover:text-[#F28C28] py-1">Pickles & Podis Menu</a>
+        <a href="#order-form-section" class="mobile-link hover:text-[#F28C28] py-1">Order Online</a>
+        <a href="#about-section" class="mobile-link hover:text-[#F28C28] py-1">About Us</a>
+        <a href="#contact-section" class="mobile-link hover:text-[#F28C28] py-1">Contact Details</a>
         <div class="pt-2">
           <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order%20pickles." target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2.5">
             <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp (+91 95151 79496)
@@ -203,488 +199,465 @@
 
   <main>
     <!-- ========================================================
-         PAGE 1: HOME (CLEAN START PAGE WITH HERO, FORM & MENU CARDS)
-         (NO CLUTTERED 30 PICKLE CARDS ON THE FIRST PAGE!)
+         HERO SECTION
          ======================================================== -->
-    <div id="page-home" class="page-view">
-      
-      <!-- HERO SECTION -->
-      <section class="relative pt-6 pb-6 lg:pt-10 lg:pb-10 overflow-hidden bg-[#FFF9EE]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+    <section id="hero" class="relative pt-6 pb-6 lg:pt-10 lg:pb-10 overflow-hidden bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+          
+          <!-- LEFT SIDE: Content & Call-to-actions -->
+          <div class="lg:col-span-6 flex flex-col items-start text-left z-10">
             
-            <!-- LEFT SIDE: Content & Call-to-actions -->
-            <div class="lg:col-span-6 flex flex-col items-start text-left z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF9E5] border border-[#FFC928] text-xs font-bold text-[#26502B] mb-3 shadow-sm">
+              <span>🏺</span>
+              <span class="tracking-wide">TENALI VARI SWATHI PICKLES</span>
+              <span class="text-[#F28C28]">• Visakhapatnam</span>
+            </div>
+
+            <!-- Main Heading (Dark Green & Orange + Doodle Heart) -->
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.12] mb-3 text-[#26502B]">
+              Authentic Pickles,<br />
+              <span class="text-[#F28C28]">Traditional Taste &</span><br />
+              Homemade Love! <span class="font-doodle text-3xl sm:text-4xl font-normal text-[#477A36]">♡</span>
+            </h1>
+
+            <!-- Green Brush Banner Tagline -->
+            <div class="mb-4">
+              <span class="hero-tagline-brush font-serif text-xs sm:text-sm">
+                Every Jar Tells a Story of Tradition!
+              </span>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-lg mb-6">
+              Discover the authentic taste of Tenali Vari Swathi Pickles. Handcrafted in Sujatha Nagar, Visakhapatnam with ancestral recipes, farm-fresh ingredients, cold-pressed oils, and zero preservatives.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3.5 mb-7 w-full sm:w-auto">
+              <a 
+                href="#pickles-section" 
+                class="btn-ref-orange text-xs sm:text-sm shadow-md"
+              >
+                <span>VIEW PICKLES MENU</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+
+              <a 
+                href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." 
+                target="_blank" 
+                class="btn-ref-outline text-xs sm:text-sm"
+              >
+                <i class="fa-brands fa-whatsapp text-base text-[#477A36]"></i>
+                <span>WhatsApp Order</span>
+              </a>
+            </div>
+
+            <!-- 4 Feature Highlights with Vertical Dividers -->
+            <div class="w-full pt-4 border-t border-[#E8DCC9]/80 flex items-center justify-between gap-2 sm:gap-4 flex-wrap text-stone-800 text-[10px] sm:text-[11px] font-bold">
+              <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-house-chimney text-[#477A36] text-sm"></i>
+                <span class="leading-tight">Authentic<br />Homemade Taste</span>
+              </div>
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+              <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-leaf text-[#477A36] text-sm"></i>
+                <span class="leading-tight">Traditional<br />Recipes</span>
+              </div>
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+              <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-certificate text-[#477A36] text-sm"></i>
+                <span class="leading-tight">Quality<br />Ingredients</span>
+              </div>
+              <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
+              <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-heart text-[#F28C28] text-sm"></i>
+                <span class="leading-tight">Packed<br />With Love</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE: AUTHENTIC LOGO & MOUTH-WATERING PICKLE BOWL -->
+          <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
+            
+            <div class="relative w-full max-w-md bg-gradient-to-br from-[#FFFDF9] to-[#FFF3DE] p-6 rounded-3xl border-2 border-[#EADBCA] shadow-xl text-center">
               
-              <!-- Badge -->
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF9E5] border border-[#FFC928] text-xs font-bold text-[#26502B] mb-3 shadow-sm">
-                <span>🏺</span>
-                <span class="tracking-wide">TENALI VARI SWATHI PICKLES</span>
-                <span class="text-[#F28C28]">• Visakhapatnam</span>
+              <!-- Floating Authentic Seal Badge -->
+              <div class="absolute -top-3.5 right-6 bg-[#26502B] text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                <span>★</span> 100% Traditional Andhra Taste
               </div>
 
-              <!-- Main Heading (Dark Green & Orange + Doodle Heart) -->
-              <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.12] mb-3 text-[#26502B]">
-                Authentic Pickles,<br />
-                <span class="text-[#F28C28]">Traditional Taste &</span><br />
-                Homemade Love! <span class="font-doodle text-3xl sm:text-4xl font-normal text-[#477A36]">♡</span>
-              </h1>
-
-              <!-- Green Brush Banner Tagline -->
-              <div class="mb-4">
-                <span class="hero-tagline-brush font-serif text-xs sm:text-sm">
-                  Every Jar Tells a Story of Tradition!
-                </span>
+              <!-- Authentic Chicken Pickle Bowl -->
+              <div class="relative w-full rounded-2xl overflow-hidden shadow-lg border-2 border-white mb-4 bg-stone-50">
+                <img 
+                  src="images/authentic_pickle_bowl.png" 
+                  alt="Authentic Swathi Pickles Bowl" 
+                  class="w-full h-auto object-cover max-h-64 mx-auto" 
+                />
+                <div class="absolute bottom-2 left-2 right-2 bg-black/60 backdrop-blur-sm text-white py-1 px-3 rounded-lg text-center text-xs font-semibold">
+                  Spicy Boneless Chicken & Mutton Pickles Prepared Fresh
+                </div>
               </div>
 
-              <!-- Description -->
-              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-lg mb-6">
-                Discover the authentic taste of Tenali Vari Swathi Pickles. Handcrafted in Sujatha Nagar, Visakhapatnam with ancestral recipes, farm-fresh ingredients, cold-pressed oils, and zero preservatives.
-              </p>
-
-              <!-- Two Attractive Action Buttons -->
-              <div class="flex items-center gap-3.5 mb-7 w-full sm:w-auto">
-                <button 
-                  type="button" 
-                  onclick="navigateToPage('pickles')" 
-                  class="btn-ref-orange text-xs sm:text-sm shadow-md"
-                >
-                  <span>EXPLORE PICKLES MENU</span>
-                  <i class="fa-solid fa-arrow-right text-xs"></i>
-                </button>
-
-                <a 
-                  href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." 
-                  target="_blank" 
-                  class="btn-ref-outline text-xs sm:text-sm"
-                >
-                  <i class="fa-brands fa-whatsapp text-base text-[#477A36]"></i>
-                  <span>WhatsApp Order</span>
+              <!-- Brand Emblem & Quick Call -->
+              <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-[#E8DCC9]">
+                <div class="flex items-center gap-2.5 text-left">
+                  <img src="images/logo.png" alt="Swathi Pickles" class="w-11 h-11 object-contain" />
+                  <div>
+                    <div class="text-[10px] font-bold text-[#B52222] font-cinzel">TENALI VARI</div>
+                    <div class="font-serif font-black text-sm text-[#26502B]">SWATHI PICKLES</div>
+                    <div class="text-[10px] text-stone-500">Visakhapatnam, Sujathanagar</div>
+                  </div>
+                </div>
+                <a href="tel:+919515179496" class="btn-ref-orange text-xs !py-1.5 !px-3 whitespace-nowrap">
+                  <i class="fa-solid fa-phone text-xs"></i> Call Us
                 </a>
               </div>
 
-              <!-- 4 Feature Highlights with Vertical Dividers -->
-              <div class="w-full pt-4 border-t border-[#E8DCC9]/80 flex items-center justify-between gap-2 sm:gap-4 flex-wrap text-stone-800 text-[10px] sm:text-[11px] font-bold">
-                <div class="flex items-center gap-2">
-                  <i class="fa-solid fa-house-chimney text-[#477A36] text-sm"></i>
-                  <span class="leading-tight">Authentic<br />Homemade Taste</span>
-                </div>
-                <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
-                <div class="flex items-center gap-2">
-                  <i class="fa-solid fa-leaf text-[#477A36] text-sm"></i>
-                  <span class="leading-tight">Traditional<br />Recipes</span>
-                </div>
-                <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
-                <div class="flex items-center gap-2">
-                  <i class="fa-solid fa-certificate text-[#477A36] text-sm"></i>
-                  <span class="leading-tight">Quality<br />Ingredients</span>
-                </div>
-                <div class="h-6 w-[1px] bg-[#D8CCBA]"></div>
-                <div class="flex items-center gap-2">
-                  <i class="fa-solid fa-heart text-[#F28C28] text-sm"></i>
-                  <span class="leading-tight">Packed<br />With Love</span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- RIGHT SIDE: AUTHENTIC LOGO & MOUTH-WATERING PICKLE BOWL (REPLACED GENERIC JARS!) -->
-            <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
-              
-              <div class="relative w-full max-w-md bg-gradient-to-br from-[#FFFDF9] to-[#FFF3DE] p-6 rounded-3xl border-2 border-[#EADBCA] shadow-xl text-center">
-                
-                <!-- Floating Authentic Seal Badge -->
-                <div class="absolute -top-3.5 right-6 bg-[#26502B] text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
-                  <span>★</span> 100% Traditional Andhra Taste
-                </div>
-
-                <!-- Authentic Chicken Pickle Bowl Cropped from Official Poster -->
-                <div class="relative w-full rounded-2xl overflow-hidden shadow-lg border-2 border-white mb-4 bg-stone-50">
-                  <img 
-                    src="images/authentic_pickle_bowl.png" 
-                    alt="Authentic Swathi Pickles Bowl" 
-                    class="w-full h-auto object-cover max-h-64 mx-auto"
-                  />
-                  <div class="absolute bottom-2 left-2 right-2 bg-black/60 backdrop-blur-sm text-white py-1 px-3 rounded-lg text-center text-xs font-semibold">
-                    Spicy Boneless Chicken & Mutton Pickles Prepared Fresh
-                  </div>
-                </div>
-
-                <!-- Brand Emblem & Quick Call -->
-                <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-[#E8DCC9]">
-                  <div class="flex items-center gap-2.5 text-left">
-                    <img src="images/logo.png" alt="Swathi Pickles" class="w-11 h-11 object-contain" />
-                    <div>
-                      <div class="text-[10px] font-bold text-[#B52222] font-cinzel">TENALI VARI</div>
-                      <div class="font-serif font-black text-sm text-[#26502B]">SWATHI PICKLES</div>
-                      <div class="text-[10px] text-stone-500">Visakhapatnam, Sujathanagar</div>
-                    </div>
-                  </div>
-                  <a href="tel:+919515179496" class="btn-ref-orange text-xs !py-1.5 !px-3 whitespace-nowrap">
-                    <i class="fa-solid fa-phone text-xs"></i> Call Us
-                  </a>
-                </div>
-
-              </div>
-
             </div>
 
           </div>
+
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5 CATEGORY SHORTCUT CARDS -->
-      <section class="py-4 bg-[#FFF9EE]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            
-            <button type="button" onclick="navigateToPage('pickles'); setCategory('veg');" class="ref-cat-card bg-[#EEF8EC] border border-[#D5EBD1] hover:border-[#477A36] group text-left">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#477A36] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm">🥭</div>
-                <div>
-                  <h3 class="font-serif font-bold text-sm text-[#26502B] leading-tight">Veg Pickles</h3>
-                  <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Avakaya, Tomato, Lemon.</p>
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-right text-stone-400 text-xs"></i>
-            </button>
-
-            <button type="button" onclick="navigateToPage('pickles'); setCategory('non-veg');" class="ref-cat-card bg-[#FFF2E7] border border-[#FCDDC6] hover:border-[#F28C28] group text-left">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#F28C28] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm">🍗</div>
-                <div>
-                  <h3 class="font-serif font-bold text-sm text-[#9A4200] leading-tight">Non-Veg Pickles</h3>
-                  <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Chicken, Mutton, Prawn.</p>
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-right text-stone-400 text-xs"></i>
-            </button>
-
-            <button type="button" onclick="navigateToPage('pickles'); setCategory('podi');" class="ref-cat-card bg-[#FFF9E5] border border-[#FBEABA] hover:border-[#FFC928] group text-left">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#FFC928] text-[#3B2C00] flex items-center justify-center text-base flex-shrink-0 shadow-sm">🌿</div>
-                <div>
-                  <h3 class="font-serif font-bold text-sm text-[#5B4800] leading-tight">Karam Podi</h3>
-                  <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Idly, Kandi, Garlic Podi.</p>
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-right text-stone-400 text-xs"></i>
-            </button>
-
-            <button type="button" onclick="navigateToPage('pickles'); setCategory('masala')" class="ref-cat-card bg-[#FDECEF] border border-[#FAD3DB] hover:border-[#B52222] group text-left">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#B52222] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm">🥣</div>
-                <div>
-                  <h3 class="font-serif font-bold text-sm text-[#801414] leading-tight">Masala Powders</h3>
-                  <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Biryani, Garam Masala.</p>
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-right text-stone-400 text-xs"></i>
-            </button>
-
-            <button type="button" onclick="navigateToPage('about')" class="ref-cat-card bg-[#EFF8ED] border border-[#D7EED3] hover:border-[#477A36] group text-left">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#477A36] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm">❤️</div>
-                <div>
-                  <h3 class="font-serif font-bold text-sm text-[#26502B] leading-tight">Our Story</h3>
-                  <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Tenali Vari Tradition.</p>
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-right text-stone-400 text-xs"></i>
-            </button>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- BRAND HIGHLIGHT STRIP -->
-      <section class="py-3 bg-[#FFF9EE]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="ref-brand-strip flex items-center justify-between flex-wrap gap-y-2 gap-x-4 text-xs sm:text-sm font-bold text-stone-800">
-            <span class="text-[#477A36] text-base">🌿</span>
-            <div class="flex items-center gap-1.5"><i class="fa-solid fa-leaf text-[#477A36]"></i><span class="font-serif text-[#26502B]">Homemade Goodness</span></div>
-            <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
-            <div class="flex items-center gap-1.5"><i class="fa-solid fa-heart text-[#F28C28]"></i><span class="font-serif text-[#26502B]">Traditional Flavours</span></div>
-            <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
-            <div class="flex items-center gap-1.5"><i class="fa-solid fa-seedling text-[#477A36]"></i><span class="font-serif text-[#26502B]">Made With Love</span></div>
-            <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
-            <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[#FFC928]"></i><span class="font-serif text-[#26502B]">Quality Ingredients</span></div>
-            <span class="text-[#477A36] text-base">🌿</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- FIRST PAGE ORDER & ENQUIRY FORM (USER'S EXACT REQUEST: "FIRST PAGE AND FORM") -->
-      <section class="py-10 bg-[#FFFDF9] border-t border-[#E8DCC9]/80">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ========================================================
+         CATEGORY SHORTCUT CARDS
+         ======================================================== -->
+    <section class="py-4 bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCC9] shadow-lg">
-            
-            <div class="text-center mb-6">
-              <span class="text-xs font-bold text-[#B52222] uppercase tracking-wider font-cinzel">Fast Direct Order</span>
-              <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-[#26502B] mt-1">
-                ORDER NOW FOR DOORSTEP DELIVERY
-              </h2>
-              <p class="text-xs sm:text-sm text-stone-500 mt-1">
-                Delivered across Visakhapatnam & Express Courier throughout India!
+          <button type="button" onclick="setCategoryAndScroll('non-veg')" class="ref-cat-card bg-[#FFF2E7] border border-[#FCDDC6] hover:border-[#F28C28] group text-left cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#F28C28] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm">🍗</div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#9A4200] leading-tight">Non-Veg Pickles</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Chicken, Mutton, Prawn.</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-stone-400 text-xs"></i>
+          </button>
+
+          <button type="button" onclick="setCategoryAndScroll('veg')" class="ref-cat-card bg-[#EEF8EC] border border-[#D5EBD1] hover:border-[#477A36] group text-left cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#477A36] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm">🥭</div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#26502B] leading-tight">Veg Pickles</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Avakaya, Tomato, Lemon.</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-stone-400 text-xs"></i>
+          </button>
+
+          <button type="button" onclick="setCategoryAndScroll('podi')" class="ref-cat-card bg-[#FFF9E5] border border-[#FBEABA] hover:border-[#FFC928] group text-left cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#FFC928] text-[#3B2C00] flex items-center justify-center text-base flex-shrink-0 shadow-sm">🌿</div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#5B4800] leading-tight">Karam Podi</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Idly, Kandi, Garlic Podi.</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-stone-400 text-xs"></i>
+          </button>
+
+          <button type="button" onclick="setCategoryAndScroll('masala')" class="ref-cat-card bg-[#FDECEF] border border-[#FAD3DB] hover:border-[#B52222] group text-left cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-[#B52222] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm">🥣</div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#801414] leading-tight">Masala Powders</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">Biryani, Garam Masala.</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-stone-400 text-xs"></i>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND HIGHLIGHT STRIP -->
+    <section class="py-3 bg-[#FFF9EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="ref-brand-strip flex items-center justify-between flex-wrap gap-y-2 gap-x-4 text-xs sm:text-sm font-bold text-stone-800">
+          <span class="text-[#477A36] text-base">🌿</span>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-leaf text-[#477A36]"></i><span class="font-serif text-[#26502B]">Homemade Goodness</span></div>
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-heart text-[#F28C28]"></i><span class="font-serif text-[#26502B]">Traditional Flavours</span></div>
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-seedling text-[#477A36]"></i><span class="font-serif text-[#26502B]">Made With Love</span></div>
+          <div class="h-4 w-[1px] bg-[#D8CCBA] hidden sm:block"></div>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[#FFC928]"></i><span class="font-serif text-[#26502B]">Quality Ingredients</span></div>
+          <span class="text-[#477A36] text-base">🌿</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         COMPLETE PICKLES & PODIS CATALOG (ALWAYS VISIBLE & WORKING!)
+         ======================================================== -->
+    <section id="pickles-section" class="py-12 sm:py-16 bg-[#FFFDF9] border-t border-[#E8DCC9]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">TENALI VARI SPECIALS</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
+            OUR AUTHENTIC MENU & STORE
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm">
+            Select weight & order fresh! Non-Veg & Veg Pickles, Karam Podis & Masalas.
+          </p>
+        </div>
+
+        <!-- Filter Tabs & Search Bar -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+          
+          <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+            <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-[#26502B] text-white shadow-sm whitespace-nowrap cursor-pointer" data-cat="all">
+              All Items
+            </button>
+            <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FFF2E7] border border-[#E5D9C5] whitespace-nowrap cursor-pointer" data-cat="non-veg">
+              🍗 Non-Veg Pickles
+            </button>
+            <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#EEF8EC] border border-[#E5D9C5] whitespace-nowrap cursor-pointer" data-cat="veg">
+              🥭 Veg Pickles
+            </button>
+            <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FFF9E5] border border-[#E5D9C5] whitespace-nowrap cursor-pointer" data-cat="podi">
+              🌿 Karam Podi (100g)
+            </button>
+            <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FDECEF] border border-[#E5D9C5] whitespace-nowrap cursor-pointer" data-cat="masala">
+              🥣 Masala Powders
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-64 flex-shrink-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Search chicken, avakaya, podi..." 
+              class="w-full pl-9 pr-4 py-2 text-xs bg-white border border-[#E5D9C5] rounded-full focus:outline-none focus:border-[#477A36] shadow-sm text-stone-800"
+            />
+          </div>
+
+        </div>
+
+        <!-- Products Grid (Rendered via js/app.js) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         ORDER & ENQUIRY FORM FOR DOORSTEP DELIVERY
+         ======================================================== -->
+    <section id="order-form-section" class="py-12 bg-[#FFF9EE] border-t border-[#E8DCC9]/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCC9] shadow-lg">
+          
+          <div class="text-center mb-6">
+            <span class="text-xs font-bold text-[#B52222] uppercase tracking-wider font-cinzel">Quick Ordering</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-[#26502B] mt-1">
+              DOORSTEP DELIVERY IN VISAKHAPATNAM
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">
+              Express door delivery in Visakhapatnam & speed courier pan-India!
+            </p>
+          </div>
+
+          <!-- Order Form -->
+          <form id="home-order-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Your Full Name *</label>
+                <input type="text" id="home-name" required placeholder="e.g. Ramesh Varma" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Phone Number *</label>
+                <input type="tel" id="home-phone" required placeholder="+91 95151 XXXXX" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/40" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Delivery Colony / Area (Visakhapatnam or other city) *</label>
+              <input type="text" id="home-city" required placeholder="e.g. Sujatha Nagar, Gajuwaka, MVP Colony, or outstation" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/40" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Items & Quantities Needed *</label>
+              <textarea id="home-items" rows="3" required placeholder="e.g. 1kg Chicken Boneless Pickle (₹1200), 500g Avakaya (₹270), 100g Kandi Podi (₹65)..." class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/40"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button type="submit" class="flex-1 btn-whatsapp-pill text-xs sm:text-sm font-bold justify-center !py-3 shadow-md">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Send Order on WhatsApp (+91 95151 79496)
+              </button>
+              <a href="tel:+919515179496" class="btn-ref-outline text-xs sm:text-sm font-bold justify-center !py-3">
+                <i class="fa-solid fa-phone text-xs text-[#477A36]"></i> Call +91 95151 79496
+              </a>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         ABOUT US SECTION
+         ======================================================== -->
+    <section id="about-section" class="py-14 sm:py-18 bg-[#FFFDF9] border-t border-[#E8DCC9]/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">OUR TRADITION</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
+            ABOUT SWATHI PICKLES
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm">
+            Generations of authentic Andhra pickle-making craft.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 sm:p-10 rounded-3xl border border-[#E8DCC9] shadow-sm space-y-6">
+          
+          <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-stone-200">
+            <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white p-2 border-4 border-[#FFC928] overflow-hidden flex-shrink-0 shadow-md">
+              <img src="images/logo.png" alt="Tenali Vari Swathi Pickles" class="w-full h-full object-contain" />
+            </div>
+            <div class="text-center sm:text-left">
+              <span class="text-xs font-bold text-[#B52222] uppercase tracking-wider font-cinzel">Handcrafted With Pride</span>
+              <h3 class="font-serif font-black text-2xl text-[#26502B] mt-0.5">TENALI VARI SWATHI PICKLES</h3>
+              <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                Located in Sujatha Nagar, Visakhapatnam, we specialize in authentic Andhra homemade pickles, rich stone-ground karam podis, and aromatic curry masala powders prepared with the ancestral culinary wisdom of Tenali.
               </p>
             </div>
+          </div>
 
-            <!-- Home Fast Order Form -->
-            <form id="home-order-form" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Your Full Name *</label>
-                  <input type="text" id="home-name" required placeholder="e.g. Ramesh Varma" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/30" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Phone Number *</label>
-                  <input type="tel" id="home-phone" required placeholder="+91 95151 XXXXX" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/30" />
-                </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-[#EEF8EC] border border-[#D5EBD1] text-center">
+              <div class="text-2xl mb-1">🍗</div>
+              <h4 class="font-bold text-xs text-[#26502B]">Fresh Quality Meats</h4>
+              <p class="text-[11px] text-stone-600 mt-1">Farm chicken, tender mutton, and fresh sea-caught coastal prawns.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FFF9E5] border border-[#FBEABA] text-center">
+              <div class="text-2xl mb-1">🛢️</div>
+              <h4 class="font-bold text-xs text-[#5B4800]">Cold-Pressed Oils</h4>
+              <p class="text-[11px] text-stone-600 mt-1">100% pure unrefined groundnut and sesame oils with zero chemical additives.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FFF2E7] border border-[#FCDDC6] text-center">
+              <div class="text-2xl mb-1">📦</div>
+              <h4 class="font-bold text-xs text-[#9A4200]">Doorstep Delivery</h4>
+              <p class="text-[11px] text-stone-600 mt-1">Leak-proof sealed containers delivered in Visakhapatnam & Pan-India.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT & ORDERING SECTION
+         ======================================================== -->
+    <section id="contact-section" class="py-14 bg-[#FFF9EE] border-t border-[#E8DCC9]/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">GET IN TOUCH</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
+            CONTACT SWATHI PICKLES
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm">
+            We are available everyday for your pickle orders and delivery enquiries.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          
+          <div class="md:col-span-5 bg-white p-6 rounded-3xl border border-[#E8DCC9] shadow-sm space-y-5">
+            <h3 class="font-serif font-bold text-base text-stone-900 border-b border-stone-200 pb-2">
+              Location & Ordering
+            </h3>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#EEF8EC] text-[#477A36] flex items-center justify-center text-base flex-shrink-0">
+                <i class="fa-brands fa-whatsapp"></i>
               </div>
-
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">Delivery Area / City (Visakhapatnam or other) *</label>
-                <input type="text" id="home-city" required placeholder="e.g. Sujatha Nagar, Gajuwaka, MVP Colony, or other city" class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/30" />
+                <span class="text-[10px] font-bold text-stone-500 uppercase">Phone & WhatsApp</span>
+                <div class="font-bold text-stone-900 text-sm">
+                  <a href="tel:+919515179496" class="hover:text-[#477A36]">+91 95151 79496</a>
+                </div>
+                <div class="text-[10px] text-stone-500">Fast replies on WhatsApp</div>
               </div>
+            </div>
 
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#FFF9E5] text-[#FFC928] flex items-center justify-center text-base flex-shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">Items & Quantities Needed *</label>
-                <textarea id="home-items" rows="3" required placeholder="e.g. 1kg Chicken Boneless Pickle (₹1200), 500g Avakaya (₹270), 100g Kandi Podi (₹65)..." class="w-full px-3.5 py-2.5 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36] bg-[#FFF9EE]/30"></textarea>
+                <span class="text-[10px] font-bold text-stone-500 uppercase">Kitchen Location</span>
+                <div class="text-xs text-stone-800 font-semibold leading-relaxed">
+                  Sujatha Nagar, Visakhapatnam, Andhra Pradesh, India
+                </div>
+                <div class="text-[10px] text-stone-500 mt-0.5">Orders delivered across Visakhapatnam & Pan-India courier</div>
               </div>
+            </div>
 
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                <button type="submit" class="flex-1 btn-whatsapp-pill text-xs sm:text-sm font-bold justify-center !py-3 shadow-md">
-                  <i class="fa-brands fa-whatsapp text-lg"></i> Send Order on WhatsApp (+91 95151 79496)
-                </button>
-                <button type="button" onclick="navigateToPage('pickles')" class="btn-ref-outline text-xs sm:text-sm font-bold justify-center !py-3">
-                  <i class="fa-solid fa-list text-xs"></i> View Full Item Catalog
-                </button>
+            <div class="pt-3 border-t border-stone-200">
+              <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2.5">
+                <i class="fa-brands fa-whatsapp text-base"></i> Open WhatsApp Chat
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-white p-6 rounded-3xl border border-[#E8DCC9] shadow-sm">
+            <h3 class="font-serif font-bold text-base text-stone-900 mb-1">Send a Message</h3>
+            <p class="text-xs text-stone-500 mb-4">Have special dietary needs or want bulk gift packs? Write to us.</p>
+
+            <form id="contact-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
+                <input type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
               </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Phone Number (WhatsApp) *</label>
+                <input type="tel" required placeholder="+91 95151 XXXXX" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Message / Items Required *</label>
+                <textarea rows="3" required placeholder="Tell us which pickles, quantity, or questions..." class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]"></textarea>
+              </div>
+              <button type="submit" class="btn-ref-orange w-full text-xs font-bold py-2.5">
+                <i class="fa-regular fa-paper-plane"></i>
+                <span>Submit Message</span>
+              </button>
             </form>
-
           </div>
 
         </div>
-      </section>
 
-      
-
-    </div>
-
-    <!-- ========================================================
-         PAGE 2: PICKLES & PODIS CATALOG (DEDICATED STORE PAGE)
-         ======================================================== -->
-    <div id="page-pickles" class="page-view hidden">
-      <section class="py-10 bg-[#FFF9EE]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">TENALI VARI SWATHI PICKLES</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
-              PICKLES & PODIS MENU
-            </h2>
-            <p class="text-stone-600 text-xs sm:text-sm">
-              Authentic pricing directly from our Visakhapatnam kitchen. Choose weight & click ORDER!
-            </p>
-          </div>
-
-          <!-- Category Filter Pills & Search Bar -->
-          <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-              <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-[#26502B] text-white shadow-sm whitespace-nowrap" data-cat="all">
-                All Items
-              </button>
-              <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FFF2E7] border border-[#E5D9C5] whitespace-nowrap" data-cat="non-veg">
-                🍗 Non-Veg Pickles
-              </button>
-              <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#EEF8EC] border border-[#E5D9C5] whitespace-nowrap" data-cat="veg">
-                🥭 Veg Pickles
-              </button>
-              <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FFF9E5] border border-[#E5D9C5] whitespace-nowrap" data-cat="podi">
-                🌿 Karam Podi (100g)
-              </button>
-              <button type="button" class="category-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-stone-700 hover:bg-[#FDECEF] border border-[#E5D9C5] whitespace-nowrap" data-cat="masala">
-                🥣 Masala Powders
-              </button>
-            </div>
-
-            <!-- Search -->
-            <div class="relative w-full md:w-64 flex-shrink-0">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-              <input type="text" id="search-input" placeholder="Search chicken, avakaya, podi..." class="w-full pl-9 pr-4 py-2 text-xs bg-white border border-[#E5D9C5] rounded-full focus:outline-none focus:border-[#477A36] shadow-sm text-stone-800" />
-            </div>
-          </div>
-
-          <!-- Products Grid -->
-          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Rendered by app.js -->
-          </div>
-
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================================
-         PAGE 3: ABOUT US (DEDICATED ABOUT PAGE)
-         ======================================================== -->
-    <div id="page-about" class="page-view hidden">
-      <section class="py-12 sm:py-18 bg-[#FFF9EE]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">OUR TRADITION</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
-              ABOUT SWATHI PICKLES
-            </h2>
-            <p class="text-stone-600 text-xs sm:text-sm">
-              Generations of authentic Andhra pickle-making craft.
-            </p>
-          </div>
-
-          <div class="bg-white p-6 sm:p-10 rounded-3xl border border-[#E8DCC9] shadow-sm space-y-6">
-            
-            <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-stone-200">
-              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white p-2 border-4 border-[#FFC928] overflow-hidden flex-shrink-0 shadow-md">
-                <img src="images/logo.png" alt="Tenali Vari Swathi Pickles" class="w-full h-full object-contain" />
-              </div>
-              <div class="text-center sm:text-left">
-                <span class="text-xs font-bold text-[#B52222] uppercase tracking-wider font-cinzel">Handcrafted With Pride</span>
-                <h3 class="font-serif font-black text-2xl text-[#26502B] mt-0.5">TENALI VARI SWATHI PICKLES</h3>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Located in Sujatha Nagar, Visakhapatnam, we specialize in authentic Andhra homemade pickles, rich stone-ground karam podis, and aromatic curry masala powders prepared with the ancestral culinary wisdom of Tenali.
-                </p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div class="p-4 rounded-2xl bg-[#EEF8EC] border border-[#D5EBD1] text-center">
-                <div class="text-2xl mb-1">🍗</div>
-                <h4 class="font-bold text-xs text-[#26502B]">Fresh Quality Meats</h4>
-                <p class="text-[11px] text-stone-600 mt-1">Farm chicken, tender mutton, and fresh sea-caught coastal prawns.</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-[#FFF9E5] border border-[#FBEABA] text-center">
-                <div class="text-2xl mb-1">🛢️</div>
-                <h4 class="font-bold text-xs text-[#5B4800]">Cold-Pressed Oils</h4>
-                <p class="text-[11px] text-stone-600 mt-1">100% pure unrefined groundnut and sesame oils with zero chemical additives.</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-[#FFF2E7] border border-[#FCDDC6] text-center">
-                <div class="text-2xl mb-1">📦</div>
-                <h4 class="font-bold text-xs text-[#9A4200]">Doorstep Delivery</h4>
-                <p class="text-[11px] text-stone-600 mt-1">Leak-proof sealed containers delivered in Visakhapatnam & Pan-India.</p>
-              </div>
-            </div>
-
-            <div class="pt-4 text-center">
-              <button type="button" onclick="navigateToPage('pickles')" class="btn-ref-orange text-xs !px-6">
-                <span>View Pickles & Podis Menu</span>
-                <i class="fa-solid fa-arrow-right text-xs"></i>
-              </button>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================================
-         PAGE 4: CONTACT US (DEDICATED CONTACT PAGE)
-         ======================================================== -->
-    <div id="page-contact" class="page-view hidden">
-      <section class="py-12 bg-[#FFF9EE]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">GET IN TOUCH</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#26502B] mt-1 mb-2">
-              CONTACT SWATHI PICKLES
-            </h2>
-            <p class="text-stone-600 text-xs sm:text-sm">
-              We are available everyday for your pickle orders and delivery enquiries.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            
-            <div class="md:col-span-5 bg-white p-6 rounded-3xl border border-[#E8DCC9] shadow-sm space-y-5">
-              <h3 class="font-serif font-bold text-base text-stone-900 border-b border-stone-200 pb-2">
-                Location & Ordering
-              </h3>
-
-              <div class="flex items-start gap-3">
-                <div class="w-9 h-9 rounded-full bg-[#EEF8EC] text-[#477A36] flex items-center justify-center text-base flex-shrink-0">
-                  <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-stone-500 uppercase">Phone & WhatsApp</span>
-                  <div class="font-bold text-stone-900 text-sm">
-                    <a href="tel:+919515179496" class="hover:text-[#477A36]">+91 95151 79496</a>
-                  </div>
-                  <div class="text-[10px] text-stone-500">Fast replies on WhatsApp</div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-9 h-9 rounded-full bg-[#FFF9E5] text-[#FFC928] flex items-center justify-center text-base flex-shrink-0">
-                  <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-stone-500 uppercase">Kitchen Location</span>
-                  <div class="text-xs text-stone-800 font-semibold leading-relaxed">
-                    Sujatha Nagar, Visakhapatnam, Andhra Pradesh, India
-                  </div>
-                  <div class="text-[10px] text-stone-500 mt-0.5">Orders delivered across Visakhapatnam & Pan-India courier</div>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-stone-200">
-                <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2.5">
-                  <i class="fa-brands fa-whatsapp text-base"></i> Open WhatsApp Chat
-                </a>
-              </div>
-            </div>
-
-            <div class="md:col-span-7 bg-white p-6 rounded-3xl border border-[#E8DCC9] shadow-sm">
-              <h3 class="font-serif font-bold text-base text-stone-900 mb-1">Send a Message</h3>
-              <p class="text-xs text-stone-500 mb-4">Have special dietary needs or want bulk gift packs? Write to us.</p>
-
-              <form id="contact-form" class="space-y-3.5">
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
-                  <input type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Phone Number (WhatsApp) *</label>
-                  <input type="tel" required placeholder="+91 95151 XXXXX" class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Message / Items Required *</label>
-                  <textarea rows="3" required placeholder="Tell us which pickles, quantity, or questions..." class="w-full px-3.5 py-2 text-xs border border-[#E5D9C5] rounded-xl focus:outline-none focus:border-[#477A36]"></textarea>
-                </div>
-                <button type="submit" class="btn-ref-orange w-full text-xs font-bold py-2.5">
-                  <i class="fa-regular fa-paper-plane"></i>
-                  <span>Submit Message</span>
-                </button>
-              </form>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========================================================
-       FOOTER (MATCHING USER'S GREEN FOOTER BAR REFERENCE)
+       FOOTER
        ======================================================== -->
   <footer class="bg-[#1C3B20] text-white pt-8 pb-6 border-t-4 border-[#FFC928]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col md:flex-row items-center justify-between pb-6 border-b border-emerald-900/60 gap-4 text-center md:text-left">
         
-        <!-- Logo & Brand Name in Footer -->
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow">
             <img src="images/logo.png" alt="Swathi Pickles" class="h-full w-full object-contain" />
@@ -695,15 +668,14 @@
           </div>
         </div>
 
-        <!-- Navigation Links -->
         <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-stone-200 font-semibold">
-          <button type="button" onclick="navigateToPage('home')" class="hover:text-[#FFC928] transition-colors">Home</button>
-          <button type="button" onclick="navigateToPage('about')" class="hover:text-[#FFC928] transition-colors">About</button>
-          <button type="button" onclick="navigateToPage('pickles')" class="hover:text-[#FFC928] transition-colors">Pickles Catalog</button>
-          <button type="button" onclick="navigateToPage('contact')" class="hover:text-[#FFC928] transition-colors">Contact</button>
+          <a href="#hero" class="hover:text-[#FFC928] transition-colors">Home</a>
+          <a href="#pickles-section" class="hover:text-[#FFC928] transition-colors">Pickles & Podis</a>
+          <a href="#order-form-section" class="hover:text-[#FFC928] transition-colors">Order Online</a>
+          <a href="#about-section" class="hover:text-[#FFC928] transition-colors">About Us</a>
+          <a href="#contact-section" class="hover:text-[#FFC928] transition-colors">Contact</a>
         </div>
 
-        <!-- Social Icons -->
         <div class="flex items-center gap-3">
           <a href="https://wa.me/919515179496" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#477A36] flex items-center justify-center text-xs transition-colors" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28C28] flex items-center justify-center text-xs transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -711,7 +683,6 @@
 
       </div>
 
-      <!-- Bottom Copyright & Location -->
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-2 text-center sm:text-left">
         <div>
           © 2026 <strong>SWATHI PICKLES</strong>. Purely Homemade & 100% Natural Traditional Foods.
@@ -725,17 +696,17 @@
   </footer>
 
   <!-- ========================================================
-       MOBILE FIXED BOTTOM APP BAR (APP-LIKE EXPERIENCE)
+       MOBILE FIXED BOTTOM APP BAR
        ======================================================== -->
   <nav class="mobile-bottom-bar md:hidden" aria-label="Mobile Bottom Navigation">
-    <button type="button" data-page="home" onclick="navigateToPage('home')" class="mobile-bottom-tab active">
+    <a href="#hero" class="mobile-bottom-tab active">
       <i class="fa-solid fa-house"></i>
       <span>Home</span>
-    </button>
-    <button type="button" data-page="pickles" onclick="navigateToPage('pickles')" class="mobile-bottom-tab">
+    </a>
+    <a href="#pickles-section" class="mobile-bottom-tab">
       <i class="fa-solid fa-jar"></i>
       <span>Pickles</span>
-    </button>
+    </a>
     <button type="button" class="mobile-bottom-tab cart-open-trigger relative">
       <i class="fa-solid fa-cart-shopping"></i>
       <span>Cart</span>
@@ -743,10 +714,10 @@
         0
       </span>
     </button>
-    <button type="button" data-page="contact" onclick="navigateToPage('contact')" class="mobile-bottom-tab">
+    <a href="#contact-section" class="mobile-bottom-tab">
       <i class="fa-solid fa-phone"></i>
       <span>Contact</span>
-    </button>
+    </a>
     <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." target="_blank" class="mobile-bottom-tab text-[#477A36]">
       <i class="fa-brands fa-whatsapp text-lg"></i>
       <span>Order</span>
@@ -759,7 +730,6 @@
   <div id="cart-drawer-overlay" class="cart-drawer-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
     <div class="cart-drawer-panel w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
       
-      <!-- Cart Header -->
       <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-[#FFF9EE]">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-basket-shopping text-[#26502B]"></i>
@@ -770,20 +740,16 @@
         </button>
       </div>
 
-      <!-- Cart Items Body -->
       <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-4 space-y-3">
-        <!-- Rendered dynamically via js/app.js -->
+        <!-- Rendered dynamically -->
       </div>
 
-      <!-- Cart Summary & Actions -->
       <div id="cart-drawer-summary" class="p-4 border-t border-stone-200 bg-[#FFF9EE]">
-        <!-- Rendered dynamically via js/app.js -->
+        <!-- Rendered dynamically -->
       </div>
 
     </div>
   </div>
-
-  
 
   <!-- ========================================================
        ONLINE CHECKOUT MODAL
@@ -871,7 +837,7 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp Action -->
+  <!-- Floating WhatsApp Action Button -->
   <a 
     href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order." 
     target="_blank"
@@ -881,23 +847,8 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Splash Screen & Menu Modal Scripts -->
+  <!-- Mobile Menu Script Toggle -->
   <script>
-    function hideSplashScreen() {
-      const splash = document.getElementById('opening-splash');
-      if (splash) {
-        splash.classList.add('splash-hidden');
-      }
-    }
-
-    // Auto-hide opening animation after 2.4 seconds
-    window.addEventListener('load', () => {
-      setTimeout(hideSplashScreen, 2400);
-    });
-
-    
-    }
-
     function toggleMobileMenu() {
       const mobileMenu = document.getElementById('mobile-nav-menu');
       if (mobileMenu) {
@@ -905,12 +856,27 @@
       }
     }
 
-    // Mobile nav toggle
+    function setCategoryAndScroll(cat) {
+      if (typeof setCategory === 'function') {
+        setCategory(cat);
+      }
+      const section = document.getElementById('pickles-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const mobileBtn = document.getElementById('mobile-menu-btn');
       if (mobileBtn) {
         mobileBtn.addEventListener('click', toggleMobileMenu);
       }
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const mobileMenu = document.getElementById('mobile-nav-menu');
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+        });
+      });
     });
   </script>
 
