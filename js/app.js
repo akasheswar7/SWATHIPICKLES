@@ -99,6 +99,23 @@ function initPageRouter() {
 }
 
 /**
+ * SPLASH SCREEN - Auto-dismiss after 2.5s, also manually skippable
+ */
+function hideSplashScreen() {
+  const splash = document.getElementById('opening-splash');
+  if (!splash) return;
+  splash.classList.add('splash-hidden');
+  // After the CSS transition ends, remove from DOM completely
+  splash.addEventListener('transitionend', () => {
+    splash.style.display = 'none';
+    splash.setAttribute('aria-hidden', 'true');
+  }, { once: true });
+}
+
+// Auto-hide splash after 2.5 seconds
+setTimeout(hideSplashScreen, 2500);
+
+/**
  * Initialize default weight for each product
  */
 function initProducts() {
