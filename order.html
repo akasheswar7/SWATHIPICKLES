@@ -991,7 +991,9 @@
           deferredPrompt = null;
           if (outcome === 'accepted') banner.classList.add('hidden');
         } else {
-          hint.textContent = isIOS ? 'Tap Share (↑) → Add to Home Screen' : 'Tap browser menu (⋮) → Install app / Add to Home screen';
+          const msg = isIOS ? 'To install: Tap Share (↑) at the bottom of Safari, then tap Add to Home Screen.' : 'To install: Tap the browser menu (⋮) at the top-right and select Install app / Add to Home screen.';
+          hint.textContent = msg;
+          alert(msg);
         }
       });
 
@@ -1008,6 +1010,7 @@
 
 </body>
 </html>
+
 
 
 
