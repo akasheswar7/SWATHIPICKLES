@@ -552,64 +552,8 @@
 </head>
 
 <body class="bg-[#FFF9EE] text-[#222222] antialiased selection:bg-[#FFC928] selection:text-stone-900">
-
   <!-- ========================================================
-       INTRO ANIMATION (SPLASH SCREEN)
-       - Auto-hides quickly after 1.8s
-       - Tap / Click anywhere dismisses instantly
-       ======================================================== -->
-  <div id="opening-splash" onclick="hideSplashScreen()" title="Click or tap anywhere to continue">
-    <div class="relative flex flex-col items-center text-center p-6 splash-logo-box">
-      <!-- Glowing Animated Ring behind Logo -->
-      <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#FFC928]/40 via-[#F28C28]/30 to-[#477A36]/30 blur-xl splash-ring -z-10"></div>
-      
-      <!-- Official Logo Image -->
-      <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#FFF9EE] shadow-2xl border-4 border-[#FFC928] flex items-center justify-center overflow-hidden mb-4">
-        <img src="images/logo.png?v=5" alt="Tenali Vari Swathi Pickles Official Logo" class="w-full h-full object-cover" />
-      </div>
-
-      <!-- Brand Title -->
-      <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B52222] font-cinzel mb-1">
-        TENALI VARI
-      </span>
-      <div class="font-serif font-bold text-2xl sm:text-3xl text-[#26502B] tracking-wide mb-1">
-        SWATHI PICKLES
-      </div>
-      <p class="text-xs sm:text-sm text-stone-600 font-medium max-w-xs">
-        Authentic Homemade Andhra Taste &amp; Traditions
-      </p>
-
-      <!-- Skip Button -->
-      <button 
-        type="button" 
-        onclick="hideSplashScreen()" 
-        class="mt-5 text-xs font-semibold text-stone-500 hover:text-stone-800 uppercase tracking-widest underline cursor-pointer"
-      >
-        Tap Anywhere to Enter ➔
-      </button>
-    </div>
-  </div>
-
-  <script>
-    // Fail-safe immediate splash dismiss
-    function hideSplashScreen() {
-      const splash = document.getElementById('opening-splash');
-      if (splash && splash.style.display !== 'none') {
-        splash.style.opacity = '0';
-        splash.style.transition = 'opacity 0.4s ease';
-        setTimeout(() => {
-          splash.style.display = 'none';
-        }, 400);
-      }
-    }
-    // Auto-dismiss after 1.8 seconds (does not wait on slow networks!)
-    setTimeout(hideSplashScreen, 1800);
-  </script>
-
-  <!-- ========================================================
-       TOP HEADER / NAVIGATION
-       ======================================================== -->
-  <header class="sticky top-0 z-40 bg-[#FFF9EE]/95 backdrop-blur-md border-b border-[#EADFCB]/80 shadow-sm transition-all duration-300">
+       HEADER class="sticky top-0 z-40 bg-[#FFF9EE]/95 backdrop-blur-md border-b border-[#EADFCB]/80 shadow-sm transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
       
       <!-- Brand Logo (Official Tenali Vari Swathi Pickles Logo) -->
@@ -1027,4 +971,5 @@
 
 </body>
 </html>
+
 
