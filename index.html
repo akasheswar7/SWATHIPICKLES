@@ -591,6 +591,14 @@
   </div>
 
   <script>
+    // Show splash only once per session
+    if (sessionStorage.getItem('splashShown') === '1') {
+      const splashEl = document.getElementById('opening-splash');
+      if (splashEl) splashEl.style.display = 'none';
+    } else {
+      sessionStorage.setItem('splashShown', '1');
+    }
+
     // Fail-safe immediate splash dismiss
     function hideSplashScreen() {
       const splash = document.getElementById('opening-splash');
