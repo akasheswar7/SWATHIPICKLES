@@ -1410,5 +1410,72 @@
   <script src="js/products.js?v=4"></script>
   <script src="js/app.js?v=4"></script>
 
+  <!-- First-Visit Install App Banner -->
+  <div id="pwa-install-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-[#26502B] text-white p-3.5 rounded-2xl shadow-2xl border border-[#477A36] flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="images/logo.png?v=5" alt="Swathi Pickles" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-white/30" />
+      <div class="min-w-0">
+        <div class="font-serif font-bold text-xs sm:text-sm leading-tight truncate">Install Swathi Pickles App</div>
+        <div id="pwa-install-hint" class="text-[11px] text-white/85 leading-snug mt-0.5">Quick 1-tap access from your home screen</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 flex-shrink-0">
+      <button id="pwa-install-btn" type="button" class="bg-[#F28C28] hover:bg-[#d97719] text-white text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer whitespace-nowrap">Install</button>
+      <button id="pwa-install-close" type="button" aria-label="Close" class="text-white/75 hover:text-white text-base leading-none px-1.5 py-1 cursor-pointer">&times;</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const banner = document.getElementById('pwa-install-banner');
+      const installBtn = document.getElementById('pwa-install-btn');
+      const closeBtn = document.getElementById('pwa-install-close');
+      const hint = document.getElementById('pwa-install-hint');
+      if (!banner || !installBtn || !closeBtn) return;
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone || localStorage.getItem('pwaInstallDismissed') === '1') return;
+
+      let deferredPrompt = null;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        banner.classList.remove('hidden');
+      });
+
+      // Show banner on first visit even if beforeinstallprompt hasn't fired yet (e.g. iOS or first-time mobile)
+      setTimeout(() => {
+        if (!isStandalone && localStorage.getItem('pwaInstallDismissed') !== '1') {
+          if (isIOS) {
+            hint.textContent = 'Tap Share (↑) → Add to Home Screen';
+            installBtn.classList.add('hidden');
+          }
+          banner.classList.remove('hidden');
+        }
+      }, 1500);
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') banner.classList.add('hidden');
+        } else {
+          hint.textContent = isIOS ? 'Tap Share (↑) → Add to Home Screen' : 'Tap browser menu (⋮) → Install app / Add to Home screen';
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        banner.classList.add('hidden');
+        localStorage.setItem('pwaInstallDismissed', '1');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        banner.classList.add('hidden');
+      });
+    })();
+  </script>
+
 </body>
 </html>
