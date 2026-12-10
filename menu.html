@@ -927,7 +927,7 @@
       if (!banner || !installBtn || !closeBtn) return;
 
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone || localStorage.getItem('pwaInstallDismissed') === '1') return;
+      if (isStandalone) return;
 
       let deferredPrompt = null;
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -940,7 +940,7 @@
 
       // Show banner on first visit even if beforeinstallprompt hasn't fired yet (e.g. iOS or first-time mobile)
       setTimeout(() => {
-        if (!isStandalone && localStorage.getItem('pwaInstallDismissed') !== '1') {
+        if (!isStandalone) {
           if (isIOS) {
             hint.textContent = 'Tap Share (↑) → Add to Home Screen';
             installBtn.classList.add('hidden');
@@ -964,7 +964,6 @@
 
       closeBtn.addEventListener('click', () => {
         banner.classList.add('hidden');
-        localStorage.setItem('pwaInstallDismissed', '1');
       });
 
       window.addEventListener('appinstalled', () => {
@@ -975,6 +974,7 @@
 
 </body>
 </html>
+
 
 
 
