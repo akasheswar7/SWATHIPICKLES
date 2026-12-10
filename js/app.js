@@ -25,77 +25,51 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Clean Single-Page Navigation Router (Home, About, Pickles, Contact)
+ * Clean Single-Page Navigation Router (keeps canonical root URL clean for SEO)
  */
 function navigateToPage(pageName) {
-  const validPages = ['home', 'about', 'pickles', 'contact'];
-  const targetPage = validPages.includes(pageName) ? pageName : 'home';
+  const sectionMap = {
+    home: 'hero',
+    pickles: 'pickles-section',
+    about: 'about-section',
+    faq: 'faq-section',
+    contact: 'contact-section'
+  };
+  const targetId = sectionMap[pageName] || pageName;
+  const targetEl = document.getElementById(targetId);
 
-  // Toggle page sections
-  document.querySelectorAll('.page-view').forEach(view => {
-    if (view.id === `page-${targetPage}`) {
-      view.classList.remove('hidden');
-    } else {
-      view.classList.add('hidden');
-    }
-  });
-
-  // Update header desktop nav pills
-  document.querySelectorAll('.nav-tab-link').forEach(link => {
-    if (link.getAttribute('data-page') === targetPage) {
-      link.classList.add('bg-[#F28C28]', 'text-white', 'shadow-sm');
-      link.classList.remove('text-stone-700', 'hover:text-[#F28C28]');
-    } else {
-      link.classList.remove('bg-[#F28C28]', 'text-white', 'shadow-sm');
-      link.classList.add('text-stone-700', 'hover:text-[#F28C28]');
-    }
-  });
-
-  // Update mobile bottom bar tabs
-  document.querySelectorAll('.mobile-bottom-tab').forEach(tab => {
-    if (tab.getAttribute('data-page') === targetPage) {
-      tab.classList.add('active', 'text-[#F28C28]');
-      tab.classList.remove('text-[#4A4640]');
-    } else if (tab.getAttribute('data-page')) {
-      tab.classList.remove('active', 'text-[#F28C28]');
-      tab.classList.add('text-[#4A4640]');
-    }
-  });
-
-  // Update URL hash without reload
-  if (history.pushState) {
-    history.pushState(null, null, `#${targetPage}`);
+  if (targetEl) {
+    targetEl.scrollIntoView({ behavior: 'smooth' });
   } else {
-    location.hash = `#${targetPage}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Scroll to top smoothly
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  // If navigating to pickles, re-render products
-  if (targetPage === 'pickles') {
+  if (pageName === 'pickles') {
     renderProducts();
   }
 }
 
 function initPageRouter() {
-  // Check hash on load
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (hash && ['home', 'about', 'pickles', 'contact'].includes(hash)) {
-    navigateToPage(hash);
-  } else {
-    navigateToPage('home');
+  // Support ?q= search query parameter (for Schema.org SearchAction)
+  const params = new URLSearchParams(window.location.search);
+  const queryParam = params.get('q');
+  if (queryParam) {
+    searchQuery = queryParam.trim();
+    const searchEl = document.getElementById('search-input');
+    if (searchEl) searchEl.value = searchQuery;
+    renderProducts();
   }
 
-  // Handle back / forward browser navigation
-  window.addEventListener('popstate', () => {
-    const currentHash = window.location.hash.replace('#', '').toLowerCase();
-    if (currentHash && ['home', 'about', 'pickles', 'contact'].includes(currentHash)) {
-      navigateToPage(currentHash);
-    } else {
-      navigateToPage('home');
+  // Only scroll if user explicitly navigated with a hash
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  if (hash) {
+    const targetEl = document.getElementById(hash);
+    if (targetEl) {
+      setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth' }), 150);
+    } else if (['about', 'pickles', 'contact', 'faq'].includes(hash)) {
+      navigateToPage(hash);
     }
-  });
+  }
 }
 
 /**

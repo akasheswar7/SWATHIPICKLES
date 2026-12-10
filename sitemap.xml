@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tenalivariswathipickles.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/logo.png</image:loc>
+      <image:title>Tenali Vari Swathi Pickles Official Logo</image:title>
+      <image:caption>Tenali Vari Swathi Pickles - Authentic Homemade Andhra Pickles and Podis in Visakhapatnam</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/authentic_pickle_bowl.png</image:loc>
+      <image:title>Tenali Vari Swathi Pickles Authentic Chicken Pickle Bowl</image:title>
+      <image:caption>Homemade Andhra Boneless Chicken and Mutton Pickles prepared fresh in Sujatha Nagar, Visakhapatnam</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/menu_pickles.png</image:loc>
+      <image:title>Tenali Vari Swathi Pickles Menu Card</image:title>
+      <image:caption>Official Non-Veg and Veg Pickles Price Menu</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/menu_karam_podi.png</image:loc>
+      <image:title>Tenali Vari Swathi Pickles Karam Podi Menu Card</image:title>
+      <image:caption>Official Andhra Karam Podi Price Menu</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/menu_masalas.png</image:loc>
+      <image:title>Tenali Vari Swathi Pickles Masala Powders Menu Card</image:title>
+      <image:caption>Official Homemade Masala Powders Price Menu</image:caption>
+    </image:image>
+  </url>
+</urlset>

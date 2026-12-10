@@ -1,0 +1,24 @@
+{
+  "name": "Tenali Vari Swathi Pickles",
+  "short_name": "Swathi Pickles",
+  "description": "Authentic homemade Andhra non-veg & veg pickles, karam podis, and masala powders handcrafted in Sujatha Nagar, Visakhapatnam with cold-pressed oils and zero preservatives.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF9EE",
+  "theme_color": "#26502B",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "images/brand_logo_pot.png",
+      "sizes": "80x50",
+      "type": "image/png"
+    },
+    {
+      "src": "images/logo.png",
+      "sizes": "792x791",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

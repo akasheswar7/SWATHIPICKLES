@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /server.js
+Disallow: /test_dom.js
+Disallow: /*.ps1$
+
+Sitemap: https://tenalivariswathipickles.com/sitemap.xml
