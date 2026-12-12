@@ -566,6 +566,102 @@ const PRODUCTS = [
       { weight: "100g", price: 90, originalPrice: 110 },
       { weight: "250g", price: 210, originalPrice: 250 }
     ]
+  },
+  {
+    id: "dhanya-jeera-powder",
+    name: "Dhanya and Jeera Powder",
+    regionalName: "ధనియాలు జీలకర్ర పొడి",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Everyday Essential",
+    rating: 4.8,
+    reviewsCount: 95,
+    image: "",
+    shortDesc: "Freshly roasted coriander and cumin blend ground to perfection for curries and dals.",
+    description: "Aromatic roasted coriander and jeera powder that adds authentic homestyle depth to any Andhra dish.",
+    ingredients: ["Coriander Seeds", "Cumin Seeds (Jeera)"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 95, originalPrice: 115 }
+    ]
+  },
+  {
+    id: "daniya-powder",
+    name: "Daniya Powder",
+    regionalName: "ధనియాల పొడి",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Pure & Fresh",
+    rating: 4.8,
+    reviewsCount: 110,
+    image: "",
+    shortDesc: "100% pure stone-ground roasted coriander powder with rich natural aroma.",
+    description: "Slow-roasted whole coriander seeds ground in small batches for maximum freshness and flavor.",
+    ingredients: ["Whole Coriander Seeds"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 75, originalPrice: 95 }
+    ]
+  },
+  // --- ADDITIONAL KARAM PODIS ---
+  {
+    id: "multivitamin-karam-podi",
+    name: "Multivitamin Karam Podi",
+    regionalName: "మల్టీవిటమిన్ కారం పొడి",
+    category: "podi",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Healthy Special",
+    rating: 4.9,
+    reviewsCount: 88,
+    image: "",
+    shortDesc: "Nutrient-rich homemade karam podi crafted with wholesome greens, seeds, and spices.",
+    description: "A nourishing traditional Andhra podi packed with natural vitamins and minerals, great with hot rice and ghee.",
+    ingredients: ["Moringa Leaves", "Curry Leaves", "Flax Seeds", "Roasted Lentils", "Guntur Red Chilli", "Garlic", "Salt"],
+    shelfLife: "6 Months",
+    weights: [
+      { weight: "100g", price: 95, originalPrice: 115 }
+    ]
+  },
+  {
+    id: "black-seed-powder",
+    name: "Black Seed Powder",
+    regionalName: "నల్ల జీలకర్ర పొడి",
+    category: "podi",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Immunity Boost",
+    rating: 4.8,
+    reviewsCount: 74,
+    image: "",
+    shortDesc: "Traditional black seed (kalonji) spice powder roasted and ground with mild Andhra spices.",
+    description: "Prepared in small batches using pure roasted black seeds for daily wellness and rich earthy flavor.",
+    ingredients: ["Black Seeds (Kalonji)", "Roasted Lentils", "Red Chilli", "Salt"],
+    shelfLife: "6 Months",
+    weights: [
+      { weight: "100g", price: 95, originalPrice: 115 }
+    ]
+  },
+  {
+    id: "daniyalu-karam-podi",
+    name: "Daniyalu Karam Podi",
+    regionalName: "ధనియాల కారం పొడి",
+    category: "podi",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Traditional Favorite",
+    rating: 4.9,
+    reviewsCount: 102,
+    image: "",
+    shortDesc: "Fragrant roasted coriander and red chilli podi—ideal with idli, dosa, and hot rice.",
+    description: "Classic Tenali-style daniyalu karam podi with roasted coriander seeds, garlic, and Guntur chillies.",
+    ingredients: ["Coriander Seeds", "Guntur Red Chilli", "Garlic", "Tamarind", "Cumin", "Salt"],
+    shelfLife: "6 Months",
+    weights: [
+      { weight: "100g", price: 80, originalPrice: 100 }
+    ]
   }
 ];
 

@@ -152,12 +152,15 @@ function renderProducts() {
       <div class="product-card group relative" data-id="${product.id}">
         <!-- Image & Badges Container -->
         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 cursor-pointer" onclick="openQuickView('${product.id}')">
-          <img 
+          ${product.image ? `<img 
             src="${product.image}" 
             alt="${product.name}" 
             class="w-full h-full object-cover img-zoom"
             loading="lazy"
-          />
+          />` : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100 text-amber-900 p-4 text-center">
+            <i class="fa-solid fa-jar text-3xl text-[#D32F2F]/70 mb-2"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Photo Coming Soon</span>
+          </div>`}
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <span class="bg-white/95 text-stone-900 font-bold px-3 py-1.5 rounded-full text-xs shadow-md flex items-center gap-1.5">
               <i class="fa-solid fa-eye text-[#F28C28]"></i> Quick View
