@@ -648,18 +648,23 @@
   </header>
 
   <main>
-    <section class="py-16 bg-[#FFFDF9] border-t border-[#E8DCC9]/70">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">TENALI VARI SPECIALS</span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#26502B] mt-2 mb-4">
-          PICKLES &amp; PODIS MENU
-        </h1>
-        <p class="text-stone-600 text-sm sm:text-base mb-8">
-          Our updated menu is being prepared! In the meantime, message us on WhatsApp or call us to order fresh homemade Andhra pickles, karam podis, and masalas.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20Please%20share%20your%20latest%20pickle%20menu." target="_blank" class="btn-whatsapp-pill">
-            <i class="fa-brands fa-whatsapp text-base"></i> Get Menu on WhatsApp
+    <section class="py-12 sm:py-16 bg-[#FFFDF9] border-t border-[#E8DCC9]/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B52222] font-cinzel">TENALI VARI SPECIALS</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#26502B] mt-2 mb-3">
+            PICKLES &amp; PODIS MENU
+          </h1>
+          <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto">
+            100% homemade in small batches with cold-pressed oils and authentic Tenali spices. Photos coming soon!
+          </p>
+        </div>
+
+        <div id="menu-list-container" class="space-y-10"></div>
+
+        <div class="mt-12 text-center flex flex-wrap justify-center gap-3">
+          <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order%20from%20your%20menu." target="_blank" class="btn-whatsapp-pill">
+            <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp
           </a>
           <a href="tel:+919515179496" class="btn-ref-orange">
             <i class="fa-solid fa-phone text-xs"></i> Call +91 95151 79496
@@ -667,7 +672,7 @@
         </div>
       </div>
     </section>
-</main>
+  </main>
 
   <!-- ========================================================
        FOOTER
@@ -972,6 +977,54 @@
     })();
   </script>
 
+  <script src="js/products.js"></script>
+  <script>
+    (function renderMenuList() {
+      const container = document.getElementById('menu-list-container');
+      if (!container || typeof PRODUCTS === 'undefined') return;
+
+      const sections = [
+        { key: 'non-veg', title: 'Non-Veg Pickles (1KG / 500g / 250g)' },
+        { key: 'veg', title: 'Veg Pickles (1KG / 500g / 250g)' },
+        { key: 'podi', title: 'Karam Podi (100 Grams)' },
+        { key: 'masala', title: 'Masala Powders (100 Grams)' }
+      ];
+
+      container.innerHTML = sections.map(sec => {
+        const items = PRODUCTS.filter(p => p.category === sec.key);
+        if (!items.length) return '';
+        return `
+          <div class="bg-white rounded-2xl border border-[#E8DCC9] shadow-sm overflow-hidden">
+            <div class="bg-[#26502B] text-white px-5 py-3.5 flex items-center justify-between">
+              <h2 class="font-serif text-lg sm:text-xl font-bold tracking-wide">${sec.title}</h2>
+              <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-semibold">${items.length} Items</span>
+            </div>
+            <div class="divide-y divide-[#E8DCC9]/60">
+              ${items.map(item => {
+                const pricesText = item.weights.map(w => `${w.weight}: ₹${w.price}`).join(' · ');
+                const waText = encodeURIComponent(`Hello Swathi Pickles! I would like to order ${item.name}.`);
+                return `
+                  <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FFFDF9] transition-colors">
+                    <div>
+                      <div class="flex flex-wrap items-baseline gap-2">
+                        <h3 class="font-bold text-stone-900 text-base">${item.name}</h3>
+                        ${item.regionalName ? `<span class="text-xs text-stone-500">${item.regionalName}</span>` : ''}
+                      </div>
+                      <p class="text-xs text-stone-600 mt-0.5">${item.shortDesc}</p>
+                      <p class="text-sm font-bold text-[#B52222] mt-1.5">${pricesText}</p>
+                    </div>
+                    <a href="https://wa.me/919515179496?text=${waText}" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+                      <i class="fa-brands fa-whatsapp"></i> Order
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    })();
+  </script>
 </body>
 </html>
 
