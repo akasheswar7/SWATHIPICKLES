@@ -567,8 +567,8 @@ const PRODUCTS = [
     ingredients: ["Black Cardamom", "Nutmeg", "Mace", "Cloves", "Cinnamon", "Fennel", "Black Pepper"],
     shelfLife: "12 Months",
     weights: [
-      { weight: "100g", price: 140, originalPrice: 170 },
-      { weight: "250g", price: 330, originalPrice: 390 }
+      { weight: "100g", price: 160, originalPrice: 190 },
+      { weight: "250g", price: 380, originalPrice: 450 }
     ]
   },
   {
@@ -689,6 +689,82 @@ const PRODUCTS = [
       { weight: "100g", price: 75, originalPrice: 95 }
     ]
   },
+  {
+    id: "special-naatu-kodi-masala",
+    name: "Special Naatu Kodi Masala",
+    regionalName: "స్పెషల్ నాటుకోడి మసాలా",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 3,
+    badge: "Country Special",
+    rating: 5.0,
+    reviewsCount: 135,
+    image: "",
+    shortDesc: "Fiery village-style roasted spice blend crafted specially for authentic Naatu Kodi chicken curry.",
+    description: "Stone-ground Tenali spice blend with black pepper, dry coconut, cloves, and Guntur chillies tailored for country chicken.",
+    ingredients: ["Coriander Seeds", "Black Pepper", "Cumin", "Cloves", "Cinnamon", "Cardamom", "Dry Chilli", "Poppy Seeds"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 170, originalPrice: 205 }
+    ]
+  },
+  {
+    id: "tomato-rasam-powder",
+    name: "Tomato Rasam Powder",
+    regionalName: "టొమాటో రసం పొడి",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Homestyle Charu",
+    rating: 4.9,
+    reviewsCount: 118,
+    image: "",
+    shortDesc: "Aromatic roasted pepper, cumin, garlic, and coriander blend tailored for rich Andhra tomato rasam.",
+    description: "Freshly roasted lentils, peppercorns, cumin, and curry leaves ground for tangy, comforting tomato rasam.",
+    ingredients: ["Black Pepper", "Cumin Seeds", "Coriander Seeds", "Toor Dal", "Curry Leaves", "Dry Chillies", "Hing"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 90, originalPrice: 110 }
+    ]
+  },
+  {
+    id: "tandoori-masala",
+    name: "Tandoori Masala",
+    regionalName: "తందూరి మసాలా",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Smoky Grill Blend",
+    rating: 4.9,
+    reviewsCount: 108,
+    image: "",
+    shortDesc: "Rich aromatic smoky spice blend for grilled chicken, paneer tikka, and tandoori starters.",
+    description: "Crafted with Kashmiri chilli, roasted cumin, kasuri methi, ginger powder, and warming whole spices for vibrant color and flavor.",
+    ingredients: ["Kashmiri Red Chilli", "Coriander", "Cumin", "Kasuri Methi", "Dry Ginger", "Garlic Powder", "Garam Masala"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 140, originalPrice: 170 }
+    ]
+  },
+  {
+    id: "veg-fry-curries-powder",
+    name: "Veg Fry Curries Powder",
+    regionalName: "వెజ్ ఫ్రై & కర్రీస్ పౌడర్",
+    category: "masala",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Daily Kitchen Pick",
+    rating: 4.8,
+    reviewsCount: 96,
+    image: "",
+    shortDesc: "Savory roasted lentil, garlic, and spice masala that elevates daily vegetable fries and curries.",
+    description: "Sprinkle over potato, brinjal, okra, or cabbage fry for instant Andhra homestyle aroma and crunch.",
+    ingredients: ["Chana Dal", "Urad Dal", "Coriander Seeds", "Cumin", "Red Chilli", "Garlic", "Curry Leaves"],
+    shelfLife: "9 Months",
+    weights: [
+      { weight: "100g", price: 90, originalPrice: 110 }
+    ]
+  },
   // --- ADDITIONAL KARAM PODIS ---
   {
     id: "multivitamin-karam-podi",
@@ -745,6 +821,122 @@ const PRODUCTS = [
     shelfLife: "6 Months",
     weights: [
       { weight: "100g", price: 80, originalPrice: 100 }
+    ]
+  },
+  {
+    id: "chicken-karam-podi",
+    name: "Chicken Karam Podi",
+    regionalName: "చికెన్ కారం పొడి",
+    category: "podi",
+    type: "non-veg",
+    spiceLevel: 3,
+    badge: "Non-Veg Special",
+    rating: 5.0,
+    reviewsCount: 152,
+    image: "",
+    shortDesc: "Crispy slow-roasted boneless chicken shreds pounded with Guntur chillies, garlic, and spices.",
+    description: "Signature homemade Andhra Chicken Karam Podi—pair with hot steamed rice and melted ghee for an irresistible non-veg treat.",
+    ingredients: ["Fresh Boneless Chicken", "Guntur Red Chilli", "Garlic", "Coriander Seeds", "Cumin", "Curry Leaves", "Salt"],
+    shelfLife: "3 Months",
+    weights: [
+      { weight: "100g", price: 180, originalPrice: 215 }
+    ]
+  },
+
+  // --- VADIYALU (100 GRAMS) ---
+  {
+    id: "minapa-pindi-vadiyalu",
+    name: "Minapa Pindi Vadiyalu",
+    regionalName: "మినప పిండి వడియాలు",
+    category: "vadiyalu",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Sun-Dried Classic",
+    rating: 4.9,
+    reviewsCount: 124,
+    image: "",
+    shortDesc: "Crisp traditional Andhra urad dal flour vadiyalu sun-dried with cumin and mild chilli.",
+    description: "Fluffy whipped black gram batter seasoned with jeera and green chillies, sun-dried to crisp perfection for dal-rice.",
+    ingredients: ["Black Gram Flour (Minapa Pindi)", "Cumin Seeds", "Green Chilli", "Hing", "Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 95, originalPrice: 115 }
+    ]
+  },
+  {
+    id: "saggu-biyyam-vadiyalu",
+    name: "Saggu Biyyam Vadiyalu",
+    regionalName: "సగ్గు బియ్యం వడియాలు",
+    category: "vadiyalu",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Crispy Light Fryum",
+    rating: 4.9,
+    reviewsCount: 140,
+    image: "",
+    shortDesc: "Light, airy sago pearls sun-dried into melt-in-mouth crunchy Andhra vadiyalu.",
+    description: "Traditional homemade Saggu Biyyam (sabudana) vadiyalu seasoned with cumin and lemon—puffs up light and crispy when fried.",
+    ingredients: ["Sago Pearls (Saggu Biyyam)", "Green Chilli", "Cumin Seeds", "Lemon Juice", "Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 140, originalPrice: 170 }
+    ]
+  },
+  {
+    id: "biyyam-pindi-vadiyam",
+    name: "Biyyam Pindi Vadiyam",
+    regionalName: "బియ్యం పిండి వడియం",
+    category: "vadiyalu",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Traditional Crisp",
+    rating: 4.8,
+    reviewsCount: 115,
+    image: "",
+    shortDesc: "Crunchy sun-dried rice flour vadiyalu with sesame seeds, cumin, and mild green chilli.",
+    description: "Classic Andhra Biyyam Pindi vadiyalu made from fine rice flour batter infused with jeera and nuvvulu.",
+    ingredients: ["Rice Flour (Biyyam Pindi)", "Sesame Seeds", "Cumin Seeds", "Green Chilli", "Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 100, originalPrice: 120 }
+    ]
+  },
+  {
+    id: "majjiga-mirapakayalu",
+    name: "Majjiga Mirapakayalu (Curd Chillies)",
+    regionalName: "మజ్జిగ మిరపకాయలు",
+    category: "vadiyalu",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Curd Rice Essential",
+    rating: 5.0,
+    reviewsCount: 188,
+    image: "",
+    shortDesc: "Plump chillies soaked in spiced buttermilk and sun-dried for crunchy, tangy curd-rice bliss.",
+    description: "Traditional Andhra Majjiga Mirapakayalu (Challa / Oora Mirapakayalu) cured in fresh spiced buttermilk and dried in natural sunlight.",
+    ingredients: ["Green Chillies", "Fresh Buttermilk (Majjiga)", "Ajwain (Vamu)", "Rock Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 130, originalPrice: 160 }
+    ]
+  },
+  {
+    id: "ragi-pindi-vadiyalu",
+    name: "Ragi Pindi Vadiyalu",
+    regionalName: "రాగి పిండి వడియాలు",
+    category: "vadiyalu",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Millet Healthy",
+    rating: 4.9,
+    reviewsCount: 92,
+    image: "",
+    shortDesc: "Wholesome finger millet (ragi) sun-dried crisps packed with natural calcium and crunch.",
+    description: "Nutritious homemade Ragi Pindi vadiyalu blended with cumin, sesame, and mild spices for healthy everyday snacking.",
+    ingredients: ["Finger Millet Flour (Ragi Pindi)", "Cumin Seeds", "Sesame Seeds", "Green Chilli", "Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "100g", price: 145, originalPrice: 175 }
     ]
   }
 ];

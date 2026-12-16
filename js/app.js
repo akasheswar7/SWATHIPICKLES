@@ -677,17 +677,17 @@ let quickViewProductId = null;
 
 function getProductVariantConfig(product) {
   if (!product) return null;
+  if (product.type === 'non-veg' || product.id === 'lemon-pickle' || product.id === 'garlic-karam-podi') {
+    return { label: 'SPICE', options: ['Regular Spice', 'Extra Spicy'] };
+  }
   if (product.id === 'sweet-mango-pickle') {
     return { label: 'STYLE', options: ['Without Garlic', 'With Garlic'] };
   }
-  if (product.category === 'veg' && product.id !== 'lemon-pickle') {
+  if (product.category === 'veg') {
     return { label: 'STYLE', options: ['With Garlic', 'Without Garlic'] };
   }
-  if (product.category === 'podi' && product.id !== 'garlic-karam-podi' && product.id !== 'black-seed-powder') {
+  if (product.category === 'podi' && product.id !== 'black-seed-powder') {
     return { label: 'STYLE', options: ['With Garlic', 'Without Garlic'] };
-  }
-  if (product.category === 'non-veg' || product.id === 'lemon-pickle' || product.id === 'garlic-karam-podi') {
-    return { label: 'SPICE', options: ['Regular Spice', 'Extra Spicy'] };
   }
   return null;
 }
