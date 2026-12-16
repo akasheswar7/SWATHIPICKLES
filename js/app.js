@@ -677,6 +677,9 @@ let quickViewProductId = null;
 
 function getProductVariantConfig(product) {
   if (!product) return null;
+  if (product.id === 'sweet-mango-pickle') {
+    return { label: 'STYLE', options: ['Without Garlic', 'With Garlic'] };
+  }
   if (product.category === 'veg' && product.id !== 'lemon-pickle') {
     return { label: 'STYLE', options: ['With Garlic', 'Without Garlic'] };
   }

@@ -255,9 +255,93 @@ const PRODUCTS = [
     ingredients: ["Ripe Red Chillies", "Aged Tamarind Pulp", "Garlic Pods", "Fenugreek Seeds", "Pure Sesame Oil", "Salt"],
     shelfLife: "12 Months",
     weights: [
-      { weight: "250g", price: 150, originalPrice: 180 },
-      { weight: "500g", price: 270, originalPrice: 320 },
-      { weight: "1KG", price: 500, originalPrice: 600 }
+      { weight: "250g", price: 120, originalPrice: 150 },
+      { weight: "500g", price: 220, originalPrice: 260 },
+      { weight: "1KG", price: 400, originalPrice: 480 }
+    ]
+  },
+  {
+    id: "sweet-mango-pickle",
+    name: "Sweet Mango Pickle (Bellam Avakaya)",
+    regionalName: "తీపి మామిడికాయ పచ్చడి (బెల్లం ఆవకాయ)",
+    category: "veg",
+    type: "veg",
+    spiceLevel: 1,
+    badge: "Sweet & Tangy",
+    rating: 4.9,
+    reviewsCount: 145,
+    image: "",
+    shortDesc: "Traditional Andhra sweet jaggery mango pickle cured with pure sesame oil and mild roasted spices.",
+    description: "Hand-cut tangy raw mangoes blended with organic palm jaggery, freshly ground mustard, and cold-pressed sesame oil for a balanced sweet-tangy delight.",
+    ingredients: ["Raw Mango Cubes", "Organic Jaggery (Bellam)", "Mustard Powder", "Guntur Chilli", "Cold-pressed Sesame Oil", "Sea Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "250g", price: 120, originalPrice: 150 },
+      { weight: "500g", price: 220, originalPrice: 260 },
+      { weight: "1KG", price: 400, originalPrice: 480 }
+    ]
+  },
+  {
+    id: "ginger-pickle",
+    name: "Ginger Pickle (Allam Pachadi)",
+    regionalName: "అల్లం పచ్చడి",
+    category: "veg",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Tiffin & Rice Favorite",
+    rating: 4.9,
+    reviewsCount: 165,
+    image: "",
+    shortDesc: "Zesty fresh ginger slow-cooked with aged tamarind, jaggery, and roasted red chillies.",
+    description: "Authentic Andhra Allam Pachadi balancing warm spicy ginger, tangy tamarind, and a touch of jaggery—perfect with idli, dosa, pesarattu, and steamed rice.",
+    ingredients: ["Fresh Ginger", "Aged Tamarind", "Jaggery", "Red Chillies", "Fenugreek", "Cold-pressed Oil", "Salt"],
+    shelfLife: "9 Months",
+    weights: [
+      { weight: "250g", price: 120, originalPrice: 150 },
+      { weight: "500g", price: 220, originalPrice: 260 },
+      { weight: "1KG", price: 400, originalPrice: 480 }
+    ]
+  },
+  {
+    id: "amla-pickle",
+    name: "Amla Pickle (Usirikaya)",
+    regionalName: "ఉసిరికాయ పచ్చడి",
+    category: "veg",
+    type: "veg",
+    spiceLevel: 2,
+    badge: "Vitamin C Rich",
+    rating: 4.9,
+    reviewsCount: 130,
+    image: "",
+    shortDesc: "Wholesome Indian gooseberries (Usirikaya) cured in stone-ground mustard, spices, and sesame oil.",
+    description: "Traditional Tenali-style Usirikaya pickle made from plump seasonal amla simmered gently in cold-pressed oil with mustard, fenugreek, turmeric, and Guntur chilli.",
+    ingredients: ["Fresh Amla (Gooseberry)", "Mustard Powder", "Fenugreek", "Guntur Red Chilli", "Turmeric", "Pure Sesame Oil", "Rock Salt"],
+    shelfLife: "12 Months",
+    weights: [
+      { weight: "250g", price: 135, originalPrice: 165 },
+      { weight: "500g", price: 245, originalPrice: 290 },
+      { weight: "1KG", price: 450, originalPrice: 540 }
+    ]
+  },
+  {
+    id: "gongura-pickle",
+    name: "Gongura Pickle (Gongura Nilva Pachadi)",
+    regionalName: "గోంగూర నిల్వ పచ్చడి",
+    category: "veg",
+    type: "veg",
+    spiceLevel: 3,
+    badge: "Andhra Classic",
+    rating: 5.0,
+    reviewsCount: 285,
+    image: "",
+    shortDesc: "Tangy farm-fresh red sorrel leaves slow-cooked with dry chillies, garlic tempering, and pure oil.",
+    description: "The pride of Andhra kitchens! Tart red-stem gongura leaves sun-wilted and tempered with whole garlic pods, roasted cumin, and cold-pressed sesame oil.",
+    ingredients: ["Fresh Red Gongura Leaves", "Guntur Red Chillies", "Garlic Cloves", "Fenugreek Seeds", "Mustard Seeds", "Cold-pressed Sesame Oil", "Salt"],
+    shelfLife: "9 Months",
+    weights: [
+      { weight: "250g", price: 120, originalPrice: 150 },
+      { weight: "500g", price: 220, originalPrice: 260 },
+      { weight: "1KG", price: 400, originalPrice: 480 }
     ]
   },
 
