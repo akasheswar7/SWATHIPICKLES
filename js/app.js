@@ -11,6 +11,7 @@ let searchQuery = '';
 let activeDiscount = 0;
 let appliedCouponCode = '';
 const selectedWeights = {};
+const selectedVariants = {};
 
 // Initialize on DOM loaded
 document.addEventListener('DOMContentLoaded', () => {
@@ -40,6 +41,10 @@ function navigateToPage(pageName) {
 
   if (targetEl) {
     targetEl.scrollIntoView({ behavior: 'smooth' });
+  } else if (pageName === 'pickles' && document.getElementById('menu-list-container')) {
+    document.getElementById('menu-list-container').scrollIntoView({ behavior: 'smooth' });
+  } else if (pageName === 'pickles') {
+    window.location.href = '/menu';
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -304,14 +309,16 @@ function initSearchListener() {
 /**
  * Cart Functionality
  */
-function addToCart(productId, customWeight = null, customQty = 1) {
+function addToCart(productId, customWeight = null, customQty = 1, customVariant = '', openDrawer = true) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
 
   const chosenWeightStr = customWeight || selectedWeights[productId] || product.weights[0].weight;
   const weightObj = product.weights.find(w => w.weight === chosenWeightStr) || product.weights[0];
+  const variantConfig = getProductVariantConfig(product);
+  const chosenVariant = customVariant || (variantConfig ? (selectedVariants[productId] || variantConfig.options[0]) : '');
 
-  const cartItemId = `${productId}_${chosenWeightStr}`;
+  const cartItemId = chosenVariant ? `${productId}_${chosenWeightStr}_${chosenVariant}` : `${productId}_${chosenWeightStr}`;
   const existingIndex = cart.findIndex(item => item.id === cartItemId);
 
   if (existingIndex > -1) {
@@ -324,6 +331,7 @@ function addToCart(productId, customWeight = null, customQty = 1) {
       regionalName: product.regionalName,
       image: product.image,
       weight: chosenWeightStr,
+      variant: chosenVariant,
       price: weightObj.price,
       originalPrice: weightObj.originalPrice,
       quantity: customQty,
@@ -333,8 +341,17 @@ function addToCart(productId, customWeight = null, customQty = 1) {
 
   saveCart();
   updateCartBadge();
-  showToast(`Added ${product.name} (${chosenWeightStr}) to cart! 🏺`);
-  openCartDrawer();
+  const variantSuffix = chosenVariant ? ` · ${chosenVariant}` : '';
+  showToast(`Added ${product.name} (${chosenWeightStr}${variantSuffix}) to cart! 🏺`);
+  if (openDrawer) {
+    openCartDrawer();
+  }
+}
+
+function buyNowItem(productId, weight, qty, variant = '') {
+  addToCart(productId, weight, qty, variant, false);
+  closeQuickView();
+  openCheckoutModal();
 }
 
 function updateCartQuantity(cartItemId, delta) {
@@ -468,11 +485,14 @@ function renderCartDrawer() {
     <div class="space-y-2.5">
       ${cart.map(item => `
         <div class="flex items-center gap-3 p-2.5 bg-stone-50 rounded-xl border border-stone-200">
-          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg border border-stone-200 flex-shrink-0" />
+          <div class="w-11 h-11 rounded-xl border border-[#E8DCC9] bg-[#FFF9EE] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <div class="${item.type === 'veg' ? 'veg-indicator' : 'non-veg-indicator'}"></div>
+          </div>
           <div class="flex-1 min-w-0">
             <h5 class="font-serif-brand font-bold text-xs text-stone-900 truncate">${item.name}</h5>
-            <div class="flex items-center gap-2 text-xs text-stone-500 mt-0.5">
+            <div class="flex items-center flex-wrap gap-1.5 text-xs text-stone-500 mt-0.5">
               <span class="bg-white border border-stone-200 px-1.5 py-0.2 rounded text-[10px] font-semibold text-stone-700">${item.weight}</span>
+              ${item.variant ? `<span class="bg-white border border-stone-200 px-1.5 py-0.2 rounded text-[10px] font-medium text-stone-600">${item.variant}</span>` : ''}
               <span class="font-bold text-[#26502B] font-cinzel">₹${item.price}</span>
             </div>
             <div class="flex items-center gap-2 mt-1.5">
@@ -604,7 +624,8 @@ function checkoutViaWhatsApp() {
   message += `*Items Ordered:*\n`;
 
   cart.forEach((item, index) => {
-    message += `${index + 1}. *${item.name}* (${item.weight})\n   Qty: ${item.quantity} × ₹${item.price} = ₹${item.quantity * item.price}\n`;
+    const optLabel = item.variant ? `${item.weight} • ${item.variant}` : item.weight;
+    message += `${index + 1}. *${item.name}* (${optLabel})\n   Qty: ${item.quantity} × ₹${item.price} = ₹${item.quantity * item.price}\n`;
   });
 
   message += `\n--------------------------------\n`;
@@ -649,11 +670,33 @@ function sendHomeOrderForm(event) {
 }
 
 /**
- * Quick View Modal
+ * Quick Shop / Quick View Modal (Clean text-first popup without photos)
  */
+let quickViewQty = 1;
+let quickViewProductId = null;
+
+function getProductVariantConfig(product) {
+  if (!product) return null;
+  if (product.category === 'veg' && product.id !== 'lemon-pickle') {
+    return { label: 'STYLE', options: ['With Garlic', 'Without Garlic'] };
+  }
+  if (product.category === 'podi' && product.id !== 'garlic-karam-podi' && product.id !== 'black-seed-powder') {
+    return { label: 'STYLE', options: ['With Garlic', 'Without Garlic'] };
+  }
+  if (product.category === 'non-veg' || product.id === 'lemon-pickle' || product.id === 'garlic-karam-podi') {
+    return { label: 'SPICE', options: ['Regular Spice', 'Extra Spicy'] };
+  }
+  return null;
+}
+
 function openQuickView(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
+
+  if (quickViewProductId !== productId) {
+    quickViewQty = 1;
+    quickViewProductId = productId;
+  }
 
   const modal = document.getElementById('quickview-modal');
   const modalContent = document.getElementById('quickview-content');
@@ -661,91 +704,115 @@ function openQuickView(productId) {
 
   const currentWeightStr = selectedWeights[product.id] || product.weights[0].weight;
   const currentWeightObj = product.weights.find(w => w.weight === currentWeightStr) || product.weights[0];
-
-  const spiceChillies = Array.from({ length: 3 }, (_, i) => 
-    `<span class="${i < product.spiceLevel ? 'text-red-600' : 'text-stone-300'} text-base">🌶️</span>`
-  ).join('');
+  const variantConfig = getProductVariantConfig(product);
+  const currentVariant = variantConfig ? (selectedVariants[product.id] || variantConfig.options[0]) : '';
 
   modalContent.innerHTML = `
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 p-5">
-      <div class="rounded-2xl overflow-hidden bg-stone-100 aspect-square border border-stone-200">
-        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" />
+    <div class="p-6 sm:p-8 text-left">
+      <!-- Product Title -->
+      <h2 class="font-sans font-bold text-[17px] sm:text-lg text-[#1E1E1E] leading-snug pr-4">${product.name}</h2>
+
+      <!-- Unit Price -->
+      <div class="text-[22px] font-normal text-[#555555] mt-1.5 tracking-tight">
+        Rs. ${currentWeightObj.price}.00
       </div>
 
-      <div class="flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
-            <span class="text-[#26502B] font-bold font-serif-brand text-sm">${product.regionalName}</span>
-            <div class="${product.type === 'veg' ? 'veg-indicator' : 'non-veg-indicator'}"></div>
+      <!-- SIZE Selector -->
+      <div class="mt-5">
+        <div class="text-xs font-bold uppercase tracking-wide text-[#780B3B] mb-2.5">
+          SIZE: ${currentWeightStr.toUpperCase()}
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          ${product.weights.map(w => {
+            const active = w.weight === currentWeightStr;
+            return `
+              <button
+                type="button"
+                onclick="selectModalWeight('${product.id}', '${w.weight}')"
+                class="px-4 py-2 text-[13px] rounded-[4px] border transition-colors cursor-pointer ${active ? 'bg-[#780B3B] text-white border-[#780B3B]' : 'bg-white text-[#666666] border-[#D4D4D4] hover:border-[#780B3B]'}"
+              >
+                ${w.weight}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${variantConfig ? `
+        <!-- STYLE / SPICE Selector -->
+        <div class="mt-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-[#780B3B] mb-2.5">
+            ${variantConfig.label}: ${currentVariant.toUpperCase()}
           </div>
-
-          <h2 class="font-serif-brand font-bold text-xl text-stone-900 mb-1.5">${product.name}</h2>
-
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-xs font-bold text-stone-500">Spice:</span>
-            <div class="flex">${spiceChillies}</div>
-          </div>
-
-          <p class="text-stone-600 text-xs leading-relaxed mb-3">
-            ${product.description}
-          </p>
-
-          <div class="mb-3 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
-            <h5 class="text-[11px] font-bold text-stone-900 uppercase tracking-wider mb-1.5">
-              Pure Ingredients
-            </h5>
-            <div class="flex flex-wrap gap-1">
-              ${product.ingredients.map(ing => `
-                <span class="text-[10px] bg-white border border-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-medium">
-                  ${ing}
-                </span>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="text-[10px] text-stone-500 mb-3">
-            <strong>Shelf Life:</strong> ${product.shelfLife} | Handcrafted in Sujatha Nagar, Visakhapatnam
-          </div>
-
-          <div class="mb-4">
-            <label class="block text-xs font-bold text-stone-700 mb-1.5">Select Weight:</label>
-            <div class="flex gap-1.5 flex-wrap">
-              ${product.weights.map(w => `
-                <button 
-                  type="button" 
-                  class="weight-pill !py-1.5 !px-3 text-xs ${w.weight === currentWeightStr ? 'active' : ''}"
-                  onclick="selectModalWeight('${product.id}', '${w.weight}')"
+          <div class="flex flex-wrap gap-2.5">
+            ${variantConfig.options.map(opt => {
+              const active = opt === currentVariant;
+              return `
+                <button
+                  type="button"
+                  onclick="selectModalVariant('${product.id}', '${opt}')"
+                  class="px-4 py-2 text-[13px] rounded-[4px] border transition-colors cursor-pointer ${active ? 'bg-[#780B3B] text-white border-[#780B3B]' : 'bg-white text-[#666666] border-[#D4D4D4] hover:border-[#780B3B]'}"
                 >
-                  ${w.weight} - ₹${w.price}
+                  ${opt}
                 </button>
-              `).join('')}
-            </div>
+              `;
+            }).join('')}
           </div>
         </div>
+      ` : ''}
 
-        <div class="pt-3 border-t border-stone-200 flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-baseline gap-1.5">
-              <span class="text-xl font-extrabold text-[#26502B] font-cinzel">₹${currentWeightObj.price}</span>
-              <span class="text-xs text-stone-400 line-through">₹${currentWeightObj.originalPrice}</span>
-            </div>
-          </div>
-
-          <button 
-            type="button" 
-            onclick="addToCart('${product.id}', '${currentWeightStr}'); closeQuickView();" 
-            class="btn-ref-orange flex items-center gap-1.5 text-xs !px-4"
-          >
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span>Add to Cart</span>
-          </button>
+      <!-- Quantity Pill -->
+      <div class="mt-6">
+        <div class="inline-flex items-center justify-between w-[132px] h-[42px] px-4 rounded-full border border-[#780B3B] bg-white">
+          <button
+            type="button"
+            onclick="changeModalQty('${product.id}', -1)"
+            aria-label="Decrease quantity"
+            class="text-[#780B3B] hover:opacity-70 text-lg font-medium leading-none cursor-pointer select-none"
+          >&minus;</button>
+          <span class="text-sm font-semibold text-[#1E1E1E] select-none">${quickViewQty}</span>
+          <button
+            type="button"
+            onclick="changeModalQty('${product.id}', 1)"
+            aria-label="Increase quantity"
+            class="text-[#780B3B] hover:opacity-70 text-lg font-medium leading-none cursor-pointer select-none"
+          >+</button>
         </div>
+      </div>
+
+      <!-- Stacked Pill Action Buttons -->
+      <div class="mt-5 space-y-3">
+        <button
+          type="button"
+          onclick="addToCart('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}'); closeQuickView();"
+          class="w-full py-3 px-6 rounded-full bg-[#780B3B] hover:bg-[#5E082E] text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          ADD TO CART
+        </button>
+
+        <button
+          type="button"
+          onclick="buyNowItem('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}')"
+          class="w-full py-3 px-6 rounded-full bg-[#1C1C1C] hover:bg-black text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          BUY IT NOW
+        </button>
       </div>
     </div>
   `;
 
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+}
+
+function selectModalVariant(productId, variant) {
+  selectedVariants[productId] = variant;
+  openQuickView(productId);
+}
+
+function changeModalQty(productId, delta) {
+  quickViewQty = Math.max(1, quickViewQty + delta);
+  openQuickView(productId);
 }
 
 function selectModalWeight(productId, weight) {
@@ -776,6 +843,21 @@ function initCheckoutListeners() {
       if (e.target === checkoutModal) closeCheckoutModal();
     });
   }
+
+  const quickviewModal = document.getElementById('quickview-modal');
+  if (quickviewModal) {
+    quickviewModal.addEventListener('click', (e) => {
+      if (e.target === quickviewModal) closeQuickView();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeQuickView();
+      closeCheckoutModal();
+      closeCartDrawer();
+    }
+  });
 
   const checkoutForm = document.getElementById('checkout-form');
   if (checkoutForm) {
@@ -883,7 +965,14 @@ function sendReceiptViaWhatsApp(orderId, name, phone, total) {
   message += `I placed order *#${orderId}* on your website.\n`;
   message += `Name: ${name}\n`;
   message += `Phone: ${phone}\n`;
-  message += `Total Amount: ₹${total}\n`;
+  if (cart.length > 0) {
+    message += `\n*Items:*\n`;
+    cart.forEach((item, idx) => {
+      const optLabel = item.variant ? `${item.weight} • ${item.variant}` : item.weight;
+      message += `${idx + 1}. ${item.name} (${optLabel}) × ${item.quantity} = ₹${item.price * item.quantity}\n`;
+    });
+  }
+  message += `\nTotal Amount: ₹${total}\n`;
   message += `Please confirm my order dispatch to Visakhapatnam / address. Thank you!`;
 
   const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
