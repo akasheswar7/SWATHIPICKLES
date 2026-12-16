@@ -953,5 +953,6 @@ const BRAND_CONFIG = {
   whatsappDisplay: "+91 95151 79496",
   location: "Visakhapatnam, Sujathanagar, Andhra Pradesh, India",
   instagram: "https://instagram.com",
+  razorpayLink: "https://razorpay.me/@dswathi",
   deliveryPromise: "Doorstep delivery in Visakhapatnam & Pan-India express courier."
 };

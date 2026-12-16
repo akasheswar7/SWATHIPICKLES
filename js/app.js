@@ -12,6 +12,8 @@ let activeDiscount = 0;
 let appliedCouponCode = '';
 const selectedWeights = {};
 const selectedVariants = {};
+let initialCheckoutFormHtml = '';
+let lastOrderDetails = null;
 
 // Initialize on DOM loaded
 document.addEventListener('DOMContentLoaded', () => {
@@ -564,20 +566,30 @@ function renderCartDrawer() {
     <div class="space-y-2">
       <button 
         type="button" 
+        onclick="openCheckoutModal()" 
+        class="w-full btn-ref-orange !py-2.5 justify-center text-xs font-bold shadow-md"
+      >
+        <i class="fa-solid fa-bag-shopping text-xs"></i>
+        <span>Proceed to Checkout &amp; Pay</span>
+      </button>
+
+      <a 
+        href="${BRAND_CONFIG.razorpayLink}" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md transition-colors"
+      >
+        <i class="fa-solid fa-shield-halved text-xs"></i>
+        <span>Pay ₹${finalTotal} via Razorpay (UPI / Card)</span>
+      </a>
+
+      <button 
+        type="button" 
         onclick="checkoutViaWhatsApp()" 
         class="w-full btn-whatsapp-pill !py-2.5 justify-center text-xs font-bold shadow-md"
       >
         <i class="fa-brands fa-whatsapp text-base"></i>
         <span>Order on WhatsApp (+91 95151 79496)</span>
-      </button>
-
-      <button 
-        type="button" 
-        onclick="openCheckoutModal()" 
-        class="w-full btn-ref-orange !py-2.5 justify-center text-xs font-bold shadow-md"
-      >
-        <i class="fa-solid fa-bag-shopping text-xs"></i>
-        <span>Enter Delivery Address</span>
       </button>
     </div>
   `;
@@ -635,7 +647,8 @@ function checkoutViaWhatsApp() {
   }
   message += `Delivery: ${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}\n`;
   message += `*TOTAL PAYABLE: ₹${finalTotal}*\n`;
-  message += `--------------------------------\n\n`;
+  message += `--------------------------------\n`;
+  message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
   message += `Please confirm my order dispatch. Thank you! 🙏`;
 
   const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
@@ -838,6 +851,10 @@ function closeQuickView() {
 function initCheckoutListeners() {
   const checkoutModal = document.getElementById('checkout-modal');
   const closeBtn = document.getElementById('close-checkout-btn');
+  const checkoutBody = document.getElementById('checkout-form-container');
+  if (checkoutBody && !initialCheckoutFormHtml) {
+    initialCheckoutFormHtml = checkoutBody.innerHTML;
+  }
 
   if (closeBtn) closeBtn.addEventListener('click', closeCheckoutModal);
 
@@ -873,6 +890,13 @@ function openCheckoutModal() {
   const modal = document.getElementById('checkout-modal');
   if (!modal) return;
 
+  const checkoutBody = document.getElementById('checkout-form-container');
+  if (checkoutBody && !document.getElementById('checkout-form') && initialCheckoutFormHtml) {
+    checkoutBody.innerHTML = initialCheckoutFormHtml;
+    const restoredForm = document.getElementById('checkout-form');
+    if (restoredForm) restoredForm.addEventListener('submit', handleCheckoutSubmit);
+  }
+
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const discountAmount = Math.round(subtotal * (activeDiscount / 100));
   const deliveryFee = subtotal >= 799 ? 0 : 60;
@@ -900,7 +924,7 @@ function handleCheckoutSubmit(e) {
   const phone = document.getElementById('cust-phone').value.trim();
   const address = document.getElementById('cust-address').value.trim();
   const pincode = document.getElementById('cust-pincode').value.trim();
-  const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'UPI / Online';
+  const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'Razorpay Online (UPI / Cards)';
 
   if (!name || !phone || !address || !pincode) {
     showToast('Please fill in all delivery details!');
@@ -914,15 +938,31 @@ function handleCheckoutSubmit(e) {
   const discountAmount = Math.round(subtotal * (activeDiscount / 100));
   const deliveryFee = subtotal >= 799 ? 0 : 60;
   const finalTotal = subtotal - discountAmount + deliveryFee;
+  const isCOD = paymentMethod === 'Cash on Delivery';
+
+  lastOrderDetails = {
+    orderId,
+    orderDate,
+    name,
+    phone,
+    address,
+    pincode,
+    paymentMethod,
+    subtotal,
+    discountAmount,
+    deliveryFee,
+    finalTotal,
+    items: cart.map(item => ({ ...item }))
+  };
 
   const checkoutBody = document.getElementById('checkout-form-container');
   if (checkoutBody) {
     checkoutBody.innerHTML = `
-      <div class="text-center py-4">
+      <div class="text-center py-3">
         <div class="w-14 h-14 bg-emerald-100 text-[#477A36] rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-emerald-300">
           <i class="fa-solid fa-check"></i>
         </div>
-        <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">Order Confirmed</span>
+        <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">${isCOD ? 'Order Confirmed' : 'Complete Your Payment'}</span>
         <h3 class="font-serif-brand font-bold text-xl text-stone-900 mt-0.5">Thank You, ${name}!</h3>
         <p class="text-stone-600 text-xs mt-0.5">Reference: <strong class="text-stone-900">#${orderId}</strong></p>
         
@@ -942,20 +982,40 @@ function handleCheckoutSubmit(e) {
           </div>
         </div>
 
-        <div class="flex flex-col gap-2 mt-4">
+        ${!isCOD ? `
+          <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left mb-4">
+            <p class="text-[11px] font-bold text-[#072654] mb-2">
+              <i class="fa-solid fa-lock mr-1"></i> Pay ₹${finalTotal} via Razorpay (UPI, GPay, PhonePe, Cards)
+            </p>
+            <a 
+              href="${BRAND_CONFIG.razorpayLink}" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
+            >
+              <i class="fa-solid fa-credit-card"></i>
+              <span>Pay ₹${finalTotal} Now on Razorpay</span>
+            </a>
+            <p class="text-[10px] text-stone-600 mt-2 text-center">
+              Enter <strong>₹${finalTotal}</strong> on Razorpay, complete payment, then tap Send Confirmation on WhatsApp below.
+            </p>
+          </div>
+        ` : ''}
+
+        <div class="flex flex-col gap-2 mt-3">
           <button 
             type="button"
-            onclick="sendReceiptViaWhatsApp('${orderId}', '${name}', '${phone}', '${finalTotal}')" 
+            onclick="sendLastOrderReceiptViaWhatsApp()" 
             class="btn-whatsapp-pill text-xs justify-center py-2.5"
           >
             <i class="fa-brands fa-whatsapp text-base"></i> Send Confirmation on WhatsApp
           </button>
           <button 
             type="button" 
-            onclick="closeCheckoutModal(); clearCartAfterOrder(); navigateToPage('home');" 
+            onclick="clearCartAfterOrder(); closeCheckoutModal();" 
             class="btn-ref-outline text-xs justify-center py-2"
           >
-            Back to Home
+            Done
           </button>
         </div>
       </div>
@@ -963,7 +1023,38 @@ function handleCheckoutSubmit(e) {
   }
 }
 
+function sendLastOrderReceiptViaWhatsApp() {
+  if (!lastOrderDetails) return;
+  const o = lastOrderDetails;
+  let message = `Hello Swathi Pickles! 🙏\n`;
+  message += `I placed order *#${o.orderId}* on your website.\n`;
+  message += `Name: ${o.name}\n`;
+  message += `Phone: ${o.phone}\n`;
+  message += `Address: ${o.address}, Pincode: ${o.pincode}\n`;
+  message += `Payment Method: ${o.paymentMethod}\n`;
+  if (o.items && o.items.length > 0) {
+    message += `\n*Items:*\n`;
+    o.items.forEach((item, idx) => {
+      const optLabel = item.variant ? `${item.weight} • ${item.variant}` : item.weight;
+      message += `${idx + 1}. ${item.name} (${optLabel}) × ${item.quantity} = ₹${item.price * item.quantity}\n`;
+    });
+  }
+  message += `\nTotal Amount: ₹${o.finalTotal}\n`;
+  if (o.paymentMethod !== 'Cash on Delivery') {
+    message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
+  }
+  message += `Please confirm my order dispatch to Visakhapatnam / address. Thank you!`;
+
+  const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+  window.open(encodedUrl, '_blank');
+  clearCartAfterOrder();
+}
+
 function sendReceiptViaWhatsApp(orderId, name, phone, total) {
+  if (lastOrderDetails && lastOrderDetails.orderId === orderId) {
+    sendLastOrderReceiptViaWhatsApp();
+    return;
+  }
   let message = `Hello Swathi Pickles! 🙏\n`;
   message += `I placed order *#${orderId}* on your website.\n`;
   message += `Name: ${name}\n`;
