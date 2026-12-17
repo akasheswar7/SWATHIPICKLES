@@ -193,8 +193,7 @@ function renderProducts() {
         <div class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <!-- Header & Rating -->
-            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
-              <span class="font-serif-brand text-[#26502B] font-bold text-xs">${product.regionalName}</span>
+            <div class="flex items-center justify-end text-xs text-stone-500 mb-1">
               <div class="flex items-center gap-1 bg-[#FFF9E5] px-2 py-0.5 rounded-full border border-[#FBEABA]">
                 <i class="fa-solid fa-star text-[#FFC928] text-[10px]"></i>
                 <span class="font-bold text-stone-800 text-[11px]">${product.rating}</span>

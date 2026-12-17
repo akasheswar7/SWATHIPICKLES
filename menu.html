@@ -1548,8 +1548,8 @@
   </script>
 
   <!-- Products Catalog & Core Application Logic -->
-  <script src="js/products.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="js/products.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 
   <!-- First-Visit Install App Banner -->
   <div id="pwa-install-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-[#26502B] text-white p-3.5 rounded-2xl shadow-2xl border border-[#477A36] flex items-center justify-between gap-3">
@@ -1680,7 +1680,7 @@
           return `
             <article class="bg-white rounded-2xl border border-[#EAEAEA] shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.08)] hover:border-[#D9C7CD] transition-all duration-200 p-5 flex flex-col justify-between text-left" data-product-id="${item.id}">
               <div>
-                <!-- Top Badge & Veg/Non-Veg Indicator (No Pictures) -->
+                <!-- Top Badge & Veg/Non-Veg Indicator -->
                 <div class="flex items-center justify-between gap-2 mb-3">
                   ${item.badge
                     ? `<span class="inline-flex items-center bg-[#EBF5F0] text-[#0E5D44] text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-wide">${item.badge}</span>`
@@ -1689,11 +1689,22 @@
                   <div class="${item.type === 'veg' ? 'veg-indicator' : 'non-veg-indicator'} scale-90 flex-shrink-0" title="${item.type === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}"></div>
                 </div>
 
+                ${item.image ? `
+                  <div onclick="openQuickView('${item.id}')" class="mb-3.5 overflow-hidden rounded-xl border border-stone-100 bg-stone-50 aspect-square cursor-pointer group">
+                    <img
+                      src="${item.image}"
+                      alt="${item.name}"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                ` : ''}
+
                 <!-- Product Title -->
                 <h2 onclick="openQuickView('${item.id}')" class="font-sans font-semibold text-[15.5px] text-[#1A1A1A] hover:text-[#0E5D44] leading-snug cursor-pointer transition-colors">
                   ${item.name}
                 </h2>
-                ${item.regionalName ? `<p class="text-xs text-stone-500 mt-0.5">${item.regionalName}</p>` : ''}
 
                 <!-- Pack Sizes -->
                 <p class="text-[11.5px] text-stone-400 font-medium mt-1.5">
