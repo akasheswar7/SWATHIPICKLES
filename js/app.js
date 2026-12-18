@@ -645,10 +645,40 @@ function openWhatsAppUrl(url, fallbackDelayMs = 350, waitPromise = null) {
 }
 
 function sendEmailAlert(payload) {
-  if (!BRAND_CONFIG.orderAlertEmail || typeof fetch !== 'function') {
+  if (typeof fetch !== 'function') {
     return Promise.resolve(false);
   }
   const body = Object.assign({ _template: 'table', _captcha: 'false' }, payload);
+  const appsScriptUrl = (BRAND_CONFIG.appsScriptUrl || '').trim();
+  if (appsScriptUrl) {
+    return fetch(appsScriptUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(body)
+    })
+      .then(async (res) => {
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (err) {}
+        if (!res.ok || (data && data.status === 'error')) {
+          console.warn('Order alert email notice:', (data && data.message) || res.status);
+          return false;
+        }
+        return true;
+      })
+      .catch((err) => {
+        console.warn('Apps Script email failed:', err);
+        return false;
+      });
+  }
+  if (!BRAND_CONFIG.orderAlertEmail) {
+    return Promise.resolve(false);
+  }
   return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BRAND_CONFIG.orderAlertEmail)}`, {
     method: 'POST',
     keepalive: true,
@@ -1120,6 +1150,8 @@ function notifyOrderByEmail(o, stage = 'paid', failureReason = '') {
 
   const emailPayload = {
     _subject: meta.subject,
+    emailStage: stage,
+    sendCustomerConfirmation: stage === 'paid' && Boolean(o.email),
     Order_ID: `#${o.orderId}`,
     Payment_Status: meta.status,
     Razorpay_Payment_ID: meta.paymentId,
