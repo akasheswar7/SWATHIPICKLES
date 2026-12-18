@@ -207,7 +207,7 @@ const PRODUCTS = [
     badge: "Homestyle Favorite",
     rating: 4.8,
     reviewsCount: 230,
-    image: "",
+    image: "images/tomato_pickle.jpg?v=1",
     shortDesc: "Sun-ripened farm tomatoes slow-simmered with garlic, tamarind & aromatic tempering until rich and jammy.",
     description: "Prepared from juicy ripe vine tomatoes, sun-dried gently and cooked in pure groundnut oil with aromatic mustard, garlic cloves, and cumin.",
     ingredients: ["Farm Tomatoes", "Garlic Cloves", "Tamarind", "Red Chilli", "Cold-pressed Oil", "Mustard & Cumin", "Sea Salt"],
