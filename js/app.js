@@ -604,21 +604,42 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+let autoWhatsAppCancelled = false;
+
 function cancelAutoWhatsAppRedirect() {
+  autoWhatsAppCancelled = true;
   if (pendingWhatsAppRedirectTimer) {
     clearTimeout(pendingWhatsAppRedirectTimer);
     pendingWhatsAppRedirectTimer = null;
   }
 }
 
-function openWhatsAppUrl(url, fallbackDelayMs = 350) {
+function openWhatsAppUrl(url, fallbackDelayMs = 350, waitPromise = null) {
   const win = window.open(url, '_blank', 'noopener,noreferrer');
   if (!win && fallbackDelayMs !== null) {
     cancelAutoWhatsAppRedirect();
-    pendingWhatsAppRedirectTimer = setTimeout(() => {
-      pendingWhatsAppRedirectTimer = null;
-      window.location.href = url;
-    }, fallbackDelayMs);
+    autoWhatsAppCancelled = false;
+    const minDelay = new Promise((resolve) => {
+      pendingWhatsAppRedirectTimer = setTimeout(() => {
+        pendingWhatsAppRedirectTimer = null;
+        resolve();
+      }, fallbackDelayMs);
+    });
+    if (waitPromise && typeof waitPromise.then === 'function') {
+      const maxWaitMs = Math.max(fallbackDelayMs, 2600);
+      const maxCap = new Promise((resolve) => setTimeout(resolve, maxWaitMs));
+      Promise.all([minDelay, Promise.race([waitPromise, maxCap])]).then(() => {
+        if (!autoWhatsAppCancelled) {
+          window.location.href = url;
+        }
+      });
+    } else {
+      minDelay.then(() => {
+        if (!autoWhatsAppCancelled) {
+          window.location.href = url;
+        }
+      });
+    }
   }
   return Boolean(win);
 }
@@ -684,7 +705,7 @@ function checkoutViaWhatsApp() {
   message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
   message += `Please confirm my order dispatch. Thank you! 🙏`;
 
-  sendEmailAlert({
+  const emailPromise = sendEmailAlert({
     _subject: `WhatsApp Cart Order Request - Rs. ${finalTotal}`,
     Order_Source: 'Cart WhatsApp Checkout',
     Items_Ordered: itemsText,
@@ -693,7 +714,7 @@ function checkoutViaWhatsApp() {
     Total_Amount: `Rs. ${finalTotal}`
   });
 
-  openWhatsAppUrl(buildWhatsAppUrl(message), 350);
+  openWhatsAppUrl(buildWhatsAppUrl(message), 350, emailPromise);
 }
 
 /**
@@ -711,7 +732,7 @@ function sendHomeOrderForm(event) {
     return;
   }
 
-  sendEmailAlert({
+  const emailPromise = sendEmailAlert({
     _subject: `Quick Order Request - ${name} (${phone})`,
     Order_Source: 'Quick Order Form (order.html)',
     Customer_Name: name,
@@ -727,7 +748,7 @@ function sendHomeOrderForm(event) {
   message += `*Items Required:* ${items}\n\n`;
   message += `Please confirm availability and share payment / delivery instructions. Thank you! 🙏`;
 
-  openWhatsAppUrl(buildWhatsAppUrl(message), 350);
+  openWhatsAppUrl(buildWhatsAppUrl(message), 350, emailPromise);
   showToast('Order details saved! Opening WhatsApp...');
 }
 
@@ -1197,10 +1218,10 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
   cart = [];
   saveCart();
   updateCartBadge();
-  notifyOrderByEmail(o, 'paid');
+  const paidEmailPromise = notifyOrderByEmail(o, 'paid');
 
   const waUrl = buildWhatsAppUrl(buildOrderWhatsAppMessage(o));
-  const opened = openWhatsAppUrl(waUrl, 1800);
+  const opened = openWhatsAppUrl(waUrl, 1800, paidEmailPromise);
   const statusEl = document.getElementById('whatsapp-auto-status');
   if (statusEl) {
     statusEl.textContent = opened
@@ -1421,7 +1442,7 @@ function sendContactForm(event) {
   if (email) {
     contactPayload._replyto = email;
   }
-  sendEmailAlert(contactPayload);
+  const emailPromise = sendEmailAlert(contactPayload);
 
   let waMessage = `📩 *CONTACT / ORDER MESSAGE - SWATHI PICKLES* 📩\n\n`;
   waMessage += `*Customer Name:* ${name}\n`;
@@ -1432,7 +1453,7 @@ function sendContactForm(event) {
   waMessage += `*Message / Items:* ${messageText}\n\n`;
   waMessage += `Please reply / confirm my order. Thank you! 🙏`;
 
-  openWhatsAppUrl(buildWhatsAppUrl(waMessage), 350);
+  openWhatsAppUrl(buildWhatsAppUrl(waMessage), 350, emailPromise);
   showToast('Message sent! Opening WhatsApp...');
   form.reset();
 }
