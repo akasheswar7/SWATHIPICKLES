@@ -359,9 +359,38 @@ function addToCart(productId, customWeight = null, customQty = 1, customVariant 
 }
 
 function buyNowItem(productId, weight, qty, variant = '') {
-  addToCart(productId, weight, qty, variant, false);
+  addToCart(productId, weight, qty, variant, true);
   closeQuickView();
-  openCheckoutModal();
+}
+
+function updateCartItemOption(cartItemId, newWeight, newVariant) {
+  const itemIndex = cart.findIndex(i => i.id === cartItemId);
+  if (itemIndex === -1) return;
+
+  const current = cart[itemIndex];
+  const product = typeof PRODUCTS !== 'undefined' ? PRODUCTS.find(p => p.id === current.productId) : null;
+  if (!product) return;
+
+  const chosenWeight = newWeight !== undefined ? newWeight : current.weight;
+  const weightObj = product.weights.find(w => w.weight === chosenWeight) || product.weights[0];
+  const chosenVariant = newVariant !== undefined ? newVariant : (current.variant || '');
+  const nextId = chosenVariant ? `${product.id}_${weightObj.weight}_${chosenVariant}` : `${product.id}_${weightObj.weight}`;
+
+  const duplicateIndex = cart.findIndex((i, idx) => idx !== itemIndex && i.id === nextId);
+  if (duplicateIndex > -1) {
+    cart[duplicateIndex].quantity += current.quantity;
+    cart.splice(itemIndex, 1);
+  } else {
+    current.id = nextId;
+    current.weight = weightObj.weight;
+    current.variant = chosenVariant;
+    current.price = weightObj.price;
+    current.originalPrice = weightObj.originalPrice;
+  }
+
+  saveCart();
+  renderCartDrawer();
+  updateCartBadge();
 }
 
 function updateCartQuantity(cartItemId, delta) {
@@ -471,31 +500,49 @@ function renderCartDrawer() {
   itemsContainer.innerHTML = `
     <!-- Items List -->
     <div class="space-y-2.5">
-      ${cart.map(item => `
+      ${cart.map(item => {
+        const product = typeof PRODUCTS !== 'undefined' ? PRODUCTS.find(p => p.id === item.productId) : null;
+        const variantConfig = product ? getProductVariantConfig(product) : null;
+        const safeId = item.id.replace(/'/g, "\\'");
+
+        const weightControl = product && product.weights.length > 1
+          ? `<select aria-label="Select weight" onchange="updateCartItemOption('${safeId}', this.value, undefined)" class="bg-white border border-stone-200 px-1.5 py-0.5 rounded text-[10px] font-semibold text-stone-700 cursor-pointer focus:outline-none focus:border-[#477A36]">
+              ${product.weights.map(w => `<option value="${w.weight}" ${w.weight === item.weight ? 'selected' : ''}>${w.weight}</option>`).join('')}
+            </select>`
+          : `<span class="bg-white border border-stone-200 px-1.5 py-0.5 rounded text-[10px] font-semibold text-stone-700">${item.weight}</span>`;
+
+        const variantControl = variantConfig
+          ? `<select aria-label="Select style" onchange="updateCartItemOption('${safeId}', undefined, this.value)" class="bg-white border border-stone-200 px-1.5 py-0.5 rounded text-[10px] font-medium text-stone-600 cursor-pointer focus:outline-none focus:border-[#477A36]">
+              ${variantConfig.options.map(opt => `<option value="${opt}" ${opt === item.variant ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>`
+          : (item.variant ? `<span class="bg-white border border-stone-200 px-1.5 py-0.5 rounded text-[10px] font-medium text-stone-600">${item.variant}</span>` : '');
+
+        return `
         <div class="flex items-center gap-3 p-2.5 bg-stone-50 rounded-xl border border-stone-200">
           <div class="w-11 h-11 rounded-xl border border-[#E8DCC9] bg-[#FFF9EE] flex items-center justify-center flex-shrink-0" aria-hidden="true">
             <div class="${item.type === 'veg' ? 'veg-indicator' : 'non-veg-indicator'}"></div>
           </div>
           <div class="flex-1 min-w-0">
             <h5 class="font-serif-brand font-bold text-xs text-stone-900 truncate">${item.name}</h5>
-            <div class="flex items-center flex-wrap gap-1.5 text-xs text-stone-500 mt-0.5">
-              <span class="bg-white border border-stone-200 px-1.5 py-0.2 rounded text-[10px] font-semibold text-stone-700">${item.weight}</span>
-              ${item.variant ? `<span class="bg-white border border-stone-200 px-1.5 py-0.2 rounded text-[10px] font-medium text-stone-600">${item.variant}</span>` : ''}
+            <div class="flex items-center flex-wrap gap-1.5 text-xs text-stone-500 mt-1">
+              ${weightControl}
+              ${variantControl}
               <span class="font-bold text-[#26502B] font-cinzel">₹${item.price}</span>
             </div>
             <div class="flex items-center gap-2 mt-1.5">
               <div class="flex items-center border border-stone-300 rounded bg-white">
-                <button type="button" onclick="updateCartQuantity('${item.id}', -1)" class="px-2 py-0.5 text-stone-600 hover:text-stone-900 text-xs font-bold">-</button>
+                <button type="button" onclick="updateCartQuantity('${safeId}', -1)" class="px-2 py-0.5 text-stone-600 hover:text-stone-900 text-xs font-bold">-</button>
                 <span class="px-2 py-0.5 text-xs font-bold text-stone-800">${item.quantity}</span>
-                <button type="button" onclick="updateCartQuantity('${item.id}', 1)" class="px-2 py-0.5 text-stone-600 hover:text-stone-900 text-xs font-bold">+</button>
+                <button type="button" onclick="updateCartQuantity('${safeId}', 1)" class="px-2 py-0.5 text-stone-600 hover:text-stone-900 text-xs font-bold">+</button>
               </div>
-              <button type="button" onclick="removeCartItem('${item.id}')" class="text-[11px] text-red-500 hover:text-red-700 font-medium ml-auto">
+              <button type="button" onclick="removeCartItem('${safeId}')" class="text-[11px] text-red-500 hover:text-red-700 font-medium ml-auto">
                 Remove
               </button>
             </div>
           </div>
         </div>
-      `).join('')}
+        `;
+      }).join('')}
     </div>
   `;
 
@@ -760,22 +807,14 @@ function openQuickView(productId) {
         </div>
       </div>
 
-      <!-- Stacked Pill Action Buttons -->
-      <div class="mt-5 space-y-3">
+      <!-- Action Button -->
+      <div class="mt-5">
         <button
           type="button"
           onclick="addToCart('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}'); closeQuickView();"
           class="w-full py-3 px-6 rounded-full bg-[#780B3B] hover:bg-[#5E082E] text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
         >
           ADD TO CART
-        </button>
-
-        <button
-          type="button"
-          onclick="buyNowItem('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}')"
-          class="w-full py-3 px-6 rounded-full bg-[#1C1C1C] hover:bg-black text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
-        >
-          BUY IT NOW
         </button>
       </div>
     </div>
