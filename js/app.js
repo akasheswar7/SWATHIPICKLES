@@ -767,6 +767,9 @@ function openQuickView(productId) {
 
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  if (BRAND_CONFIG.razorpayKeyId) {
+    preloadRazorpayCheckout();
+  }
 }
 
 function selectModalVariant(productId, variant) {
@@ -856,6 +859,9 @@ function openCheckoutModal() {
 
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  if (BRAND_CONFIG.razorpayKeyId) {
+    preloadRazorpayCheckout();
+  }
 }
 
 function closeCheckoutModal() {
@@ -941,6 +947,11 @@ function showPaymentPendingScreen(o) {
 }
 
 function showPaymentConfirmedScreen(o, paymentId = '') {
+  const modal = document.getElementById('checkout-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
   const checkoutBody = document.getElementById('checkout-form-container');
   if (!checkoutBody) return;
   checkoutBody.innerHTML = `
@@ -958,10 +969,32 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
       ${buildOrderSummaryCardHtml(o)}
     </div>
   `;
-  clearCartAfterOrder();
+  cart = [];
+  saveCart();
+  updateCartBadge();
+}
+
+function preloadRazorpayCheckout(onLoaded, onError) {
+  if (typeof Razorpay !== 'undefined') {
+    if (onLoaded) onLoaded();
+    return;
+  }
+  let script = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+  if (!script) {
+    script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    document.head.appendChild(script);
+  }
+  if (onLoaded) script.addEventListener('load', onLoaded, { once: true });
+  if (onError) script.addEventListener('error', onError, { once: true });
 }
 
 function launchRazorpayStandardCheckout(o) {
+  const itemsSummary = (o.items || [])
+    .map(i => `${i.name} (${i.weight}${i.variant ? ' - ' + i.variant : ''}) x${i.quantity}`)
+    .join(', ')
+    .slice(0, 250);
+
   const openModal = () => {
     const rzp = new Razorpay({
       key: BRAND_CONFIG.razorpayKeyId,
@@ -971,33 +1004,36 @@ function launchRazorpayStandardCheckout(o) {
       description: `Order #${o.orderId}`,
       prefill: {
         name: o.name,
-        contact: o.phone
+        contact: String(o.phone || '').replace(/\s+/g, '')
       },
       notes: {
         order_id: o.orderId,
-        address: `${o.address}, Pincode: ${o.pincode}`
+        customer_name: String(o.name || '').slice(0, 100),
+        customer_phone: String(o.phone || '').slice(0, 40),
+        address: `${o.address}, Pincode: ${o.pincode}`.slice(0, 250),
+        items: itemsSummary
       },
       theme: { color: '#26502B' },
       handler: function (response) {
         showPaymentConfirmedScreen(o, response.razorpay_payment_id || '');
+      },
+      modal: {
+        ondismiss: function () {
+          showToast('Payment window closed. You can try again anytime.');
+        }
       }
+    });
+    rzp.on('payment.failed', function (resp) {
+      const reason = resp && resp.error && resp.error.description ? resp.error.description : 'Payment failed. Please try again.';
+      showToast(reason);
     });
     rzp.open();
   };
 
-  if (typeof Razorpay !== 'undefined') {
-    openModal();
-    return;
-  }
-
-  const script = document.createElement('script');
-  script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-  script.onload = openModal;
-  script.onerror = () => {
+  preloadRazorpayCheckout(openModal, () => {
     window.open(BRAND_CONFIG.razorpayLink, '_blank', 'noopener,noreferrer');
     showPaymentPendingScreen(o);
-  };
-  document.head.appendChild(script);
+  });
 }
 
 function handleCheckoutSubmit(e) {
