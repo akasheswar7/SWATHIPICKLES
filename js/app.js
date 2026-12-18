@@ -14,6 +14,15 @@ const selectedWeights = {};
 const selectedVariants = {};
 let initialCheckoutFormHtml = '';
 let lastOrderDetails = null;
+const FLAT_DELIVERY_CHARGE = 100;
+
+function getOrderTotals() {
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
+  const deliveryFee = subtotal > 0 ? FLAT_DELIVERY_CHARGE : 0;
+  const finalTotal = subtotal - discountAmount + deliveryFee;
+  return { subtotal, discountAmount, deliveryFee, finalTotal };
+}
 
 // Initialize on DOM loaded
 document.addEventListener('DOMContentLoaded', () => {
@@ -457,31 +466,9 @@ function renderCartDrawer() {
 
   summaryContainer.classList.remove('hidden');
 
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
-  const freeShippingThreshold = 799;
-  const isFreeShipping = subtotal >= freeShippingThreshold;
-  const deliveryFee = isFreeShipping ? 0 : 60;
-  const finalTotal = subtotal - discountAmount + deliveryFee;
-
-  const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
-  const amountNeeded = freeShippingThreshold - subtotal;
+  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
 
   itemsContainer.innerHTML = `
-    <!-- Free Delivery Progress -->
-    <div class="bg-[#FFF9E5] p-3 rounded-xl border border-[#FBEABA] mb-3">
-      <div class="flex items-center justify-between text-xs font-semibold mb-1">
-        <span class="text-stone-800 flex items-center gap-1.5">
-          <i class="fa-solid fa-truck-fast text-[#F28C28]"></i>
-          ${isFreeShipping ? '🎉 Free Delivery Unlocked!' : `Add ₹${amountNeeded} more for FREE Delivery!`}
-        </span>
-        <span class="text-[#26502B] font-bold">${progressPercent}%</span>
-      </div>
-      <div class="w-full h-1.5 bg-[#E8DCC9] rounded-full overflow-hidden">
-        <div class="h-full bg-[#477A36] transition-all duration-500 rounded-full" style="width: ${progressPercent}%"></div>
-      </div>
-    </div>
-
     <!-- Items List -->
     <div class="space-y-2.5">
       ${cart.map(item => `
@@ -548,9 +535,9 @@ function renderCartDrawer() {
         </div>
       ` : ''}
       <div class="flex justify-between">
-        <span>Delivery (Visakhapatnam / Courier):</span>
-        <span class="${deliveryFee === 0 ? 'text-[#477A36] font-bold' : 'text-stone-800'}">
-          ${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}
+        <span>Delivery Charges:</span>
+        <span class="text-stone-800 font-semibold">
+          ₹${deliveryFee}
         </span>
       </div>
     </div>
@@ -605,10 +592,7 @@ function checkoutViaWhatsApp() {
     return;
   }
 
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
-  const deliveryFee = subtotal >= 799 ? 0 : 60;
-  const finalTotal = subtotal - discountAmount + deliveryFee;
+  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
 
   let message = `🌶️ *ORDER REQUEST: SWATHI PICKLES* 🌶️\n`;
   message += `_Tenali Vari Authentic Andhra Pickles & Podis_\n`;
@@ -625,7 +609,7 @@ function checkoutViaWhatsApp() {
   if (activeDiscount > 0) {
     message += `Discount (${appliedCouponCode}): -₹${discountAmount}\n`;
   }
-  message += `Delivery: ${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}\n`;
+  message += `Delivery Charges: ₹${deliveryFee}\n`;
   message += `*TOTAL PAYABLE: ₹${finalTotal}*\n`;
   message += `--------------------------------\n`;
   message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
@@ -877,11 +861,22 @@ function openCheckoutModal() {
     if (restoredForm) restoredForm.addEventListener('submit', handleCheckoutSubmit);
   }
 
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
-  const deliveryFee = subtotal >= 799 ? 0 : 60;
-  const finalTotal = subtotal - discountAmount + deliveryFee;
+  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
 
+  const subtotalEl = document.getElementById('checkout-subtotal');
+  if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
+  const discountRowEl = document.getElementById('checkout-discount-row');
+  const discountEl = document.getElementById('checkout-discount');
+  if (discountRowEl && discountEl) {
+    if (discountAmount > 0) {
+      discountRowEl.classList.remove('hidden');
+      discountEl.textContent = `-₹${discountAmount}`;
+    } else {
+      discountRowEl.classList.add('hidden');
+    }
+  }
+  const deliveryEl = document.getElementById('checkout-delivery-fee');
+  if (deliveryEl) deliveryEl.textContent = `₹${deliveryFee}`;
   const totalEl = document.getElementById('checkout-grand-total');
   if (totalEl) totalEl.textContent = `₹${finalTotal}`;
 
@@ -914,10 +909,7 @@ function handleCheckoutSubmit(e) {
   const orderId = 'SWP-' + Math.floor(100000 + Math.random() * 900000);
   const orderDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
-  const deliveryFee = subtotal >= 799 ? 0 : 60;
-  const finalTotal = subtotal - discountAmount + deliveryFee;
+  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
 
   lastOrderDetails = {
     orderId,
@@ -955,9 +947,25 @@ function handleCheckoutSubmit(e) {
             <div class="text-stone-800">${address}, Pincode: ${pincode}</div>
             <div class="text-stone-800">Phone: ${phone}</div>
           </div>
-          <div class="pt-1.5 border-t border-stone-200 flex justify-between font-bold text-sm text-[#26502B]">
-            <span>Total Amount:</span>
-            <span class="font-cinzel">₹${finalTotal}</span>
+          <div class="pt-1.5 border-t border-stone-200 space-y-1">
+            <div class="flex justify-between text-stone-600">
+              <span>Items Subtotal:</span>
+              <span class="font-semibold text-stone-800">₹${subtotal}</span>
+            </div>
+            ${discountAmount > 0 ? `
+              <div class="flex justify-between text-emerald-600 font-medium">
+                <span>Discount:</span>
+                <span>-₹${discountAmount}</span>
+              </div>
+            ` : ''}
+            <div class="flex justify-between text-stone-600">
+              <span>Delivery Charges:</span>
+              <span class="font-semibold text-stone-800">₹${deliveryFee}</span>
+            </div>
+            <div class="pt-1 flex justify-between font-bold text-sm text-[#26502B]">
+              <span>Total Amount:</span>
+              <span class="font-cinzel">₹${finalTotal}</span>
+            </div>
           </div>
         </div>
 
