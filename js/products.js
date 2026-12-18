@@ -186,7 +186,7 @@ const PRODUCTS = [
     badge: "Traditional King",
     rating: 5.0,
     reviewsCount: 420,
-    image: "",
+    image: "images/avakaya_mango.jpg?v=1",
     shortDesc: "Handcut raw mango cubes, freshly stone-ground mustard, fiery red chillies and pure sesame oil.",
     description: "The crown jewel of Swathi Pickles. Crisp green raw mango cubes cured with stone-pounded yellow mustard powder and pure gingelly oil.",
     ingredients: ["Raw Mango Cubes", "Stone-ground Mustard Seeds", "Guntur Red Chilli", "Wood-pressed Sesame Oil", "Sea Salt", "Garlic", "Fenugreek"],
