@@ -225,7 +225,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 
 <body class="bg-[#FFF9EE] text-[#222222] antialiased selection:bg-[#FFC928] selection:text-stone-900">
@@ -306,23 +306,39 @@
       </div>
 
     </div>
+  </header>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-[#EADFCB] bg-[#FFF9EE] px-6 py-4 shadow-xl">
-      <div class="flex flex-col gap-2.5 font-bold text-stone-700 text-sm">
-        <a href="/" class="mobile-link hover:text-[#F28C28] py-1">Home</a>
-        <a href="/menu" class="mobile-link hover:text-[#F28C28] py-1">Pickles & Podis Menu</a>
-        <a href="/order" class="mobile-link text-[#F28C28] py-1">Order Online</a>
-        <a href="/about" class="mobile-link hover:text-[#F28C28] py-1">About Us</a>
-        <a href="/contact" class="mobile-link hover:text-[#F28C28] py-1">Contact Details</a>
-        <div class="pt-2">
-          <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order%20pickles." target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2.5">
-            <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp (+91 95151 79496)
-          </a>
+  <!-- Mobile Right-Side Navigation Drawer -->
+  <div id="mobile-nav-menu" class="mobile-nav-overlay fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-end md:hidden" aria-hidden="true">
+    <div class="mobile-nav-panel bg-[#FFF9EE] h-full flex flex-col shadow-2xl border-l border-[#EADFCB]">
+      <div class="px-5 py-4 border-b border-[#EADFCB] flex items-center justify-between bg-white/80">
+        <div class="flex items-center gap-2.5">
+          <div class="h-9 w-9 rounded-full overflow-hidden border border-[#FFC928] bg-[#FFF9EE] shadow-sm flex-shrink-0">
+            <img src="images/logo.png?v=5" alt="Swathi Pickles" width="36" height="36" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[9px] font-extrabold tracking-wider text-[#B52222] uppercase font-cinzel leading-none">TENALI VARI</span>
+            <span class="font-serif font-bold text-sm text-[#26502B] leading-tight">SWATHI PICKLES</span>
+          </div>
         </div>
+        <button id="mobile-menu-close" type="button" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition-colors" aria-label="Close Navigation Menu">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-4 py-5 flex flex-col gap-1.5 font-bold text-stone-700 text-sm">
+        <a href="/" class="mobile-link hover:text-[#F28C28] hover:bg-[#FFF1D6]/50 py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between"><span>Home</span><i class="fa-solid fa-chevron-right text-[11px] opacity-60"></i></a>
+        <a href="/menu" class="mobile-link hover:text-[#F28C28] hover:bg-[#FFF1D6]/50 py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between"><span>Pickles &amp; Podis Menu</span><i class="fa-solid fa-chevron-right text-[11px] opacity-60"></i></a>
+        <a href="/order" class="mobile-link text-[#F28C28] bg-[#FFF1D6]/70 py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between"><span>Order Online</span><i class="fa-solid fa-chevron-right text-[11px] opacity-60"></i></a>
+        <a href="/about" class="mobile-link hover:text-[#F28C28] hover:bg-[#FFF1D6]/50 py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between"><span>About Us</span><i class="fa-solid fa-chevron-right text-[11px] opacity-60"></i></a>
+        <a href="/contact" class="mobile-link hover:text-[#F28C28] hover:bg-[#FFF1D6]/50 py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between"><span>Contact Details</span><i class="fa-solid fa-chevron-right text-[11px] opacity-60"></i></a>
+      </nav>
+      <div class="p-4 border-t border-[#EADFCB] bg-white/70">
+        <a href="https://wa.me/919515179496?text=Hello%20Swathi%20Pickles!%20I%20would%20like%20to%20order%20pickles." target="_blank" class="btn-whatsapp-pill w-full justify-center text-xs py-2.5 shadow-md">
+          <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp
+        </a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main>
 <section id="order-form-section" class="py-12 bg-[#FFF9EE] border-t border-[#E8DCC9]/70">
@@ -576,15 +592,8 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Mobile Menu Script Toggle -->
+  <!-- Page Category Scroll Helper -->
   <script>
-    function toggleMobileMenu() {
-      const mobileMenu = document.getElementById('mobile-nav-menu');
-      if (mobileMenu) {
-        mobileMenu.classList.toggle('hidden');
-      }
-    }
-
     function setCategoryAndScroll(cat) {
       if (typeof setCategory === 'function') {
         setCategory(cat);
@@ -594,24 +603,11 @@
         section.scrollIntoView({ behavior: 'smooth' });
       }
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      if (mobileBtn) {
-        mobileBtn.addEventListener('click', toggleMobileMenu);
-      }
-      document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => {
-          const mobileMenu = document.getElementById('mobile-nav-menu');
-          if (mobileMenu) mobileMenu.classList.add('hidden');
-        });
-      });
-    });
   </script>
 
   <!-- Products Catalog & Core Application Logic -->
   <script src="js/products.js?v=22"></script>
-  <script src="js/app.js?v=21"></script>
+  <script src="js/app.js?v=22"></script>
 
   <!-- First-Visit Install App Banner -->
   <div id="pwa-install-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-[#26502B] text-white p-3.5 rounded-2xl shadow-2xl border border-[#477A36] flex items-center justify-between gap-3">

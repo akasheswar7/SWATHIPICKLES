@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCategoryListeners();
   initSearchListener();
   initCartListeners();
+  initMobileNavListeners();
   initCheckoutListeners();
   updateCartBadge();
   initContactForms();
@@ -471,6 +472,7 @@ function initCartListeners() {
 function openCartDrawer() {
   const overlay = document.getElementById('cart-drawer-overlay');
   if (overlay) {
+    closeMobileMenu();
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     renderCartDrawer();
@@ -481,7 +483,9 @@ function closeCartDrawer() {
   const overlay = document.getElementById('cart-drawer-overlay');
   if (overlay) {
     overlay.classList.remove('open');
-    document.body.style.overflow = '';
+    if (!document.getElementById('mobile-nav-menu')?.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
   }
 }
 
@@ -1416,6 +1420,55 @@ function initContactForms() {
   if (homeForm) {
     homeForm.addEventListener('submit', sendHomeOrderForm);
   }
+}
+
+function openMobileMenu() {
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+  if (!mobileMenu) return;
+  closeCartDrawer();
+  mobileMenu.classList.add('open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMenu() {
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+  if (!mobileMenu) return;
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  if (!document.getElementById('cart-drawer-overlay')?.classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
+}
+
+function toggleMobileMenu() {
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+  if (!mobileMenu) return;
+  if (mobileMenu.classList.contains('open')) {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
+}
+
+function initMobileNavListeners() {
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+
+  if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu);
+  if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+  if (mobileMenu) {
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) closeMobileMenu();
+    });
+  }
+  document.querySelectorAll('#mobile-nav-menu .mobile-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileMenu();
+  });
 }
 
 function showToast(message) {

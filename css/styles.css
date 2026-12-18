@@ -336,24 +336,39 @@ body {
   background-color: #b52222;
 }
 
-/* Cart Slide-over Drawer */
-.cart-drawer-overlay {
+/* Slide-over Drawers (Cart & Mobile Navigation from Right Edge) */
+.cart-drawer-overlay,
+.mobile-nav-overlay {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.cart-drawer-overlay.open {
-  opacity: 1;
-  visibility: visible;
+.mobile-nav-overlay {
+  z-index: 60;
 }
 
-.cart-drawer-panel {
+.cart-drawer-overlay.open,
+.mobile-nav-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cart-drawer-panel,
+.mobile-nav-panel {
   transform: translateX(100%);
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cart-drawer-overlay.open .cart-drawer-panel {
+.mobile-nav-panel {
+  width: 18rem;
+  max-width: 85vw;
+}
+
+.cart-drawer-overlay.open .cart-drawer-panel,
+.mobile-nav-overlay.open .mobile-nav-panel {
   transform: translateX(0);
 }
 
