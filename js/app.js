@@ -8,8 +8,6 @@
 let cart = JSON.parse(localStorage.getItem('swathi_pickles_cart')) || [];
 let activeCategory = 'all';
 let searchQuery = '';
-let activeDiscount = 0;
-let appliedCouponCode = '';
 const selectedWeights = {};
 const selectedVariants = {};
 let initialCheckoutFormHtml = '';
@@ -18,10 +16,9 @@ const FLAT_DELIVERY_CHARGE = 100;
 
 function getOrderTotals() {
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
   const deliveryFee = subtotal > 0 ? FLAT_DELIVERY_CHARGE : 0;
-  const finalTotal = subtotal - discountAmount + deliveryFee;
-  return { subtotal, discountAmount, deliveryFee, finalTotal };
+  const finalTotal = subtotal + deliveryFee;
+  return { subtotal, deliveryFee, finalTotal };
 }
 
 // Initialize on DOM loaded
@@ -495,7 +492,7 @@ function renderCartDrawer() {
 
   summaryContainer.classList.remove('hidden');
 
-  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
+  const { subtotal, deliveryFee, finalTotal } = getOrderTotals();
 
   itemsContainer.innerHTML = `
     <!-- Items List -->
@@ -547,40 +544,12 @@ function renderCartDrawer() {
   `;
 
   summaryContainer.innerHTML = `
-    <!-- Coupon Box -->
-    <div class="mb-3">
-      <div class="flex gap-2">
-        <input 
-          type="text" 
-          id="coupon-input" 
-          placeholder="Coupon (e.g. SWATHI10)" 
-          value="${appliedCouponCode}" 
-          class="flex-1 px-3 py-1.5 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#477A36] uppercase"
-        />
-        <button type="button" onclick="applyCoupon()" class="px-3 py-1.5 bg-[#26502B] text-white rounded-lg text-xs font-bold hover:bg-[#1a381e]">
-          Apply
-        </button>
-      </div>
-      ${activeDiscount > 0 ? `
-        <div class="flex items-center justify-between mt-1 text-[11px] text-[#477A36] font-semibold">
-          <span>✓ ${activeDiscount}% Off Applied (${appliedCouponCode})</span>
-          <button onclick="removeCoupon()" class="text-red-500 hover:underline">Remove</button>
-        </div>
-      ` : ''}
-    </div>
-
     <!-- Subtotal -->
     <div class="space-y-1 text-xs text-stone-600 pb-2 border-b border-stone-200">
       <div class="flex justify-between">
         <span>Items Subtotal:</span>
         <span class="font-bold text-stone-800">₹${subtotal}</span>
       </div>
-      ${activeDiscount > 0 ? `
-        <div class="flex justify-between text-emerald-600 font-medium">
-          <span>Special Discount:</span>
-          <span>-₹${discountAmount}</span>
-        </div>
-      ` : ''}
       <div class="flex justify-between">
         <span>Delivery Charges:</span>
         <span class="text-stone-800 font-semibold">
@@ -609,27 +578,6 @@ function renderCartDrawer() {
   `;
 }
 
-function applyCoupon() {
-  const input = document.getElementById('coupon-input');
-  if (!input) return;
-  const code = input.value.trim().toUpperCase();
-
-  if (code === 'SWATHI10' || code === 'TRADITION10') {
-    activeDiscount = 10;
-    appliedCouponCode = code;
-    showToast('Coupon applied! 10% discount added 🎉');
-    renderCartDrawer();
-  } else {
-    showToast('Try coupon code: SWATHI10');
-  }
-}
-
-function removeCoupon() {
-  activeDiscount = 0;
-  appliedCouponCode = '';
-  renderCartDrawer();
-}
-
 /**
  * WhatsApp Order Message Generator
  */
@@ -639,7 +587,7 @@ function checkoutViaWhatsApp() {
     return;
   }
 
-  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
+  const { subtotal, deliveryFee, finalTotal } = getOrderTotals();
 
   let message = `🌶️ *ORDER REQUEST: SWATHI PICKLES* 🌶️\n`;
   message += `_Tenali Vari Authentic Andhra Pickles & Podis_\n`;
@@ -653,9 +601,6 @@ function checkoutViaWhatsApp() {
 
   message += `\n--------------------------------\n`;
   message += `Subtotal: ₹${subtotal}\n`;
-  if (activeDiscount > 0) {
-    message += `Discount (${appliedCouponCode}): -₹${discountAmount}\n`;
-  }
   message += `Delivery Charges: ₹${deliveryFee}\n`;
   message += `*TOTAL PAYABLE: ₹${finalTotal}*\n`;
   message += `--------------------------------\n`;
@@ -900,20 +845,10 @@ function openCheckoutModal() {
     if (restoredForm) restoredForm.addEventListener('submit', handleCheckoutSubmit);
   }
 
-  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
+  const { subtotal, deliveryFee, finalTotal } = getOrderTotals();
 
   const subtotalEl = document.getElementById('checkout-subtotal');
   if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
-  const discountRowEl = document.getElementById('checkout-discount-row');
-  const discountEl = document.getElementById('checkout-discount');
-  if (discountRowEl && discountEl) {
-    if (discountAmount > 0) {
-      discountRowEl.classList.remove('hidden');
-      discountEl.textContent = `-₹${discountAmount}`;
-    } else {
-      discountRowEl.classList.add('hidden');
-    }
-  }
   const deliveryEl = document.getElementById('checkout-delivery-fee');
   if (deliveryEl) deliveryEl.textContent = `₹${deliveryFee}`;
   const totalEl = document.getElementById('checkout-grand-total');
@@ -957,12 +892,6 @@ function buildOrderSummaryCardHtml(o) {
           <span>Items Subtotal:</span>
           <span class="font-semibold text-stone-800">₹${o.subtotal}</span>
         </div>
-        ${o.discountAmount > 0 ? `
-          <div class="flex justify-between text-emerald-600 font-medium">
-            <span>Discount:</span>
-            <span>-₹${o.discountAmount}</span>
-          </div>
-        ` : ''}
         <div class="flex justify-between text-stone-600">
           <span>Delivery Charges:</span>
           <span class="font-semibold text-stone-800">₹${o.deliveryFee}</span>
@@ -1088,7 +1017,7 @@ function handleCheckoutSubmit(e) {
   const orderId = 'SWP-' + Math.floor(100000 + Math.random() * 900000);
   const orderDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  const { subtotal, discountAmount, deliveryFee, finalTotal } = getOrderTotals();
+  const { subtotal, deliveryFee, finalTotal } = getOrderTotals();
 
   lastOrderDetails = {
     orderId,
@@ -1099,7 +1028,6 @@ function handleCheckoutSubmit(e) {
     pincode,
     paymentMethod,
     subtotal,
-    discountAmount,
     deliveryFee,
     finalTotal,
     items: cart.map(item => ({ ...item }))
