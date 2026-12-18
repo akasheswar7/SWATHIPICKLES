@@ -1168,7 +1168,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 
 <body class="bg-[#FFF9EE] text-[#222222] antialiased selection:bg-[#FFC928] selection:text-stone-900">
@@ -1554,7 +1554,7 @@
   </script>
 
   <!-- Products Catalog & Core Application Logic -->
-  <script src="js/products.js?v=11"></script>
+  <script src="js/products.js?v=12"></script>
   <script src="js/app.js?v=17"></script>
 
   <!-- First-Visit Install App Banner -->
@@ -1698,14 +1698,14 @@
             <article class="menu-card group flex flex-col justify-between text-left max-w-[310px] sm:max-w-none w-full mx-auto" data-product-id="${item.id}">
               <div>
                 ${item.image ? `
-                  <!-- Wide Unzoomed Photo Showcase Header -->
-                  <div onclick="openQuickView('${item.id}')" class="menu-card-media h-44 sm:h-48 w-full cursor-pointer flex items-center justify-center p-2">
+                  <!-- Full-bleed Wide 4:3 Photo Header -->
+                  <div onclick="openQuickView('${item.id}')" class="menu-card-media aspect-[4/3] w-full cursor-pointer">
                     <img
                       src="${item.image}"
                       alt="${item.name}"
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-auto max-w-full object-contain rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.08)]"
+                      class="w-full h-full object-cover"
                     />
                     <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1">

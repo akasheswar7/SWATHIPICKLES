@@ -491,7 +491,7 @@ body {
 .menu-card-media {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #EEF2F3 0%, #DDE3E5 55%, #C8D0D3 100%);
+  background: #E8ECEE;
   border-bottom: 1px solid #E6DAC4;
 }
 

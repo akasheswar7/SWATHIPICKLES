@@ -100,7 +100,7 @@ const PRODUCTS = [
     badge: "Seafood Star",
     rating: 4.9,
     reviewsCount: 240,
-    image: "images/prawn_pickle.jpg",
+    image: "images/prawn_pickle.jpg?v=2",
     shortDesc: "Fresh sea prawns crisp-fried and seasoned in aromatic coastal spices and tangy lemon brine.",
     description: "Locally caught Vizag coastal prawns cleaned, deveined, pan-fried to crisp perfection, and steeped in aromatic spices.",
     ingredients: ["Fresh Sea Prawns", "Cold-pressed Oil", "Coriander-Cumin-Clove Masala", "Red Chilli", "Turmeric", "Lemon Juice", "Sea Salt"],
