@@ -980,7 +980,7 @@ function handleCheckoutSubmit(e) {
           </div>
         </div>
 
-        <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left mb-4">
+        <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left">
           <p class="text-[11px] font-bold text-[#072654] mb-2">
             <i class="fa-solid fa-lock mr-1"></i> Pay ₹${finalTotal} via Razorpay (UPI, GPay, PhonePe, Cards)
           </p>
@@ -994,25 +994,8 @@ function handleCheckoutSubmit(e) {
             <span>Pay ₹${finalTotal} Now on Razorpay</span>
           </a>
           <p class="text-[10px] text-stone-600 mt-2 text-center">
-            Enter <strong>₹${finalTotal}</strong> on Razorpay, complete payment, then tap Send Confirmation on WhatsApp below.
+            Enter <strong>₹${finalTotal}</strong> on Razorpay to complete your online payment safely.
           </p>
-        </div>
-
-        <div class="flex flex-col gap-2 mt-3">
-          <button 
-            type="button"
-            onclick="sendLastOrderReceiptViaWhatsApp()" 
-            class="btn-whatsapp-pill text-xs justify-center py-2.5"
-          >
-            <i class="fa-brands fa-whatsapp text-base"></i> Send Confirmation on WhatsApp
-          </button>
-          <button 
-            type="button" 
-            onclick="clearCartAfterOrder(); closeCheckoutModal();" 
-            class="btn-ref-outline text-xs justify-center py-2"
-          >
-            Done
-          </button>
         </div>
       </div>
     `;
