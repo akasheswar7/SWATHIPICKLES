@@ -12,6 +12,7 @@ const selectedWeights = {};
 const selectedVariants = {};
 let initialCheckoutFormHtml = '';
 let lastOrderDetails = null;
+let pendingWhatsAppRedirectTimer = null;
 const FLAT_DELIVERY_CHARGE = 100;
 
 function isFreeDeliveryItem(item) {
@@ -594,6 +595,61 @@ function renderCartDrawer() {
   `;
 }
 
+function buildWhatsAppUrl(message) {
+  const digits = BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+function cancelAutoWhatsAppRedirect() {
+  if (pendingWhatsAppRedirectTimer) {
+    clearTimeout(pendingWhatsAppRedirectTimer);
+    pendingWhatsAppRedirectTimer = null;
+  }
+}
+
+function openWhatsAppUrl(url, fallbackDelayMs = 350) {
+  const win = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!win && fallbackDelayMs !== null) {
+    cancelAutoWhatsAppRedirect();
+    pendingWhatsAppRedirectTimer = setTimeout(() => {
+      pendingWhatsAppRedirectTimer = null;
+      window.location.href = url;
+    }, fallbackDelayMs);
+  }
+  return Boolean(win);
+}
+
+function sendEmailAlert(payload) {
+  if (!BRAND_CONFIG.orderAlertEmail || typeof fetch !== 'function') {
+    return Promise.resolve(false);
+  }
+  const body = Object.assign({ _template: 'table', _captcha: 'false' }, payload);
+  return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BRAND_CONFIG.orderAlertEmail)}`, {
+    method: 'POST',
+    keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(body)
+  })
+    .then(async (res) => {
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (err) {}
+      if (!res.ok || (data && data.success === 'false')) {
+        console.warn('Order alert email notice:', (data && data.message) || res.status);
+        return false;
+      }
+      return true;
+    })
+    .catch((err) => {
+      console.warn('Order alert email failed:', err);
+      return false;
+    });
+}
+
 /**
  * WhatsApp Order Message Generator
  */
@@ -610,10 +666,11 @@ function checkoutViaWhatsApp() {
   message += `_Sujatha Nagar, Visakhapatnam_\n\n`;
   message += `*Items Ordered:*\n`;
 
-  cart.forEach((item, index) => {
+  const itemsText = cart.map((item, index) => {
     const optLabel = item.variant ? `${item.weight} • ${item.variant}` : item.weight;
     message += `${index + 1}. *${item.name}* (${optLabel})\n   Qty: ${item.quantity} × ₹${item.price} = ₹${item.quantity * item.price}\n`;
-  });
+    return `${index + 1}. ${item.name} (${optLabel}) x ${item.quantity} = Rs. ${item.price * item.quantity}`;
+  }).join('\n');
 
   message += `\n--------------------------------\n`;
   message += `Subtotal: ₹${subtotal}\n`;
@@ -623,8 +680,16 @@ function checkoutViaWhatsApp() {
   message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
   message += `Please confirm my order dispatch. Thank you! 🙏`;
 
-  const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank');
+  sendEmailAlert({
+    _subject: `WhatsApp Cart Order Request - Rs. ${finalTotal}`,
+    Order_Source: 'Cart WhatsApp Checkout',
+    Items_Ordered: itemsText,
+    Items_Subtotal: `Rs. ${subtotal}`,
+    Delivery_Charges: deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${deliveryFee}`,
+    Total_Amount: `Rs. ${finalTotal}`
+  });
+
+  openWhatsAppUrl(buildWhatsAppUrl(message), 350);
 }
 
 /**
@@ -642,6 +707,15 @@ function sendHomeOrderForm(event) {
     return;
   }
 
+  sendEmailAlert({
+    _subject: `Quick Order Request - ${name} (${phone})`,
+    Order_Source: 'Quick Order Form (order.html)',
+    Customer_Name: name,
+    Customer_Phone: phone,
+    Delivery_Area: city,
+    Items_Required: items
+  });
+
   let message = `🌶️ *DIRECT ORDER / ENQUIRY - SWATHI PICKLES* 🌶️\n\n`;
   message += `*Customer Name:* ${name}\n`;
   message += `*Phone:* ${phone}\n`;
@@ -649,9 +723,8 @@ function sendHomeOrderForm(event) {
   message += `*Items Required:* ${items}\n\n`;
   message += `Please confirm availability and share payment / delivery instructions. Thank you! 🙏`;
 
-  const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank');
-  showToast('Opening WhatsApp with your order details...');
+  openWhatsAppUrl(buildWhatsAppUrl(message), 350);
+  showToast('Order details saved! Opening WhatsApp...');
 }
 
 /**
@@ -884,6 +957,7 @@ function openCheckoutModal() {
 }
 
 function closeCheckoutModal() {
+  cancelAutoWhatsAppRedirect();
   const modal = document.getElementById('checkout-modal');
   if (modal) {
     modal.classList.add('hidden');
@@ -963,8 +1037,8 @@ function showPaymentPendingScreen(o) {
 
       ${buildOrderSummaryCardHtml(o)}
 
-      <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left">
-        <p class="text-[11px] font-bold text-[#072654] mb-2">
+      <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left space-y-2.5">
+        <p class="text-[11px] font-bold text-[#072654]">
           <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Razorpay opened to complete your ₹${o.finalTotal} payment
         </p>
         <a 
@@ -976,16 +1050,22 @@ function showPaymentPendingScreen(o) {
           <i class="fa-solid fa-credit-card"></i>
           <span>Open Razorpay (₹${o.finalTotal})</span>
         </a>
-        <p class="text-[10px] text-stone-600 mt-2 text-center">
-          If Razorpay did not open automatically, click the button above and enter <strong>₹${o.finalTotal}</strong>.
+        <button
+          type="button"
+          onclick="sendLastOrderReceiptViaWhatsApp(true)"
+          class="btn-whatsapp-pill w-full text-xs justify-center py-2.5 cursor-pointer"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i> Send Order on WhatsApp (+91 95151 79496)
+        </button>
+        <p class="text-[10px] text-stone-600 text-center">
+          If Razorpay did not open automatically, click Open Razorpay above and enter <strong>₹${o.finalTotal}</strong>.
         </p>
       </div>
     </div>
   `;
 }
 
-function notifyOrderByEmail(o) {
-  if (!BRAND_CONFIG.orderAlertEmail || typeof fetch !== 'function') return;
+function notifyOrderByEmail(o, stage = 'paid', failureReason = '') {
   const itemsText = (o.items || [])
     .map((item, idx) => {
       const opt = item.variant ? `${item.weight} • ${item.variant}` : item.weight;
@@ -993,28 +1073,39 @@ function notifyOrderByEmail(o) {
     })
     .join('\n');
 
-  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BRAND_CONFIG.orderAlertEmail)}`, {
-    method: 'POST',
-    keepalive: true,
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
+  const stageMeta = {
+    checkout_initiated: {
+      subject: `[Checkout Started - Payment Pending] Order #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
+      status: 'Pending (Customer opened Razorpay)',
+      paymentId: 'Awaiting payment'
     },
-    body: JSON.stringify({
-      _subject: `Paid Order #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
-      _template: 'table',
-      Order_ID: `#${o.orderId}`,
-      Razorpay_Payment_ID: o.paymentId || 'Verified',
-      Order_Date: o.orderDate,
-      Customer_Name: o.name,
-      Customer_Phone: o.phone,
-      Delivery_Address: `${o.address}, Pincode: ${o.pincode}`,
-      Items_Ordered: itemsText,
-      Items_Subtotal: `Rs. ${o.subtotal}`,
-      Delivery_Charges: o.deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${o.deliveryFee}`,
-      Total_Paid: `Rs. ${o.finalTotal}`
-    })
-  }).catch(() => {});
+    payment_failed: {
+      subject: `[Payment Failed] Order #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
+      status: `Failed${failureReason ? `: ${failureReason}` : ''}`,
+      paymentId: 'Payment failed'
+    },
+    paid: {
+      subject: `Paid Order #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
+      status: 'PAID via Razorpay',
+      paymentId: o.paymentId || 'Verified'
+    }
+  };
+  const meta = stageMeta[stage] || stageMeta.paid;
+
+  return sendEmailAlert({
+    _subject: meta.subject,
+    Order_ID: `#${o.orderId}`,
+    Payment_Status: meta.status,
+    Razorpay_Payment_ID: meta.paymentId,
+    Order_Date: o.orderDate,
+    Customer_Name: o.name,
+    Customer_Phone: o.phone,
+    Delivery_Address: `${o.address}, Pincode: ${o.pincode}`,
+    Items_Ordered: itemsText,
+    Items_Subtotal: `Rs. ${o.subtotal}`,
+    Delivery_Charges: o.deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${o.deliveryFee}`,
+    Total_Amount: `Rs. ${o.finalTotal}`
+  });
 }
 
 function printLastOrderReceipt() {
@@ -1067,6 +1158,10 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
 
       ${buildOrderSummaryCardHtml(o)}
 
+      <p id="whatsapp-auto-status" class="text-[11px] font-semibold text-[#26502B] bg-[#EEF8EC] border border-[#C6E6BF] rounded-xl px-3 py-2 mb-3">
+        Opening WhatsApp to send your paid order to Swathi Pickles...
+      </p>
+
       <div class="flex flex-col gap-2 mt-3">
         <button 
           type="button"
@@ -1077,7 +1172,7 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
         </button>
         <button 
           type="button"
-          onclick="printLastOrderReceipt()" 
+          onclick="cancelAutoWhatsAppRedirect(); printLastOrderReceipt()" 
           class="btn-ref-outline text-xs justify-center py-2 cursor-pointer"
         >
           <i class="fa-solid fa-receipt text-xs"></i> Save / Print Receipt
@@ -1088,7 +1183,16 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
   cart = [];
   saveCart();
   updateCartBadge();
-  notifyOrderByEmail(o);
+  notifyOrderByEmail(o, 'paid');
+
+  const waUrl = buildWhatsAppUrl(buildOrderWhatsAppMessage(o));
+  const opened = openWhatsAppUrl(waUrl, 1800);
+  const statusEl = document.getElementById('whatsapp-auto-status');
+  if (statusEl) {
+    statusEl.textContent = opened
+      ? 'WhatsApp opened with your paid order! Please tap Send in WhatsApp to confirm.'
+      : 'Redirecting to WhatsApp in 2 seconds to send your paid order...';
+  }
 }
 
 function preloadRazorpayCheckout(onLoaded, onError) {
@@ -1142,6 +1246,7 @@ function launchRazorpayStandardCheckout(o) {
     });
     rzp.on('payment.failed', function (resp) {
       const reason = resp && resp.error && resp.error.description ? resp.error.description : 'Payment failed. Please try again.';
+      notifyOrderByEmail(o, 'payment_failed', reason);
       showToast(reason);
     });
     rzp.open();
@@ -1186,6 +1291,8 @@ function handleCheckoutSubmit(e) {
     items: cart.map(item => ({ ...item }))
   };
 
+  notifyOrderByEmail(lastOrderDetails, 'checkout_initiated');
+
   if (BRAND_CONFIG.razorpayKeyId) {
     launchRazorpayStandardCheckout(lastOrderDetails);
     return;
@@ -1199,9 +1306,7 @@ function handleCheckoutSubmit(e) {
   showPaymentPendingScreen(lastOrderDetails);
 }
 
-function sendLastOrderReceiptViaWhatsApp(keepModalOpen = false) {
-  if (!lastOrderDetails) return;
-  const o = lastOrderDetails;
+function buildOrderWhatsAppMessage(o) {
   let message = o.paymentId
     ? `✅ *PAID ORDER CONFIRMED - SWATHI PICKLES* 🙏\n`
     : `Hello Swathi Pickles! 🙏\n`;
@@ -1227,9 +1332,14 @@ function sendLastOrderReceiptViaWhatsApp(keepModalOpen = false) {
     message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
   }
   message += `Please confirm my order dispatch. Thank you!`;
+  return message;
+}
 
-  const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank');
+function sendLastOrderReceiptViaWhatsApp(keepModalOpen = false) {
+  if (!lastOrderDetails) return;
+  cancelAutoWhatsAppRedirect();
+  const url = buildWhatsAppUrl(buildOrderWhatsAppMessage(lastOrderDetails));
+  openWhatsAppUrl(url, 350);
   if (!keepModalOpen) {
     clearCartAfterOrder();
   }
@@ -1254,8 +1364,7 @@ function sendReceiptViaWhatsApp(orderId, name, phone, total) {
   message += `\nTotal Amount: ₹${total}\n`;
   message += `Please confirm my order dispatch to Visakhapatnam / address. Thank you!`;
 
-  const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank');
+  openWhatsAppUrl(buildWhatsAppUrl(message), 350);
   clearCartAfterOrder();
 }
 
@@ -1266,14 +1375,41 @@ function clearCartAfterOrder() {
   closeCheckoutModal();
 }
 
+function sendContactForm(event) {
+  event.preventDefault();
+  const form = event.target;
+  const name = (document.getElementById('contact-name') || form.querySelector('input[type="text"]'))?.value.trim();
+  const phone = (document.getElementById('contact-phone') || form.querySelector('input[type="tel"]'))?.value.trim();
+  const messageText = (document.getElementById('contact-message') || form.querySelector('textarea'))?.value.trim();
+
+  if (!name || !phone || !messageText) {
+    showToast('Please fill in your name, phone number, and message.');
+    return;
+  }
+
+  sendEmailAlert({
+    _subject: `Website Contact / Order Enquiry - ${name} (${phone})`,
+    Order_Source: 'Contact Form (contact.html)',
+    Customer_Name: name,
+    Customer_Phone: phone,
+    Message_or_Items: messageText
+  });
+
+  let waMessage = `📩 *CONTACT / ORDER MESSAGE - SWATHI PICKLES* 📩\n\n`;
+  waMessage += `*Customer Name:* ${name}\n`;
+  waMessage += `*Phone:* ${phone}\n`;
+  waMessage += `*Message / Items:* ${messageText}\n\n`;
+  waMessage += `Please reply / confirm my order. Thank you! 🙏`;
+
+  openWhatsAppUrl(buildWhatsAppUrl(waMessage), 350);
+  showToast('Message sent! Opening WhatsApp...');
+  form.reset();
+}
+
 function initContactForms() {
   const form = document.getElementById('contact-form');
   if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('Thank you! Your message has been sent. We will reply soon! 🌿');
-      form.reset();
-    });
+    form.addEventListener('submit', sendContactForm);
   }
 
   const homeForm = document.getElementById('home-order-form');
