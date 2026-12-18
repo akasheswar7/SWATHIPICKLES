@@ -163,7 +163,7 @@ const PRODUCTS = [
     badge: "Village Heritage",
     rating: 5.0,
     reviewsCount: 160,
-    image: "",
+    image: "images/chicken_bone_pickle.jpg?v=1",
     shortDesc: "Authentic free-range country chicken (Naatu Kodi) with rustic Andhra spices and cold-pressed oil.",
     description: "Prepared from authentic desi country chicken having firm, richly flavored meat. Slow-marinated in hand-crushed whole spices.",
     ingredients: ["Country Chicken (Naatu Kodi)", "Wood-pressed Groundnut Oil", "Ginger Garlic Paste", "Guntur Chillies", "Spices", "Lemon", "Salt"],
