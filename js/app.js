@@ -644,56 +644,19 @@ function openWhatsAppUrl(url, fallbackDelayMs = 350, waitPromise = null) {
   return Boolean(win);
 }
 
-function sendEmailAlert(payload) {
-  if (typeof fetch !== 'function') {
-    return Promise.resolve(false);
-  }
-  const body = Object.assign({ _template: 'table', _captcha: 'false' }, payload);
-  const appsScriptUrl = (BRAND_CONFIG.appsScriptUrl || '').trim();
-  if (appsScriptUrl) {
-    return fetch(appsScriptUrl, {
-      method: 'POST',
-      redirect: 'follow',
-      keepalive: true,
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify(body)
-    })
-      .then(async (res) => {
-        let data = null;
-        try {
-          data = await res.json();
-        } catch (err) {}
-        if (!res.ok || (data && data.status === 'error')) {
-          console.warn('Order alert email notice:', (data && data.message) || res.status);
-          return false;
-        }
-        return true;
-      })
-      .catch((err) => {
-        console.warn('Apps Script email failed:', err);
-        return false;
-      });
-  }
-  if (!BRAND_CONFIG.orderAlertEmail) {
-    return Promise.resolve(false);
-  }
-  return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BRAND_CONFIG.orderAlertEmail)}`, {
+function postEmailJson(url, payload, headers, extraOptions = {}) {
+  return fetch(url, Object.assign({
     method: 'POST',
     keepalive: true,
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(body)
-  })
+    headers,
+    body: JSON.stringify(payload)
+  }, extraOptions))
     .then(async (res) => {
       let data = null;
       try {
         data = await res.json();
       } catch (err) {}
-      if (!res.ok || (data && data.success === 'false')) {
+      if (!res.ok || (data && (data.status === 'error' || data.success === false || data.success === 'false'))) {
         console.warn('Order alert email notice:', (data && data.message) || res.status);
         return false;
       }
@@ -703,6 +666,47 @@ function sendEmailAlert(payload) {
       console.warn('Order alert email failed:', err);
       return false;
     });
+}
+
+function sendEmailAlert(payload) {
+  if (typeof fetch !== 'function') {
+    return Promise.resolve(false);
+  }
+  const appsScriptUrl = (BRAND_CONFIG.appsScriptUrl || '').trim();
+  if (appsScriptUrl) {
+    const body = Object.assign({ _template: 'table', _captcha: 'false' }, payload);
+    return postEmailJson(appsScriptUrl, body, { 'Content-Type': 'text/plain;charset=utf-8' }, { redirect: 'follow' });
+  }
+
+  const web3Key = (BRAND_CONFIG.web3formsAccessKey || '').trim();
+  if (web3Key) {
+    const w3Body = Object.assign({}, payload, {
+      access_key: web3Key,
+      subject: payload._subject || `New Notification - ${BRAND_CONFIG.fullName}`,
+      from_name: payload.Customer_Name ? `${payload.Customer_Name} via ${BRAND_CONFIG.name}` : `${BRAND_CONFIG.fullName} Website`
+    });
+    if (payload._replyto) w3Body.replyto = payload._replyto;
+    delete w3Body._template;
+    delete w3Body._captcha;
+    delete w3Body._subject;
+    delete w3Body._replyto;
+    delete w3Body.emailStage;
+    delete w3Body.sendCustomerConfirmation;
+    return postEmailJson('https://api.web3forms.com/submit', w3Body, {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    });
+  }
+
+  if (!BRAND_CONFIG.orderAlertEmail) {
+    return Promise.resolve(false);
+  }
+  const body = Object.assign({ _template: 'table', _captcha: 'false' }, payload);
+  return postEmailJson(
+    `https://formsubmit.co/ajax/${encodeURIComponent(BRAND_CONFIG.orderAlertEmail)}`,
+    body,
+    { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+  );
 }
 
 /**

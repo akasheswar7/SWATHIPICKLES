@@ -957,6 +957,7 @@ const BRAND_CONFIG = {
   razorpayLink: "https://razorpay.me/@dswathi",
   razorpayKeyId: "rzp_live_UDQ5DpIKoJuldY",
   orderAlertEmail: "contact.tenalivariswathipickles@gmail.com",
+  web3formsAccessKey: "",
   appsScriptUrl: "",
   deliveryPromise: "Doorstep delivery in Visakhapatnam & Pan-India express courier."
 };
