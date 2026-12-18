@@ -1006,6 +1006,7 @@ function buildOrderSummaryCardHtml(o) {
       <div class="py-1">
         <span class="text-stone-500 font-semibold">Delivery To:</span>
         <div class="text-stone-800">${escapeHtml(o.name)} (${escapeHtml(o.phone)})</div>
+        ${o.email ? `<div class="text-stone-700">${escapeHtml(o.email)}</div>` : ''}
         <div class="text-stone-800">${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</div>
       </div>
       ${buildOrderItemsListHtml(o.items)}
@@ -1089,14 +1090,14 @@ function notifyOrderByEmail(o, stage = 'paid', failureReason = '') {
       paymentId: 'Payment failed'
     },
     paid: {
-      subject: `Paid Order #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
+      subject: `Paid Order Confirmation #${o.orderId} - Rs. ${o.finalTotal} (${o.name})`,
       status: 'PAID via Razorpay',
       paymentId: o.paymentId || 'Verified'
     }
   };
   const meta = stageMeta[stage] || stageMeta.paid;
 
-  return sendEmailAlert({
+  const emailPayload = {
     _subject: meta.subject,
     Order_ID: `#${o.orderId}`,
     Payment_Status: meta.status,
@@ -1104,12 +1105,17 @@ function notifyOrderByEmail(o, stage = 'paid', failureReason = '') {
     Order_Date: o.orderDate,
     Customer_Name: o.name,
     Customer_Phone: o.phone,
+    Customer_Email: o.email || 'Not provided',
     Delivery_Address: `${o.address}, Pincode: ${o.pincode}`,
     Items_Ordered: itemsText,
     Items_Subtotal: `Rs. ${o.subtotal}`,
     Delivery_Charges: o.deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${o.deliveryFee}`,
     Total_Amount: `Rs. ${o.finalTotal}`
-  });
+  };
+  if (o.email) {
+    emailPayload._replyto = o.email;
+  }
+  return sendEmailAlert(emailPayload);
 }
 
 function printLastOrderReceipt() {
@@ -1120,7 +1126,7 @@ function printLastOrderReceipt() {
     return `<tr><td style="padding:6px 4px;border-bottom:1px solid #eee;">${escapeHtml(item.name)} (${escapeHtml(opt)})</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:center;">${item.quantity}</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">₹${item.price * item.quantity}</td></tr>`;
   }).join('');
 
-  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p><p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div></div></body></html>`;
+  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)} • ${escapeHtml(BRAND_CONFIG.email || '')}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p>${o.email ? `<p style="font-size:13px;margin:4px 0;"><strong>Email:</strong> ${escapeHtml(o.email)}</p>` : ''}<p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div></div></body></html>`;
 
   const w = window.open('', '_blank', 'width=620,height=740');
   if (w) {
@@ -1161,6 +1167,10 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
       </p>
 
       ${buildOrderSummaryCardHtml(o)}
+
+      <p class="text-[11px] text-stone-600 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 mb-2">
+        Order confirmation sent for <strong>#${escapeHtml(o.orderId)}</strong>${o.email ? ` • Payment receipt details recorded for <strong>${escapeHtml(o.email)}</strong>` : ''}.
+      </p>
 
       <p id="whatsapp-auto-status" class="text-[11px] font-semibold text-[#26502B] bg-[#EEF8EC] border border-[#C6E6BF] rounded-xl px-3 py-2 mb-3">
         Opening WhatsApp to send your paid order to Swathi Pickles...
@@ -1229,11 +1239,13 @@ function launchRazorpayStandardCheckout(o) {
       description: `Order #${o.orderId}`,
       prefill: {
         name: o.name,
+        email: o.email || '',
         contact: String(o.phone || '').replace(/\s+/g, '')
       },
       notes: {
         order_id: o.orderId,
         customer_name: String(o.name || '').slice(0, 100),
+        customer_email: String(o.email || '').slice(0, 100),
         customer_phone: String(o.phone || '').slice(0, 40),
         address: `${o.address}, Pincode: ${o.pincode}`.slice(0, 250),
         items: itemsSummary
@@ -1267,11 +1279,13 @@ function handleCheckoutSubmit(e) {
 
   const name = document.getElementById('cust-name').value.trim();
   const phone = document.getElementById('cust-phone').value.trim();
+  const emailEl = document.getElementById('cust-email');
+  const email = emailEl ? emailEl.value.trim() : '';
   const address = document.getElementById('cust-address').value.trim();
   const pincode = document.getElementById('cust-pincode').value.trim();
   const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'Razorpay Online (UPI / Cards)';
 
-  if (!name || !phone || !address || !pincode) {
+  if (!name || !phone || !address || !pincode || (emailEl && !email)) {
     showToast('Please fill in all delivery details!');
     return;
   }
@@ -1286,6 +1300,7 @@ function handleCheckoutSubmit(e) {
     orderDate,
     name,
     phone,
+    email,
     address,
     pincode,
     paymentMethod,
@@ -1320,6 +1335,9 @@ function buildOrderWhatsAppMessage(o) {
   }
   message += `Name: ${o.name}\n`;
   message += `Phone: ${o.phone}\n`;
+  if (o.email) {
+    message += `Email: ${o.email}\n`;
+  }
   message += `Address: ${o.address}, Pincode: ${o.pincode}\n`;
   message += `Payment Method: ${o.paymentMethod}\n`;
   if (o.items && o.items.length > 0) {
@@ -1384,6 +1402,7 @@ function sendContactForm(event) {
   const form = event.target;
   const name = (document.getElementById('contact-name') || form.querySelector('input[type="text"]'))?.value.trim();
   const phone = (document.getElementById('contact-phone') || form.querySelector('input[type="tel"]'))?.value.trim();
+  const email = (document.getElementById('contact-email') || form.querySelector('input[type="email"]'))?.value.trim() || '';
   const messageText = (document.getElementById('contact-message') || form.querySelector('textarea'))?.value.trim();
 
   if (!name || !phone || !messageText) {
@@ -1391,17 +1410,25 @@ function sendContactForm(event) {
     return;
   }
 
-  sendEmailAlert({
+  const contactPayload = {
     _subject: `Website Contact / Order Enquiry - ${name} (${phone})`,
     Order_Source: 'Contact Form (contact.html)',
     Customer_Name: name,
     Customer_Phone: phone,
+    Customer_Email: email || 'Not provided',
     Message_or_Items: messageText
-  });
+  };
+  if (email) {
+    contactPayload._replyto = email;
+  }
+  sendEmailAlert(contactPayload);
 
   let waMessage = `📩 *CONTACT / ORDER MESSAGE - SWATHI PICKLES* 📩\n\n`;
   waMessage += `*Customer Name:* ${name}\n`;
   waMessage += `*Phone:* ${phone}\n`;
+  if (email) {
+    waMessage += `*Email:* ${email}\n`;
+  }
   waMessage += `*Message / Items:* ${messageText}\n\n`;
   waMessage += `Please reply / confirm my order. Thank you! 🙏`;
 

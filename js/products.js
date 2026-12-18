@@ -951,10 +951,11 @@ const BRAND_CONFIG = {
   phoneRaw: "9515179496",
   whatsappNumber: "+919515179496",
   whatsappDisplay: "+91 95151 79496",
+  email: "contact.tenalivariswathipickles@gmail.com",
   location: "Visakhapatnam, Sujathanagar, Andhra Pradesh, India",
   instagram: "https://instagram.com",
   razorpayLink: "https://razorpay.me/@dswathi",
   razorpayKeyId: "rzp_live_UDQ5DpIKoJuldY",
-  orderAlertEmail: "dwarapudiswathi06@gmail.com",
+  orderAlertEmail: "contact.tenalivariswathipickles@gmail.com",
   deliveryPromise: "Doorstep delivery in Visakhapatnam & Pan-India express courier."
 };
