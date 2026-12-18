@@ -571,25 +571,6 @@ function renderCartDrawer() {
         <i class="fa-solid fa-bag-shopping text-xs"></i>
         <span>Proceed to Checkout &amp; Pay</span>
       </button>
-
-      <a 
-        href="${BRAND_CONFIG.razorpayLink}" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md transition-colors"
-      >
-        <i class="fa-solid fa-shield-halved text-xs"></i>
-        <span>Pay ₹${finalTotal} via Razorpay (UPI / Card)</span>
-      </a>
-
-      <button 
-        type="button" 
-        onclick="checkoutViaWhatsApp()" 
-        class="w-full btn-whatsapp-pill !py-2.5 justify-center text-xs font-bold shadow-md"
-      >
-        <i class="fa-brands fa-whatsapp text-base"></i>
-        <span>Order on WhatsApp (+91 95151 79496)</span>
-      </button>
     </div>
   `;
 }
