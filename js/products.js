@@ -955,5 +955,6 @@ const BRAND_CONFIG = {
   instagram: "https://instagram.com",
   razorpayLink: "https://razorpay.me/@dswathi",
   razorpayKeyId: "rzp_live_UDQ5DpIKoJuldY",
+  orderAlertEmail: "dwarapudiswathi06@gmail.com",
   deliveryPromise: "Doorstep delivery in Visakhapatnam & Pan-India express courier."
 };
