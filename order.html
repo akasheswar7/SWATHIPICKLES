@@ -118,7 +118,7 @@
         "telephone": "+91-95151-79496",
         "priceRange": "₹55 - ₹2400",
         "currenciesAccepted": "INR",
-        "paymentAccepted": "UPI, Google Pay, PhonePe, Cash on Delivery",
+        "paymentAccepted": "UPI, Google Pay, PhonePe, Credit Card, Debit Card, Razorpay",
         "servesCuisine": [
           "Andhra",
           "South Indian",
@@ -549,14 +549,10 @@
 
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1.5">Payment Option:</label>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <label class="flex items-center gap-2 p-2 rounded-lg border border-stone-200 cursor-pointer hover:bg-stone-50">
+            <div class="grid grid-cols-1 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/40 cursor-pointer">
                 <input type="radio" name="payment_method" value="Razorpay Online (UPI / Cards)" checked class="text-emerald-600 focus:ring-emerald-500" />
-                <span class="font-medium text-stone-800">Razorpay (UPI / GPay / Cards)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded-lg border border-stone-200 cursor-pointer hover:bg-stone-50">
-                <input type="radio" name="payment_method" value="Cash on Delivery" class="text-emerald-600 focus:ring-emerald-500" />
-                <span class="font-medium text-stone-800">Cash on Delivery</span>
+                <span class="font-medium text-stone-800">Razorpay Online (UPI / GPay / PhonePe / Cards)</span>
               </label>
             </div>
           </div>
@@ -636,7 +632,7 @@
 
   <!-- Products Catalog & Core Application Logic -->
   <script src="js/products.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/app.js?v=11"></script>
 
   <!-- First-Visit Install App Banner -->
   <div id="pwa-install-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-[#26502B] text-white p-3.5 rounded-2xl shadow-2xl border border-[#477A36] flex items-center justify-between gap-3">

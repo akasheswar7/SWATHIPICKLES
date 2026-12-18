@@ -937,7 +937,6 @@ function handleCheckoutSubmit(e) {
   const discountAmount = Math.round(subtotal * (activeDiscount / 100));
   const deliveryFee = subtotal >= 799 ? 0 : 60;
   const finalTotal = subtotal - discountAmount + deliveryFee;
-  const isCOD = paymentMethod === 'Cash on Delivery';
 
   lastOrderDetails = {
     orderId,
@@ -961,7 +960,7 @@ function handleCheckoutSubmit(e) {
         <div class="w-14 h-14 bg-emerald-100 text-[#477A36] rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-emerald-300">
           <i class="fa-solid fa-check"></i>
         </div>
-        <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">${isCOD ? 'Order Confirmed' : 'Complete Your Payment'}</span>
+        <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">Complete Your Payment</span>
         <h3 class="font-serif-brand font-bold text-xl text-stone-900 mt-0.5">Thank You, ${name}!</h3>
         <p class="text-stone-600 text-xs mt-0.5">Reference: <strong class="text-stone-900">#${orderId}</strong></p>
         
@@ -981,25 +980,23 @@ function handleCheckoutSubmit(e) {
           </div>
         </div>
 
-        ${!isCOD ? `
-          <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left mb-4">
-            <p class="text-[11px] font-bold text-[#072654] mb-2">
-              <i class="fa-solid fa-lock mr-1"></i> Pay ₹${finalTotal} via Razorpay (UPI, GPay, PhonePe, Cards)
-            </p>
-            <a 
-              href="${BRAND_CONFIG.razorpayLink}" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
-            >
-              <i class="fa-solid fa-credit-card"></i>
-              <span>Pay ₹${finalTotal} Now on Razorpay</span>
-            </a>
-            <p class="text-[10px] text-stone-600 mt-2 text-center">
-              Enter <strong>₹${finalTotal}</strong> on Razorpay, complete payment, then tap Send Confirmation on WhatsApp below.
-            </p>
-          </div>
-        ` : ''}
+        <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left mb-4">
+          <p class="text-[11px] font-bold text-[#072654] mb-2">
+            <i class="fa-solid fa-lock mr-1"></i> Pay ₹${finalTotal} via Razorpay (UPI, GPay, PhonePe, Cards)
+          </p>
+          <a 
+            href="${BRAND_CONFIG.razorpayLink}" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
+          >
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Pay ₹${finalTotal} Now on Razorpay</span>
+          </a>
+          <p class="text-[10px] text-stone-600 mt-2 text-center">
+            Enter <strong>₹${finalTotal}</strong> on Razorpay, complete payment, then tap Send Confirmation on WhatsApp below.
+          </p>
+        </div>
 
         <div class="flex flex-col gap-2 mt-3">
           <button 
@@ -1039,9 +1036,7 @@ function sendLastOrderReceiptViaWhatsApp() {
     });
   }
   message += `\nTotal Amount: ₹${o.finalTotal}\n`;
-  if (o.paymentMethod !== 'Cash on Delivery') {
-    message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
-  }
+  message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
   message += `Please confirm my order dispatch to Visakhapatnam / address. Thank you!`;
 
   const encodedUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
