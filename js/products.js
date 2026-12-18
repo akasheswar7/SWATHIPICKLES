@@ -845,26 +845,6 @@ const PRODUCTS = [
 
   // --- VADIYALU (100 GRAMS) ---
   {
-    id: "vadiyalu-trial-pack",
-    name: "Crispy Vadiyalu (Trial Pack)",
-    regionalName: "క్రిస్పీ వడియాలు (ట్రయల్ ప్యాక్)",
-    category: "vadiyalu",
-    type: "veg",
-    spiceLevel: 1,
-    badge: "No Delivery Fee",
-    freeDelivery: true,
-    rating: 5.0,
-    reviewsCount: 52,
-    image: "",
-    shortDesc: "Crispy homemade Andhra Vadiyalu trial pack with ₹0 delivery charges.",
-    description: "Crispy homemade Tenali Vari Andhra Vadiyalu sample pack available for ₹1 with zero delivery fee.",
-    ingredients: ["Black Gram Flour", "Cumin Seeds", "Green Chilli", "Salt"],
-    shelfLife: "12 Months",
-    weights: [
-      { weight: "1 Pack", price: 1, originalPrice: 1 }
-    ]
-  },
-  {
     id: "minapa-pindi-vadiyalu",
     name: "Minapa Pindi Vadiyalu",
     regionalName: "మినప పిండి వడియాలు",
