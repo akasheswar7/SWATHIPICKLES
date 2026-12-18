@@ -14,9 +14,24 @@ let initialCheckoutFormHtml = '';
 let lastOrderDetails = null;
 const FLAT_DELIVERY_CHARGE = 100;
 
+function isFreeDeliveryItem(item) {
+  if (!item) return false;
+  if (item.freeDelivery) return true;
+  if (typeof PRODUCTS !== 'undefined') {
+    const prod = PRODUCTS.find(p => p.id === item.productId);
+    if (prod && prod.freeDelivery) return true;
+  }
+  return false;
+}
+
+function formatDeliveryFee(fee) {
+  return fee === 0 ? 'FREE (₹0)' : `₹${fee}`;
+}
+
 function getOrderTotals() {
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const deliveryFee = subtotal > 0 ? FLAT_DELIVERY_CHARGE : 0;
+  const hasPaidDeliveryItem = cart.some(item => !isFreeDeliveryItem(item));
+  const deliveryFee = subtotal > 0 && hasPaidDeliveryItem ? FLAT_DELIVERY_CHARGE : 0;
   const finalTotal = subtotal + deliveryFee;
   return { subtotal, deliveryFee, finalTotal };
 }
@@ -244,7 +259,7 @@ function renderProducts() {
               <div>
                 <div class="flex items-baseline gap-1">
                   <span class="text-lg font-extrabold text-[#26502B] font-cinzel">₹${currentWeightObj.price}</span>
-                  <span class="text-xs text-stone-400 line-through">₹${currentWeightObj.originalPrice}</span>
+                  ${currentWeightObj.originalPrice > currentWeightObj.price ? `<span class="text-xs text-stone-400 line-through">₹${currentWeightObj.originalPrice}</span>` : ''}
                 </div>
               </div>
 
@@ -342,7 +357,8 @@ function addToCart(productId, customWeight = null, customQty = 1, customVariant 
       price: weightObj.price,
       originalPrice: weightObj.originalPrice,
       quantity: customQty,
-      type: product.type
+      type: product.type,
+      freeDelivery: Boolean(product.freeDelivery)
     });
   }
 
@@ -552,8 +568,8 @@ function renderCartDrawer() {
       </div>
       <div class="flex justify-between">
         <span>Delivery Charges:</span>
-        <span class="text-stone-800 font-semibold">
-          ₹${deliveryFee}
+        <span class="${deliveryFee === 0 ? 'text-[#0E5D44] font-bold' : 'text-stone-800 font-semibold'}">
+          ${formatDeliveryFee(deliveryFee)}
         </span>
       </div>
     </div>
@@ -601,7 +617,7 @@ function checkoutViaWhatsApp() {
 
   message += `\n--------------------------------\n`;
   message += `Subtotal: ₹${subtotal}\n`;
-  message += `Delivery Charges: ₹${deliveryFee}\n`;
+  message += `Delivery Charges: ${formatDeliveryFee(deliveryFee)}\n`;
   message += `*TOTAL PAYABLE: ₹${finalTotal}*\n`;
   message += `--------------------------------\n`;
   message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
@@ -853,7 +869,10 @@ function openCheckoutModal() {
   const subtotalEl = document.getElementById('checkout-subtotal');
   if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
   const deliveryEl = document.getElementById('checkout-delivery-fee');
-  if (deliveryEl) deliveryEl.textContent = `₹${deliveryFee}`;
+  if (deliveryEl) {
+    deliveryEl.textContent = formatDeliveryFee(deliveryFee);
+    deliveryEl.className = deliveryFee === 0 ? 'font-bold text-[#0E5D44]' : 'font-semibold text-stone-800';
+  }
   const totalEl = document.getElementById('checkout-grand-total');
   if (totalEl) totalEl.textContent = `₹${finalTotal}`;
 
@@ -919,7 +938,7 @@ function buildOrderSummaryCardHtml(o) {
         </div>
         <div class="flex justify-between text-stone-600">
           <span>Delivery Charges:</span>
-          <span class="font-semibold text-stone-800">₹${o.deliveryFee}</span>
+          <span class="${o.deliveryFee === 0 ? 'font-bold text-[#0E5D44]' : 'font-semibold text-stone-800'}">${formatDeliveryFee(o.deliveryFee)}</span>
         </div>
         <div class="pt-1 flex justify-between font-bold text-sm text-[#26502B]">
           <span>Total ${o.paymentId ? 'Paid' : 'Amount'}:</span>
@@ -992,7 +1011,7 @@ function notifyOrderByEmail(o) {
       Delivery_Address: `${o.address}, Pincode: ${o.pincode}`,
       Items_Ordered: itemsText,
       Items_Subtotal: `Rs. ${o.subtotal}`,
-      Delivery_Charges: `Rs. ${o.deliveryFee}`,
+      Delivery_Charges: o.deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${o.deliveryFee}`,
       Total_Paid: `Rs. ${o.finalTotal}`
     })
   }).catch(() => {});
@@ -1006,7 +1025,7 @@ function printLastOrderReceipt() {
     return `<tr><td style="padding:6px 4px;border-bottom:1px solid #eee;">${escapeHtml(item.name)} (${escapeHtml(opt)})</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:center;">${item.quantity}</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">₹${item.price * item.quantity}</td></tr>`;
   }).join('');
 
-  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p><p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ₹${o.deliveryFee}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div></div></body></html>`;
+  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p><p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div></div></body></html>`;
 
   const w = window.open('', '_blank', 'width=620,height=740');
   if (w) {
@@ -1202,7 +1221,7 @@ function sendLastOrderReceiptViaWhatsApp(keepModalOpen = false) {
     });
   }
   message += `\nItems Subtotal: ₹${o.subtotal}\n`;
-  message += `Delivery Charges: ₹${o.deliveryFee}\n`;
+  message += `Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}\n`;
   message += `*${o.paymentId ? 'TOTAL PAID' : 'Total Amount'}: ₹${o.finalTotal}*\n`;
   if (!o.paymentId) {
     message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
