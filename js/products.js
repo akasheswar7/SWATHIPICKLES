@@ -954,5 +954,6 @@ const BRAND_CONFIG = {
   location: "Visakhapatnam, Sujathanagar, Andhra Pradesh, India",
   instagram: "https://instagram.com",
   razorpayLink: "https://razorpay.me/@dswathi",
+  razorpayKeyId: "",
   deliveryPromise: "Doorstep delivery in Visakhapatnam & Pan-India express courier."
 };

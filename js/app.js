@@ -892,6 +892,146 @@ function closeCheckoutModal() {
   }
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildOrderSummaryCardHtml(o) {
+  return `
+    <div class="bg-stone-50 rounded-xl p-3.5 text-left my-4 border border-stone-200 text-xs space-y-1.5">
+      <div class="flex justify-between font-bold border-b border-stone-200 pb-1.5">
+        <span>Date: ${escapeHtml(o.orderDate)}</span>
+        <span>${escapeHtml(o.paymentMethod)}</span>
+      </div>
+      <div class="py-1">
+        <span class="text-stone-500 font-semibold">Delivery To:</span>
+        <div class="text-stone-800">${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</div>
+        <div class="text-stone-800">Phone: ${escapeHtml(o.phone)}</div>
+      </div>
+      <div class="pt-1.5 border-t border-stone-200 space-y-1">
+        <div class="flex justify-between text-stone-600">
+          <span>Items Subtotal:</span>
+          <span class="font-semibold text-stone-800">₹${o.subtotal}</span>
+        </div>
+        ${o.discountAmount > 0 ? `
+          <div class="flex justify-between text-emerald-600 font-medium">
+            <span>Discount:</span>
+            <span>-₹${o.discountAmount}</span>
+          </div>
+        ` : ''}
+        <div class="flex justify-between text-stone-600">
+          <span>Delivery Charges:</span>
+          <span class="font-semibold text-stone-800">₹${o.deliveryFee}</span>
+        </div>
+        <div class="pt-1 flex justify-between font-bold text-sm text-[#26502B]">
+          <span>Total Amount:</span>
+          <span class="font-cinzel">₹${o.finalTotal}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function showPaymentPendingScreen(o) {
+  const checkoutBody = document.getElementById('checkout-form-container');
+  if (!checkoutBody) return;
+  checkoutBody.innerHTML = `
+    <div class="text-center py-3">
+      <div class="w-14 h-14 bg-[#EEF4FF] text-[#072654] rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-[#C7DAFF]">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">Awaiting Payment</span>
+      <h3 class="font-serif-brand font-bold text-xl text-stone-900 mt-0.5">Complete Payment of ₹${o.finalTotal}</h3>
+      <p class="text-stone-600 text-xs mt-0.5">Order Reference: <strong class="text-stone-900">#${escapeHtml(o.orderId)}</strong></p>
+
+      ${buildOrderSummaryCardHtml(o)}
+
+      <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left">
+        <p class="text-[11px] font-bold text-[#072654] mb-2">
+          <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Razorpay opened to complete your ₹${o.finalTotal} payment
+        </p>
+        <a 
+          href="${BRAND_CONFIG.razorpayLink}" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
+        >
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Open Razorpay (₹${o.finalTotal})</span>
+        </a>
+        <p class="text-[10px] text-stone-600 mt-2 text-center">
+          If Razorpay did not open automatically, click the button above and enter <strong>₹${o.finalTotal}</strong>.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function showPaymentConfirmedScreen(o, paymentId = '') {
+  const checkoutBody = document.getElementById('checkout-form-container');
+  if (!checkoutBody) return;
+  checkoutBody.innerHTML = `
+    <div class="text-center py-3">
+      <div class="w-14 h-14 bg-emerald-100 text-[#477A36] rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-emerald-300">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <span class="text-xs font-bold tracking-widest text-[#477A36] uppercase">Payment Successful</span>
+      <h3 class="font-serif-brand font-bold text-xl text-stone-900 mt-0.5">Thank You, ${escapeHtml(o.name)}!</h3>
+      <p class="text-stone-600 text-xs mt-0.5">
+        Order Reference: <strong class="text-stone-900">#${escapeHtml(o.orderId)}</strong>
+        ${paymentId ? `<br /><span class="text-[11px] text-stone-500">Payment ID: ${escapeHtml(paymentId)}</span>` : ''}
+      </p>
+
+      ${buildOrderSummaryCardHtml(o)}
+    </div>
+  `;
+  clearCartAfterOrder();
+}
+
+function launchRazorpayStandardCheckout(o) {
+  const openModal = () => {
+    const rzp = new Razorpay({
+      key: BRAND_CONFIG.razorpayKeyId,
+      amount: o.finalTotal * 100,
+      currency: 'INR',
+      name: BRAND_CONFIG.fullName,
+      description: `Order #${o.orderId}`,
+      prefill: {
+        name: o.name,
+        contact: o.phone
+      },
+      notes: {
+        order_id: o.orderId,
+        address: `${o.address}, Pincode: ${o.pincode}`
+      },
+      theme: { color: '#26502B' },
+      handler: function (response) {
+        showPaymentConfirmedScreen(o, response.razorpay_payment_id || '');
+      }
+    });
+    rzp.open();
+  };
+
+  if (typeof Razorpay !== 'undefined') {
+    openModal();
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+  script.onload = openModal;
+  script.onerror = () => {
+    window.open(BRAND_CONFIG.razorpayLink, '_blank', 'noopener,noreferrer');
+    showPaymentPendingScreen(o);
+  };
+  document.head.appendChild(script);
+}
+
 function handleCheckoutSubmit(e) {
   e.preventDefault();
 
@@ -926,69 +1066,17 @@ function handleCheckoutSubmit(e) {
     items: cart.map(item => ({ ...item }))
   };
 
-  const checkoutBody = document.getElementById('checkout-form-container');
-  if (checkoutBody) {
-    checkoutBody.innerHTML = `
-      <div class="text-center py-3">
-        <div class="w-14 h-14 bg-emerald-100 text-[#477A36] rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-emerald-300">
-          <i class="fa-solid fa-check"></i>
-        </div>
-        <span class="text-xs font-bold tracking-widest text-[#F28C28] uppercase">Complete Your Payment</span>
-        <h3 class="font-serif-brand font-bold text-xl text-stone-900 mt-0.5">Thank You, ${name}!</h3>
-        <p class="text-stone-600 text-xs mt-0.5">Reference: <strong class="text-stone-900">#${orderId}</strong></p>
-        
-        <div class="bg-stone-50 rounded-xl p-3.5 text-left my-4 border border-stone-200 text-xs space-y-1.5">
-          <div class="flex justify-between font-bold border-b border-stone-200 pb-1.5">
-            <span>Date: ${orderDate}</span>
-            <span>${paymentMethod}</span>
-          </div>
-          <div class="py-1">
-            <span class="text-stone-500 font-semibold">Delivery To:</span>
-            <div class="text-stone-800">${address}, Pincode: ${pincode}</div>
-            <div class="text-stone-800">Phone: ${phone}</div>
-          </div>
-          <div class="pt-1.5 border-t border-stone-200 space-y-1">
-            <div class="flex justify-between text-stone-600">
-              <span>Items Subtotal:</span>
-              <span class="font-semibold text-stone-800">₹${subtotal}</span>
-            </div>
-            ${discountAmount > 0 ? `
-              <div class="flex justify-between text-emerald-600 font-medium">
-                <span>Discount:</span>
-                <span>-₹${discountAmount}</span>
-              </div>
-            ` : ''}
-            <div class="flex justify-between text-stone-600">
-              <span>Delivery Charges:</span>
-              <span class="font-semibold text-stone-800">₹${deliveryFee}</span>
-            </div>
-            <div class="pt-1 flex justify-between font-bold text-sm text-[#26502B]">
-              <span>Total Amount:</span>
-              <span class="font-cinzel">₹${finalTotal}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left">
-          <p class="text-[11px] font-bold text-[#072654] mb-2">
-            <i class="fa-solid fa-lock mr-1"></i> Pay ₹${finalTotal} via Razorpay (UPI, GPay, PhonePe, Cards)
-          </p>
-          <a 
-            href="${BRAND_CONFIG.razorpayLink}" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="w-full py-2.5 px-4 rounded-full bg-[#072654] hover:bg-[#0b3575] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
-          >
-            <i class="fa-solid fa-credit-card"></i>
-            <span>Pay ₹${finalTotal} Now on Razorpay</span>
-          </a>
-          <p class="text-[10px] text-stone-600 mt-2 text-center">
-            Enter <strong>₹${finalTotal}</strong> on Razorpay to complete your online payment safely.
-          </p>
-        </div>
-      </div>
-    `;
+  if (BRAND_CONFIG.razorpayKeyId) {
+    launchRazorpayStandardCheckout(lastOrderDetails);
+    return;
   }
+
+  const payWin = window.open(BRAND_CONFIG.razorpayLink, '_blank', 'noopener,noreferrer');
+  if (!payWin) {
+    window.location.href = BRAND_CONFIG.razorpayLink;
+    return;
+  }
+  showPaymentPendingScreen(lastOrderDetails);
 }
 
 function sendLastOrderReceiptViaWhatsApp() {
