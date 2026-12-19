@@ -33,20 +33,51 @@ const server = http.createServer((req, res) => {
   }
 
   const safeSuffix = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
-  const filePath = path.join(BASE_DIR, safeSuffix);
+  let filePath = path.join(BASE_DIR, safeSuffix);
+
+  const serveFile = (targetPath, statusCode = 200) => {
+    const ext = path.extname(targetPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    res.writeHead(statusCode, { 'Content-Type': contentType });
+    fs.createReadStream(targetPath).pipe(res);
+  };
 
   fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
-      res.end('404 Not Found: ' + reqPath);
+    if (!err && stats.isFile()) {
+      serveFile(filePath, 200);
       return;
     }
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    // Support extensionless clean URLs (matching GitHub Pages)
+    if (!path.extname(filePath)) {
+      const htmlCandidate = filePath + '.html';
+      fs.stat(htmlCandidate, (err2, stats2) => {
+        if (!err2 && stats2.isFile()) {
+          serveFile(htmlCandidate, 200);
+          return;
+        }
+        const notFoundPage = path.join(BASE_DIR, '404.html');
+        fs.stat(notFoundPage, (err3, stats3) => {
+          if (!err3 && stats3.isFile()) {
+            serveFile(notFoundPage, 404);
+          } else {
+            res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
+            res.end('404 Not Found: ' + reqPath);
+          }
+        });
+      });
+      return;
+    }
 
-    res.writeHead(200, { 'Content-Type': contentType });
-    fs.createReadStream(filePath).pipe(res);
+    const notFoundPage = path.join(BASE_DIR, '404.html');
+    fs.stat(notFoundPage, (err3, stats3) => {
+      if (!err3 && stats3.isFile()) {
+        serveFile(notFoundPage, 404);
+      } else {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
+        res.end('404 Not Found: ' + reqPath);
+      }
+    });
   });
 });
 

@@ -3,57 +3,546 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tenalivariswathipickles.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://tenalivariswathipickles.com/images/logo.png</image:loc>
       <image:title>Tenali Vari Swathi Pickles Official Logo</image:title>
-      <image:caption>Tenali Vari Swathi Pickles - Authentic Homemade Andhra Pickles and Podis in Visakhapatnam</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tenalivariswathipickles.com/images/authentic_pickle_jar.jpg</image:loc>
       <image:title>Tenali Vari Swathi Pickles Homemade Andhra Pickle Jar</image:title>
-      <image:caption>Best Homemade Andhra Pickles in Vizag and Visakhapatnam - Tenali Vari Swathi Pickles</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://tenalivariswathipickles.com/images/menu_pickles.png</image:loc>
-      <image:title>Tenali Vari Swathi Pickles Menu Card</image:title>
-      <image:caption>Official Non-Veg and Veg Pickles Price Menu</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://tenalivariswathipickles.com/images/menu_karam_podi.png</image:loc>
-      <image:title>Tenali Vari Swathi Pickles Karam Podi Menu Card</image:title>
-      <image:caption>Official Andhra Karam Podi Price Menu</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://tenalivariswathipickles.com/images/menu_masalas.png</image:loc>
-      <image:title>Tenali Vari Swathi Pickles Masala Powders Menu Card</image:title>
-      <image:caption>Official Homemade Masala Powders Price Menu</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://tenalivariswathipickles.com/menu</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tenalivariswathipickles.com/order</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tenalivariswathipickles.com/about</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tenalivariswathipickles.com/contact</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/chicken-boneless</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_boneless_pickle.jpg</image:loc>
+      <image:title>Chicken Boneless Pickle - Swathi Pickles</image:title>
+      <image:caption>Juicy fried tender boneless chicken morsels tossed in Grandma's authentic roasted garam masala.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/chicken-with-bone</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_bone_pickle.jpg</image:loc>
+      <image:title>Chicken With Bone Pickle - Swathi Pickles</image:title>
+      <image:caption>Traditional homestyle bone-in chicken pickle infused with roasted Andhra spices and rich oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/mutton-boneless</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/mutton_boneless_pickle.jpg</image:loc>
+      <image:title>Mutton Boneless Pickle - Swathi Pickles</image:title>
+      <image:caption>Melt-in-mouth tender boneless mutton simmered in fragrant roasted spices and pure gingelly oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/mutton-with-bone</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/mutton_bone_pickle.jpg</image:loc>
+      <image:title>Mutton With Bone Pickle - Swathi Pickles</image:title>
+      <image:caption>Bone-in tender mutton marinated in rich house-roasted masala paste and pure cold-pressed oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/prawn-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/prawn_pickle.jpg</image:loc>
+      <image:title>Coastal Prawn Pickle - Swathi Pickles</image:title>
+      <image:caption>Fresh sea prawns crisp-fried and seasoned in aromatic coastal spices and tangy lemon brine.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/gongura-prawn</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/gongura_prawn_pickle.jpg</image:loc>
+      <image:title>Gongura Prawn Pickle - Swathi Pickles</image:title>
+      <image:caption>Irresistible fusion of tangy country red sorrel leaves and crisp juicy coastal prawns.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/gongura-chicken</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/gongura_chicken_pickle.jpg</image:loc>
+      <image:title>Gongura Chicken Pickle - Swathi Pickles</image:title>
+      <image:caption>Tangy red sorrel (gongura) leaves blended with juicy fried chicken and roasted spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/naatu-kodi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_bone_pickle.jpg</image:loc>
+      <image:title>Naatu Kodi Chicken Pickle (Country Chicken) - Swathi Pickles</image:title>
+      <image:caption>Authentic free-range country chicken (Naatu Kodi) with rustic Andhra spices and cold-pressed oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/avakaya-mango</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/avakaya_mango.jpg</image:loc>
+      <image:title>Classic Avakaya (Mango Pickle) - Swathi Pickles</image:title>
+      <image:caption>Handcut raw mango cubes, freshly stone-ground mustard, fiery red chillies and pure sesame oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/tomato-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/tomato_pickle.jpg</image:loc>
+      <image:title>Tomato Pickle (Tomato Nilva Pachadi) - Swathi Pickles</image:title>
+      <image:caption>Sun-ripened farm tomatoes slow-simmered with garlic, tamarind &amp; aromatic tempering until rich and jammy.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/lemon-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/lemon_pickle.jpg</image:loc>
+      <image:title>Country Lemon Pickle (Nimmakaya) - Swathi Pickles</image:title>
+      <image:caption>Juicy thin-skinned country lemons sun-cured naturally with rock salt, turmeric and roasted fenugreek.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/karam-thokkudu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/karam_thokkudu_pickle.jpg</image:loc>
+      <image:title>Karam Thokkudu Pachadi (Pandu Mirchi) - Swathi Pickles</image:title>
+      <image:caption>Bright red ripe chillies coarsely pounded in stone mortar with aged tamarind, garlic &amp; pure oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/sweet-mango-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/sweet_mango_pickle.jpg</image:loc>
+      <image:title>Sweet Mango Pickle (Bellam Avakaya) - Swathi Pickles</image:title>
+      <image:caption>Traditional Andhra sweet jaggery mango pickle cured with pure sesame oil and mild roasted spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/ginger-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/ginger_pickle.jpg</image:loc>
+      <image:title>Ginger Pickle (Allam Pachadi) - Swathi Pickles</image:title>
+      <image:caption>Zesty fresh ginger slow-cooked with aged tamarind, jaggery, and roasted red chillies.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/amla-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/amla_pickle.jpg</image:loc>
+      <image:title>Amla Pickle (Usirikaya) - Swathi Pickles</image:title>
+      <image:caption>Wholesome Indian gooseberries (Usirikaya) cured in stone-ground mustard, spices, and sesame oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/gongura-pickle</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/gongura_pickle.jpg</image:loc>
+      <image:title>Gongura Pickle (Gongura Nilva Pachadi) - Swathi Pickles</image:title>
+      <image:caption>Tangy farm-fresh red sorrel leaves slow-cooked with dry chillies, garlic tempering, and pure oil.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/idly-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/idly_karam_podi.jpg</image:loc>
+      <image:title>Idly Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Roasted lentils, cumin, garlic, and red chillies coarse-ground for hot idlis &amp; dosas.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/dosa-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/dosa_karam_podi.jpg</image:loc>
+      <image:title>Dosa Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Aromatic spicy podi sprinkled directly on hot ghee dosas for street-style flavor.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/kandi-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/kandi_podi.jpg</image:loc>
+      <image:title>Kandi Podi (Gunpowder) - Swathi Pickles</image:title>
+      <image:caption>Roasted toor dal, cumin, garlic, and dry chillies coarse-ground into golden podi.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/garlic-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/garlic_karam_podi.jpg</image:loc>
+      <image:title>Garlic Karam Podi (Vellulli Karam) - Swathi Pickles</image:title>
+      <image:caption>Fresh whole peeled garlic pods pounded with roasted red chillies and cumin.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/karivepaku-karam</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/karivepaku_karam.jpg</image:loc>
+      <image:title>Karivepaku Karam (Curry Leaf Podi) - Swathi Pickles</image:title>
+      <image:caption>Fresh dark organic curry leaves slow-roasted with lentils and dry spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/munagaku-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/munagaku_podi.jpg</image:loc>
+      <image:title>Munagaku Podi (Drumstick/Moringa Leaf) - Swathi Pickles</image:title>
+      <image:caption>Tender moringa drumstick leaves roasted with lentils, cumin, and garlic.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/pallila-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/pallila_podi.jpg</image:loc>
+      <image:title>Pallila Podi (Peanut Chutney Podi) - Swathi Pickles</image:title>
+      <image:caption>Golden roasted groundnuts blended with dry chillies, garlic, and cumin.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/nalla-karam</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/nalla_karam_podi.jpg</image:loc>
+      <image:title>Nalla Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Traditional roasted black lentil and chilli blend with rich tamarind and garlic.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/coconut-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/coconut_karam_podi.jpg</image:loc>
+      <image:title>Coconut Karam Podi (Kobbari Karam) - Swathi Pickles</image:title>
+      <image:caption>Dried coconut copra roasted with fragrant lentils, garlic, and dry chillies.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/chicken-masala-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_masala_powder.jpg</image:loc>
+      <image:title>Chicken Masala Powder - Swathi Pickles</image:title>
+      <image:caption>House-roasted whole aromatic spices ground specifically for Andhra chicken curries and fry.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/mutton-masala-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/mutton_masala_powder.jpg</image:loc>
+      <image:title>Mutton Masala Powder - Swathi Pickles</image:title>
+      <image:caption>Heavy aromatic whole spices roasted on low flame for tender mutton curries and chops.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/dum-biryani-masala</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/dum_biryani_masala.jpg</image:loc>
+      <image:title>Dum Biryani Masala - Swathi Pickles</image:title>
+      <image:caption>Authentic royal Hyderabadi &amp; coastal Andhra dum biryani fragrance in every pinch.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/garam-masala-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/garam_masala_powder.jpg</image:loc>
+      <image:title>Garam Masala Powder - Swathi Pickles</image:title>
+      <image:caption>Tenali Vari signature blend of 14 roasted whole spices for curries and gravies.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/rasam-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/rasam_powder.jpg</image:loc>
+      <image:title>Aromatic Rasam Powder - Swathi Pickles</image:title>
+      <image:caption>Black pepper, cumin, toor dal, and coriander roasted for soothing piping hot Andhra Charu.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/sambar-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/sambar_powder.jpg</image:loc>
+      <image:title>Traditional Sambar Powder - Swathi Pickles</image:title>
+      <image:caption>Roasted lentils, fenugreek, coriander, and mild red chillies for rich fragrant sambar.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/dhanya-jeera-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/dhanya_jeera_powder.jpg</image:loc>
+      <image:title>Dhanya and Jeera Powder - Swathi Pickles</image:title>
+      <image:caption>Freshly roasted coriander and cumin blend ground to perfection for curries and dals.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/daniya-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/daniya_powder.jpg</image:loc>
+      <image:title>Daniya Powder - Swathi Pickles</image:title>
+      <image:caption>100% pure stone-ground roasted coriander powder with rich natural aroma.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/special-naatu-kodi-masala</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_masala_powder.jpg</image:loc>
+      <image:title>Special Naatu Kodi Masala - Swathi Pickles</image:title>
+      <image:caption>Fiery village-style roasted spice blend crafted specially for authentic Naatu Kodi chicken curry.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/tomato-rasam-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/tomato_rasam_powder.jpg</image:loc>
+      <image:title>Tomato Rasam Powder - Swathi Pickles</image:title>
+      <image:caption>Aromatic roasted pepper, cumin, garlic, and coriander blend tailored for rich Andhra tomato rasam.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/tandoori-masala</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/tandoori_masala.jpg</image:loc>
+      <image:title>Tandoori Masala - Swathi Pickles</image:title>
+      <image:caption>Rich aromatic smoky spice blend for grilled chicken, paneer tikka, and tandoori starters.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/veg-fry-curries-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/veg_fry_curries_powder.jpg</image:loc>
+      <image:title>Veg Fry Curries Powder - Swathi Pickles</image:title>
+      <image:caption>Savory roasted lentil, garlic, and spice masala that elevates daily vegetable fries and curries.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/multivitamin-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/multivitamin_karam_podi.jpg</image:loc>
+      <image:title>Multivitamin Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Nutrient-rich homemade karam podi crafted with wholesome greens, seeds, and spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/black-seed-powder</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/black_seed_powder.jpg</image:loc>
+      <image:title>Black Seed Powder - Swathi Pickles</image:title>
+      <image:caption>Traditional black seed (kalonji) spice powder roasted and ground with mild Andhra spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/daniyalu-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/daniyalu_karam_podi.jpg</image:loc>
+      <image:title>Daniyalu Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Fragrant roasted coriander and red chilli podi—ideal with idli, dosa, and hot rice.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/chicken-karam-podi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/chicken_karam_podi.jpg</image:loc>
+      <image:title>Chicken Karam Podi - Swathi Pickles</image:title>
+      <image:caption>Crispy slow-roasted boneless chicken shreds pounded with Guntur chillies, garlic, and spices.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/minapa-pindi-vadiyalu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/minapa_pindi_vadiyalu.jpg</image:loc>
+      <image:title>Minapa Pindi Vadiyalu - Swathi Pickles</image:title>
+      <image:caption>Crisp traditional Andhra urad dal flour vadiyalu sun-dried with cumin and mild chilli.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/saggu-biyyam-vadiyalu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/saggu_biyyam_vadiyalu.jpg</image:loc>
+      <image:title>Saggu Biyyam Vadiyalu - Swathi Pickles</image:title>
+      <image:caption>Light, airy sago pearls sun-dried into melt-in-mouth crunchy Andhra vadiyalu.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/biyyam-pindi-vadiyam</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/biyyam_pindi_vadiyam.jpg</image:loc>
+      <image:title>Biyyam Pindi Vadiyam - Swathi Pickles</image:title>
+      <image:caption>Crunchy sun-dried rice flour vadiyalu with sesame seeds, cumin, and mild green chilli.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/majjiga-mirapakayalu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/majjiga_mirapakayalu.jpg</image:loc>
+      <image:title>Majjiga Mirapakayalu (Curd Chillies) - Swathi Pickles</image:title>
+      <image:caption>Plump chillies soaked in spiced buttermilk and sun-dried for crunchy, tangy curd-rice bliss.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenalivariswathipickles.com/products/ragi-pindi-vadiyalu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://tenalivariswathipickles.com/images/ragi_pindi_vadiyalu.jpg</image:loc>
+      <image:title>Ragi Pindi Vadiyalu - Swathi Pickles</image:title>
+      <image:caption>Wholesome finger millet (ragi) sun-dried crisps packed with natural calcium and crunch.</image:caption>
+    </image:image>
   </url>
 </urlset>

@@ -27,10 +27,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage public site files
+        run: |
+          mkdir -p _site
+          cp index.html menu.html order.html about.html contact.html 404.html robots.txt sitemap.xml site.webmanifest CNAME .nojekyll _site/
+          cp -r css js images products _site/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
