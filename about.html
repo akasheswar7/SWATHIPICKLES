@@ -572,6 +572,24 @@
             </div>
           </div>
 
+          <!-- 24-Hour (1 Day) Delivery Time Notice -->
+          <div id="delivery-time-notice" class="rounded-xl border-2 border-[#F28C28] bg-[#FFF4DB] p-3 text-left transition-colors">
+            <div class="flex items-start gap-2">
+              <i class="fa-solid fa-clock text-[#B52222] text-sm mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+              <div class="text-xs leading-relaxed text-stone-800">
+                <p class="font-bold text-[#B52222]">Delivery Time Notice: Up to 24 hours (1 day)</p>
+                <p class="mt-0.5 text-stone-700">Every order is freshly prepared and packed after confirmation. Please allow up to <strong>24 hours (1 day)</strong> for delivery.</p>
+              </div>
+            </div>
+            <label for="delivery-time-ack" class="mt-2.5 pt-2 border-t border-[#F28C28]/40 flex items-start gap-2 cursor-pointer text-xs text-stone-900 font-semibold">
+              <input type="checkbox" id="delivery-time-ack" aria-required="true" class="mt-0.5 h-4 w-4 rounded border-stone-400 accent-[#26502B] flex-shrink-0 cursor-pointer" />
+              <span>I have read and agree that delivery takes up to <strong>24 hours (1 day)</strong>.</span>
+            </label>
+            <p id="delivery-time-error" class="hidden mt-1.5 text-[11px] font-bold text-[#B52222]">
+              Please read and tick this box before proceeding to payment.
+            </p>
+          </div>
+
           <button type="submit" class="btn-ref-orange w-full text-xs font-bold py-2.5 justify-center shadow-lg">
             Confirm &amp; Proceed to Pay
           </button>
@@ -621,8 +639,8 @@
   </script>
 
   <!-- Products Catalog & Core Application Logic -->
-  <script src="js/products.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
+  <script src="js/products.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
 
   <!-- First-Visit Install App Banner -->
   <div id="pwa-install-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-[#26502B] text-white p-3.5 rounded-2xl shadow-2xl border border-[#477A36] flex items-center justify-between gap-3">

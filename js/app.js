@@ -14,6 +14,7 @@ let initialCheckoutFormHtml = '';
 let lastOrderDetails = null;
 let pendingWhatsAppRedirectTimer = null;
 const FLAT_DELIVERY_CHARGE = 100;
+const DELIVERY_TIME_LABEL = 'Up to 24 hours (1 day)';
 
 function isFreeDeliveryItem(item) {
   if (!item) return false;
@@ -735,6 +736,7 @@ function checkoutViaWhatsApp() {
   message += `Subtotal: ₹${subtotal}\n`;
   message += `Delivery Charges: ${formatDeliveryFee(deliveryFee)}\n`;
   message += `*TOTAL PAYABLE: ₹${finalTotal}*\n`;
+  message += `Estimated Delivery: ${DELIVERY_TIME_LABEL} from order confirmation\n`;
   message += `--------------------------------\n`;
   message += `Pay Online (Razorpay): ${BRAND_CONFIG.razorpayLink}\n\n`;
   message += `Please confirm my order dispatch. Thank you! 🙏`;
@@ -944,12 +946,73 @@ function closeQuickView() {
   }
 }
 
+function getDeliveryNoticeMarkup() {
+  return `
+          <!-- 24-Hour (1 Day) Delivery Time Notice -->
+          <div id="delivery-time-notice" class="rounded-xl border-2 border-[#F28C28] bg-[#FFF4DB] p-3 text-left transition-colors">
+            <div class="flex items-start gap-2">
+              <i class="fa-solid fa-clock text-[#B52222] text-sm mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+              <div class="text-xs leading-relaxed text-stone-800">
+                <p class="font-bold text-[#B52222]">Delivery Time Notice: ${DELIVERY_TIME_LABEL}</p>
+                <p class="mt-0.5 text-stone-700">Every order is freshly prepared and packed after confirmation. Please allow up to <strong>24 hours (1 day)</strong> for delivery.</p>
+              </div>
+            </div>
+            <label for="delivery-time-ack" class="mt-2.5 pt-2 border-t border-[#F28C28]/40 flex items-start gap-2 cursor-pointer text-xs text-stone-900 font-semibold">
+              <input type="checkbox" id="delivery-time-ack" aria-required="true" class="mt-0.5 h-4 w-4 rounded border-stone-400 accent-[#26502B] flex-shrink-0 cursor-pointer" />
+              <span>I have read and agree that delivery takes up to <strong>24 hours (1 day)</strong>.</span>
+            </label>
+            <p id="delivery-time-error" class="hidden mt-1.5 text-[11px] font-bold text-[#B52222]">
+              Please read and tick this box before proceeding to payment.
+            </p>
+          </div>`;
+}
+
+function setDeliveryNoticeError(showError) {
+  const notice = document.getElementById('delivery-time-notice');
+  const errorEl = document.getElementById('delivery-time-error');
+  if (notice) {
+    notice.classList.toggle('border-[#B52222]', showError);
+    notice.classList.toggle('bg-[#FFF0F0]', showError);
+    notice.classList.toggle('border-[#F28C28]', !showError);
+    notice.classList.toggle('bg-[#FFF4DB]', !showError);
+  }
+  if (errorEl) {
+    errorEl.classList.toggle('hidden', !showError);
+  }
+}
+
+function ensureDeliveryNoticeInCheckout() {
+  const checkoutForm = document.getElementById('checkout-form');
+  if (!checkoutForm) return;
+  if (!document.getElementById('delivery-time-ack')) {
+    const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = getDeliveryNoticeMarkup().trim();
+    const noticeEl = wrapper.firstElementChild;
+    if (noticeEl) {
+      if (submitBtn) {
+        checkoutForm.insertBefore(noticeEl, submitBtn);
+      } else {
+        checkoutForm.appendChild(noticeEl);
+      }
+    }
+  }
+  const ack = document.getElementById('delivery-time-ack');
+  if (ack && !ack.dataset.bound) {
+    ack.dataset.bound = '1';
+    ack.addEventListener('change', () => {
+      if (ack.checked) setDeliveryNoticeError(false);
+    });
+  }
+}
+
 /**
  * Checkout Modal & Order Submission
  */
 function initCheckoutListeners() {
   const checkoutModal = document.getElementById('checkout-modal');
   const closeBtn = document.getElementById('close-checkout-btn');
+  ensureDeliveryNoticeInCheckout();
   const checkoutBody = document.getElementById('checkout-form-container');
   if (checkoutBody && !initialCheckoutFormHtml) {
     initialCheckoutFormHtml = checkoutBody.innerHTML;
@@ -995,6 +1058,10 @@ function openCheckoutModal() {
     const restoredForm = document.getElementById('checkout-form');
     if (restoredForm) restoredForm.addEventListener('submit', handleCheckoutSubmit);
   }
+  ensureDeliveryNoticeInCheckout();
+  const deliveryAck = document.getElementById('delivery-time-ack');
+  if (deliveryAck) deliveryAck.checked = false;
+  setDeliveryNoticeError(false);
 
   const { subtotal, deliveryFee, finalTotal } = getOrderTotals();
 
@@ -1097,6 +1164,11 @@ function showPaymentPendingScreen(o) {
 
       ${buildOrderSummaryCardHtml(o)}
 
+      <div class="rounded-xl border border-[#F28C28] bg-[#FFF4DB] px-3 py-2 text-left text-[11px] text-stone-800 mb-3 flex items-start gap-2">
+        <i class="fa-solid fa-clock text-[#B52222] mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+        <span><strong>Delivery Time:</strong> Please allow <strong>${DELIVERY_TIME_LABEL.toLowerCase()}</strong> from order confirmation for preparation and delivery.</span>
+      </div>
+
       <div class="bg-[#EEF4FF] border border-[#C7DAFF] rounded-xl p-3.5 text-left space-y-2.5">
         <p class="text-[11px] font-bold text-[#072654]">
           <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Razorpay opened to complete your ₹${o.finalTotal} payment
@@ -1167,7 +1239,9 @@ function notifyOrderByEmail(o, stage = 'paid', failureReason = '') {
     Items_Ordered: itemsText,
     Items_Subtotal: `Rs. ${o.subtotal}`,
     Delivery_Charges: o.deliveryFee === 0 ? 'FREE (Rs. 0)' : `Rs. ${o.deliveryFee}`,
-    Total_Amount: `Rs. ${o.finalTotal}`
+    Total_Amount: `Rs. ${o.finalTotal}`,
+    Delivery_Time: DELIVERY_TIME_LABEL,
+    Customer_Acknowledged_24hr_Delivery: o.deliveryTimeAcknowledged ? 'Yes' : 'No'
   };
   if (o.email) {
     emailPayload._replyto = o.email;
@@ -1183,7 +1257,7 @@ function printLastOrderReceipt() {
     return `<tr><td style="padding:6px 4px;border-bottom:1px solid #eee;">${escapeHtml(item.name)} (${escapeHtml(opt)})</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:center;">${item.quantity}</td><td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">₹${item.price * item.quantity}</td></tr>`;
   }).join('');
 
-  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)} • ${escapeHtml(BRAND_CONFIG.email || '')}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p>${o.email ? `<p style="font-size:13px;margin:4px 0;"><strong>Email:</strong> ${escapeHtml(o.email)}</p>` : ''}<p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div></div></body></html>`;
+  const receiptHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt #${escapeHtml(o.orderId)} - ${escapeHtml(BRAND_CONFIG.fullName)}</title></head><body style="font-family:Arial,sans-serif;max-width:540px;margin:24px auto;padding:20px;color:#222;border:1px solid #ddd;border-radius:12px;"><h2 style="margin:0;color:#26502B;">${escapeHtml(BRAND_CONFIG.fullName)}</h2><p style="margin:4px 0 14px;font-size:12px;color:#666;">${escapeHtml(BRAND_CONFIG.location)} • ${escapeHtml(BRAND_CONFIG.phone)} • ${escapeHtml(BRAND_CONFIG.email || '')}</p><hr style="border:none;border-top:1px solid #eee;margin:12px 0;"><p style="font-size:13px;margin:4px 0;"><strong>Order ID:</strong> #${escapeHtml(o.orderId)}</p>${o.paymentId ? `<p style="font-size:13px;margin:4px 0;"><strong>Razorpay Payment ID:</strong> ${escapeHtml(o.paymentId)}</p>` : ''}<p style="font-size:13px;margin:4px 0;"><strong>Date:</strong> ${escapeHtml(o.orderDate)}</p><p style="font-size:13px;margin:4px 0;"><strong>Customer:</strong> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</p>${o.email ? `<p style="font-size:13px;margin:4px 0;"><strong>Email:</strong> ${escapeHtml(o.email)}</p>` : ''}<p style="font-size:13px;margin:4px 0 14px;"><strong>Delivery Address:</strong> ${escapeHtml(o.address)}, Pincode: ${escapeHtml(o.pincode)}</p><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f7f5ef;"><th style="padding:8px 4px;text-align:left;">Item</th><th style="padding:8px 4px;text-align:center;">Qty</th><th style="padding:8px 4px;text-align:right;">Price</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px;font-size:13px;text-align:right;"><div>Subtotal: ₹${o.subtotal}</div><div>Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}</div><div style="font-size:16px;font-weight:bold;color:#26502B;margin-top:6px;">Total Paid: ₹${o.finalTotal}</div><div style="font-size:12px;color:#555;margin-top:6px;">Estimated Delivery: ${escapeHtml(DELIVERY_TIME_LABEL)} from order confirmation</div></div></body></html>`;
 
   const w = window.open('', '_blank', 'width=620,height=740');
   if (w) {
@@ -1227,6 +1301,11 @@ function showPaymentConfirmedScreen(o, paymentId = '') {
 
       <p class="text-[11px] text-stone-600 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 mb-2">
         Order confirmation sent for <strong>#${escapeHtml(o.orderId)}</strong>${o.email ? ` • Payment receipt details recorded for <strong>${escapeHtml(o.email)}</strong>` : ''}.
+      </p>
+
+      <p class="text-[11px] font-semibold text-stone-800 bg-[#FFF4DB] border border-[#F28C28] rounded-xl px-3 py-2 mb-2">
+        <i class="fa-solid fa-clock text-[#B52222] mr-1" aria-hidden="true"></i>
+        Estimated Delivery: <strong>${DELIVERY_TIME_LABEL}</strong> from order confirmation.
       </p>
 
       <p id="whatsapp-auto-status" class="text-[11px] font-semibold text-[#26502B] bg-[#EEF8EC] border border-[#C6E6BF] rounded-xl px-3 py-2 mb-3">
@@ -1305,6 +1384,7 @@ function launchRazorpayStandardCheckout(o) {
         customer_email: String(o.email || '').slice(0, 100),
         customer_phone: String(o.phone || '').slice(0, 40),
         address: `${o.address}, Pincode: ${o.pincode}`.slice(0, 250),
+        delivery_time: DELIVERY_TIME_LABEL,
         items: itemsSummary
       },
       theme: { color: '#26502B' },
@@ -1347,6 +1427,20 @@ function handleCheckoutSubmit(e) {
     return;
   }
 
+  ensureDeliveryNoticeInCheckout();
+  const deliveryAckEl = document.getElementById('delivery-time-ack');
+  if (!deliveryAckEl || !deliveryAckEl.checked) {
+    setDeliveryNoticeError(true);
+    const noticeEl = document.getElementById('delivery-time-notice');
+    if (noticeEl && typeof noticeEl.scrollIntoView === 'function') {
+      noticeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (deliveryAckEl) deliveryAckEl.focus();
+    showToast('Please read and tick the 24-hour (1 day) delivery notice before paying.');
+    return;
+  }
+  setDeliveryNoticeError(false);
+
   const orderId = 'SWP-' + Math.floor(100000 + Math.random() * 900000);
   const orderDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -1364,6 +1458,7 @@ function handleCheckoutSubmit(e) {
     subtotal,
     deliveryFee,
     finalTotal,
+    deliveryTimeAcknowledged: true,
     items: cart.map(item => ({ ...item }))
   };
 
@@ -1407,6 +1502,7 @@ function buildOrderWhatsAppMessage(o) {
   message += `\nItems Subtotal: ₹${o.subtotal}\n`;
   message += `Delivery Charges: ${formatDeliveryFee(o.deliveryFee)}\n`;
   message += `*${o.paymentId ? 'TOTAL PAID' : 'Total Amount'}: ₹${o.finalTotal}*\n`;
+  message += `Estimated Delivery: ${DELIVERY_TIME_LABEL}\n`;
   if (!o.paymentId) {
     message += `Razorpay Link: ${BRAND_CONFIG.razorpayLink}\n`;
   }

@@ -108,7 +108,7 @@ const PRODUCTS = [
     weights: [
       { weight: "250g", price: 380, originalPrice: 440 },
       { weight: "500g", price: 720, originalPrice: 820 },
-      { weight: "1KG", price: 1400, originalPrice: 1600 }
+      { weight: "1KG", price: 1500, originalPrice: 1600 }
     ]
   },
   {
@@ -129,7 +129,7 @@ const PRODUCTS = [
     weights: [
       { weight: "250g", price: 380, originalPrice: 440 },
       { weight: "500g", price: 720, originalPrice: 820 },
-      { weight: "1KG", price: 1400, originalPrice: 1600 }
+      { weight: "1KG", price: 1500, originalPrice: 1600 }
     ]
   },
   {
