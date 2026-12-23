@@ -106,8 +106,8 @@ const PRODUCTS = [
     ingredients: ["Fresh Sea Prawns", "Cold-pressed Oil", "Coriander-Cumin-Clove Masala", "Red Chilli", "Turmeric", "Lemon Juice", "Sea Salt"],
     shelfLife: "6 Months",
     weights: [
-      { weight: "250g", price: 380, originalPrice: 440 },
-      { weight: "500g", price: 720, originalPrice: 820 },
+      { weight: "250g", price: 375, originalPrice: 440 },
+      { weight: "500g", price: 750, originalPrice: 820 },
       { weight: "1KG", price: 1500, originalPrice: 1600 }
     ]
   },
@@ -127,8 +127,8 @@ const PRODUCTS = [
     ingredients: ["Fresh Prawns", "Farm-fresh Gongura Leaves", "Wood-pressed Oil", "Guntur Chillies", "Garlic", "Spices", "Salt"],
     shelfLife: "6 Months",
     weights: [
-      { weight: "250g", price: 380, originalPrice: 440 },
-      { weight: "500g", price: 720, originalPrice: 820 },
+      { weight: "250g", price: 375, originalPrice: 440 },
+      { weight: "500g", price: 750, originalPrice: 820 },
       { weight: "1KG", price: 1500, originalPrice: 1600 }
     ]
   },
