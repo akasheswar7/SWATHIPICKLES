@@ -16,6 +16,32 @@ let pendingWhatsAppRedirectTimer = null;
 const FLAT_DELIVERY_CHARGE = 100;
 const DELIVERY_TIME_LABEL = 'Up to 24 hours (1 day)';
 
+function isProductAvailable(product) {
+  return !(product && product.inStock === false);
+}
+
+function pruneUnavailableCartItems(showNotice = false) {
+  if (typeof PRODUCTS === 'undefined' || !Array.isArray(cart) || cart.length === 0) return [];
+  const removed = [];
+  cart = cart.filter(item => {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    if (product && !isProductAvailable(product)) {
+      removed.push(item.name || product.name);
+      return false;
+    }
+    return true;
+  });
+  if (removed.length > 0) {
+    saveCart();
+    updateCartBadge();
+    if (showNotice) {
+      const uniqueNames = Array.from(new Set(removed)).join(', ');
+      showToast(`Removed unavailable item(s) from cart: ${uniqueNames}`);
+    }
+  }
+  return removed;
+}
+
 function isFreeDeliveryItem(item) {
   if (!item) return false;
   if (item.freeDelivery) return true;
@@ -40,7 +66,9 @@ function getOrderTotals() {
 
 // Initialize on DOM loaded
 document.addEventListener('DOMContentLoaded', () => {
+  pruneUnavailableCartItems(true);
   initProducts();
+  applyAvailabilityBadges();
   initCategoryListeners();
   initSearchListener();
   initCartListeners();
@@ -174,19 +202,20 @@ function renderProducts() {
     const currentWeightStr = selectedWeights[product.id] || product.weights[0].weight;
     const currentWeightObj = product.weights.find(w => w.weight === currentWeightStr) || product.weights[0];
     const discountPercent = Math.round(((currentWeightObj.originalPrice - currentWeightObj.price) / currentWeightObj.originalPrice) * 100);
+    const available = isProductAvailable(product);
 
     const spiceChillies = Array.from({ length: 3 }, (_, i) => 
       `<span class="${i < product.spiceLevel ? 'text-red-600' : 'text-stone-300'} text-xs">🌶️</span>`
     ).join('');
 
     return `
-      <div class="product-card group relative" data-id="${product.id}">
+      <div class="product-card group relative ${available ? '' : 'opacity-90'}" data-id="${product.id}">
         <!-- Image & Badges Container -->
         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 cursor-pointer" onclick="openQuickView('${product.id}')">
           ${product.image ? `<img 
             src="${product.image}" 
             alt="${product.name}" 
-            class="w-full h-full object-cover img-zoom"
+            class="w-full h-full object-cover img-zoom ${available ? '' : 'opacity-60 grayscale-[35%]'}"
             loading="lazy"
           />` : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100 text-amber-900 p-4 text-center">
             <i class="fa-solid fa-jar text-3xl text-[#D32F2F]/70 mb-2"></i>
@@ -200,11 +229,15 @@ function renderProducts() {
 
           <!-- Badges -->
           <div class="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-            ${product.badge ? `
+            ${!available ? `
+              <span class="bg-[#B52222] text-white font-bold px-2 py-0.5 rounded-full text-[10px] shadow tracking-wide">
+                Not Available
+              </span>
+            ` : (product.badge ? `
               <span class="bg-[#FFC928] text-stone-900 font-bold px-2 py-0.5 rounded-full text-[10px] shadow tracking-wide">
                 ${product.badge}
               </span>
-            ` : ''}
+            ` : '')}
           </div>
 
           <!-- Veg / Non-Veg Indicator -->
@@ -266,15 +299,26 @@ function renderProducts() {
                 </div>
               </div>
 
-              <button 
-                type="button"
-                onclick="addToCart('${product.id}')"
-                class="btn-ref-orange text-xs !py-1.5 !px-3 whitespace-nowrap flex items-center gap-1.5"
-                title="Add to Cart"
-              >
-                <i class="fa-solid fa-bag-shopping text-xs"></i>
-                <span>ORDER</span>
-              </button>
+              ${available ? `
+                <button 
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="btn-ref-orange text-xs !py-1.5 !px-3 whitespace-nowrap flex items-center gap-1.5"
+                  title="Add to Cart"
+                >
+                  <i class="fa-solid fa-bag-shopping text-xs"></i>
+                  <span>ORDER</span>
+                </button>
+              ` : `
+                <button 
+                  type="button"
+                  disabled
+                  class="text-xs py-1.5 px-3 rounded-full bg-stone-200 text-stone-500 font-bold whitespace-nowrap flex items-center gap-1.5 cursor-not-allowed"
+                  title="Currently Not Available"
+                >
+                  <span>Not Available</span>
+                </button>
+              `}
             </div>
           </div>
         </div>
@@ -337,6 +381,10 @@ function initSearchListener() {
 function addToCart(productId, customWeight = null, customQty = 1, customVariant = '', openDrawer = true) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
+  if (!isProductAvailable(product)) {
+    showToast(`${product.name} is currently not available.`);
+    return;
+  }
 
   const chosenWeightStr = customWeight || selectedWeights[productId] || product.weights[0].weight;
   const weightObj = product.weights.find(w => w.weight === chosenWeightStr) || product.weights[0];
@@ -375,6 +423,11 @@ function addToCart(productId, customWeight = null, customQty = 1, customVariant 
 }
 
 function buyNowItem(productId, weight, qty, variant = '') {
+  const product = typeof PRODUCTS !== 'undefined' ? PRODUCTS.find(p => p.id === productId) : null;
+  if (product && !isProductAvailable(product)) {
+    showToast(`${product.name} is currently not available.`);
+    return;
+  }
   addToCart(productId, weight, qty, variant, true);
   closeQuickView();
 }
@@ -714,6 +767,7 @@ function sendEmailAlert(payload) {
  * WhatsApp Order Message Generator
  */
 function checkoutViaWhatsApp() {
+  pruneUnavailableCartItems(true);
   if (cart.length === 0) {
     showToast('Your basket is empty!');
     return;
@@ -828,6 +882,7 @@ function openQuickView(productId) {
   const currentWeightObj = product.weights.find(w => w.weight === currentWeightStr) || product.weights[0];
   const variantConfig = getProductVariantConfig(product);
   const currentVariant = variantConfig ? (selectedVariants[product.id] || variantConfig.options[0]) : '';
+  const available = isProductAvailable(product);
 
   modalContent.innerHTML = `
     <div class="p-6 sm:p-8 text-left">
@@ -838,6 +893,13 @@ function openQuickView(productId) {
       <div class="text-[22px] font-normal text-[#555555] mt-1.5 tracking-tight">
         Rs. ${currentWeightObj.price}.00
       </div>
+
+      ${!available ? `
+        <div class="mt-3 rounded-lg border border-[#F3C2C2] bg-[#FFF1F1] px-3 py-2 text-xs font-bold text-[#B52222] flex items-center gap-2">
+          <i class="fa-solid fa-circle-info flex-shrink-0" aria-hidden="true"></i>
+          <span>Currently Not Available</span>
+        </div>
+      ` : ''}
 
       <!-- SIZE Selector -->
       <div class="mt-5">
@@ -904,13 +966,23 @@ function openQuickView(productId) {
 
       <!-- Action Button -->
       <div class="mt-5">
-        <button
-          type="button"
-          onclick="addToCart('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}'); closeQuickView();"
-          class="w-full py-3 px-6 rounded-full bg-[#780B3B] hover:bg-[#5E082E] text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
-        >
-          ADD TO CART
-        </button>
+        ${available ? `
+          <button
+            type="button"
+            onclick="addToCart('${product.id}', '${currentWeightStr}', ${quickViewQty}, '${currentVariant}'); closeQuickView();"
+            class="w-full py-3 px-6 rounded-full bg-[#780B3B] hover:bg-[#5E082E] text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            ADD TO CART
+          </button>
+        ` : `
+          <button
+            type="button"
+            disabled
+            class="w-full py-3 px-6 rounded-full bg-stone-200 text-stone-500 text-[13px] font-bold uppercase tracking-wider cursor-not-allowed"
+          >
+            CURRENTLY NOT AVAILABLE
+          </button>
+        `}
       </div>
     </div>
   `;
@@ -1441,6 +1513,12 @@ function handleCheckoutSubmit(e) {
   }
   setDeliveryNoticeError(false);
 
+  const removed = pruneUnavailableCartItems(true);
+  if (removed.length > 0 && cart.length === 0) {
+    closeCheckoutModal();
+    return;
+  }
+
   const orderId = 'SWP-' + Math.floor(100000 + Math.random() * 900000);
   const orderDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -1648,6 +1726,110 @@ function initMobileNavListeners() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMobileMenu();
+  });
+}
+
+function applyAvailabilityBadges() {
+  if (typeof PRODUCTS === 'undefined') return;
+  const unavailableProducts = PRODUCTS.filter(p => !isProductAvailable(p));
+  if (unavailableProducts.length === 0) return;
+
+  const unavailableMap = {};
+  unavailableProducts.forEach(p => { unavailableMap[p.id] = p; });
+
+  // 1. Static Product Detail Page (products/*.html)
+  const addBtn = document.getElementById('pdp-add-to-cart');
+  if (addBtn) {
+    const slugMatch = window.location.pathname.match(/\/products\/([^\/?#]+?)(?:\.html)?$/i);
+    const slug = slugMatch ? slugMatch[1] : '';
+    const pdpProduct = unavailableMap[slug];
+    if (pdpProduct) {
+      addBtn.disabled = true;
+      addBtn.className = 'flex-1 py-3 px-6 rounded-full text-sm font-bold flex items-center justify-center gap-2 bg-stone-200 text-stone-500 cursor-not-allowed';
+      addBtn.innerHTML = '<i class="fa-solid fa-ban"></i><span>Not Available</span>';
+
+      const actionRow = addBtn.parentElement;
+      if (actionRow && !document.getElementById('pdp-unavailable-notice')) {
+        const notice = document.createElement('div');
+        notice.id = 'pdp-unavailable-notice';
+        notice.className = 'mt-5 rounded-xl border border-[#F3C2C2] bg-[#FFF1F1] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#B52222] flex items-center gap-2';
+        notice.innerHTML = '<i class="fa-solid fa-circle-info flex-shrink-0" aria-hidden="true"></i><span>Currently Not Available &mdash; We will update here once back in stock.</span>';
+        actionRow.parentElement.insertBefore(notice, actionRow);
+      }
+
+      const waEl = document.getElementById('pdp-wa-link');
+      if (waEl) {
+        const askUrl = buildWhatsAppUrl(`Hello Swathi Pickles! When will ${pdpProduct.name} be available?`);
+        waEl.href = askUrl;
+        waEl.innerHTML = '<i class="fa-brands fa-whatsapp text-base"></i><span>Ask Availability</span>';
+        waEl.className = 'py-3 px-6 rounded-full border border-[#477A36] text-[#26502B] bg-white hover:bg-[#EEF8EC] text-sm font-bold flex items-center justify-center gap-2 transition-colors';
+        document.querySelectorAll('.pdp-weight-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTimeout(() => { waEl.href = askUrl; }, 0);
+          });
+        });
+      }
+
+      const pdpImg = document.querySelector('main img[fetchpriority="high"]');
+      if (pdpImg && pdpImg.parentElement) {
+        pdpImg.classList.add('opacity-60', 'grayscale-[35%]');
+        if (!pdpImg.parentElement.querySelector('.pdp-unavail-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'pdp-unavail-badge absolute bottom-3 left-3 bg-[#B52222] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md';
+          badge.textContent = 'Not Available';
+          pdpImg.parentElement.appendChild(badge);
+        }
+      }
+    }
+  }
+
+  // 2. Category cards on Home page (e.g., Vadiyalu card)
+  document.querySelectorAll('#specialties-section a[href^="/menu?cat="]').forEach(card => {
+    const match = (card.getAttribute('href') || '').match(/cat=([^&#]+)/);
+    if (!match) return;
+    const cat = match[1];
+    const catItems = PRODUCTS.filter(p => p.category === cat);
+    if (catItems.length > 0 && catItems.every(p => !isProductAvailable(p))) {
+      const topBadge = card.querySelector('span');
+      if (topBadge && !card.querySelector('.cat-unavail-badge')) {
+        const pill = document.createElement('span');
+        pill.className = 'cat-unavail-badge inline-block bg-[#B52222] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ml-1.5 mb-2.5';
+        pill.textContent = 'Not Available';
+        topBadge.insertAdjacentElement('afterend', pill);
+      }
+    }
+  });
+
+  // 3. Static links & related cards pointing to unavailable product pages
+  document.querySelectorAll('a[href^="/products/"]').forEach(link => {
+    const match = (link.getAttribute('href') || '').match(/^\/products\/([^\/?#]+)/);
+    if (!match || !unavailableMap[match[1]]) return;
+    if (link.dataset.unavailTagged) return;
+    link.dataset.unavailTagged = '1';
+
+    const media = link.querySelector('.menu-card-media');
+    if (media) {
+      const img = media.querySelector('img');
+      if (img) img.classList.add('opacity-60', 'grayscale-[35%]');
+      const badge = document.createElement('span');
+      badge.className = 'absolute top-2 left-2 bg-[#B52222] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow';
+      badge.textContent = 'Not Available';
+      media.appendChild(badge);
+      return;
+    }
+
+    if (link.closest('li')) {
+      const rightSpan = link.querySelector('span:last-child');
+      if (rightSpan) {
+        rightSpan.textContent = 'Not Available';
+        rightSpan.className = 'text-[10px] font-bold text-[#B52222] bg-[#FFF0F0] border border-[#FAD4D4] px-1.5 py-0.5 rounded-full whitespace-nowrap';
+      }
+    } else if (!link.closest('#menu-list-container') && !link.closest('h2') && !link.querySelector('h2')) {
+      const note = document.createElement('span');
+      note.className = 'ml-1.5 text-[10px] font-bold text-[#B52222]';
+      note.textContent = '(Not Available)';
+      link.appendChild(note);
+    }
   });
 }
 
